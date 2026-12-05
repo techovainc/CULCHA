@@ -7,7 +7,8 @@
 2. Menu tray built from MENU (CULCHA folder after ART).
 3. Adds assets/culcha-menu.js so the tray and dropdown work without Wix.
 4. Replaces Wix's "403 Forbidden" pages (PLACEHOLDERS) with a CULCHA "coming soon" page.
-5. Removes Wix branding from the code: meta tags, comments, favicon, links, asset folder
+5. Homepage hero background -> HOME_HERO image, framed on its focal point on every screen size.
+6. Removes Wix branding from the code: meta tags, comments, favicon, links, asset folder
    names, class/variable names, and the last files still loaded from Wix's servers.
 """
 import html
@@ -43,6 +44,11 @@ PLACEHOLDERS = {'asetan': 'ART', 'forum': 'ACADEMY'}
 PLACEHOLDER_TEMPLATE = 'space'  # page whose header, menu and footer the placeholder reuses
 PLACEHOLDER_TEXT = 'This page is coming soon. Please check back later.'
 FAVICON_SOURCE = 'M_A_C_20Logo'  # start of the logo image's file name in assets/
+
+# Homepage hero: background photo of the first section. Sized copies live in scripts/assets/<image>-<width>.jpg.
+# focus is the point kept in view on every screen size (x% y%); the guitar photo's focal point in Wix was 57% 41%.
+HOME_HERO = {'section': 'comp-l4ihbx4f', 'image': 'home-hero', 'widths': (800, 1400, 2000), 'focus': '57% 41%',
+             'alt': 'Hands with silver rings resting on an acoustic guitar'}
 
 # Downloaded asset folders, named after Wix's CDN hosts -> neutral names.
 HOST_DIRS = {
@@ -149,6 +155,21 @@ def make_placeholder(doc, page_dir):
     s = tpl.find('<main'); e = tpl.find('</main>') + len('</main>')
     main_open = tpl[s:tpl.index('>', s) + 1]
     return tpl[:s] + main_open + placeholder_section(label, page_dir) + '</main>' + tpl[e:]
+
+
+def set_home_hero(doc, page_dir):
+    if page_dir:
+        return doc
+    m = re.search(r'<div[^>]*id="bgMedia_' + re.escape(HOME_HERO['section']) + r'"', doc)
+    if not m:
+        return doc
+    img = re.compile(r'<img\b[^>]*>').search(doc, m.end())
+    name, widths = HOME_HERO['image'], HOME_HERO['widths']
+    srcset = ', '.join(f'assets/media/{name}-{w}.jpg {w}w' for w in widths)
+    tag = (f'<img src="assets/media/{name}-{widths[1]}.jpg" srcset="{srcset}" sizes="100vw" '
+           f'alt="{html.escape(HOME_HERO["alt"])}" fetchpriority="high" data-culcha-hero="1" '
+           f'style="display:block;width:100%;height:100%;object-fit:cover;object-position:{HOME_HERO["focus"]};">')
+    return doc[:img.start()] + tag + doc[img.end():]
 
 
 def case_like(word, repl):
@@ -258,6 +279,10 @@ def main():
         os.remove(manifest)
     move_asset_folders()
     make_favicon()
+    hero_src = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'assets')
+    for w in HOME_HERO['widths']:
+        name = f"{HOME_HERO['image']}-{w}.jpg"
+        shutil.copyfile(os.path.join(hero_src, name), os.path.join(SITE, 'assets', 'media', name))
     for root, _, files in os.walk(os.path.join(SITE, 'assets')):
         for name in files:
             if name.endswith(('.css', '.js')):
@@ -276,6 +301,7 @@ def main():
         doc = orig = open(path, encoding='utf-8').read()
 
         doc = make_placeholder(doc, page_dir)
+        doc = set_home_hero(doc, page_dir)
         doc = re.sub(r'(© Copyright CULCHA Foundation )\d{4}', r'\g<1>' + COPYRIGHT_YEAR, doc)
         doc, menu_done = rebuild_menu(doc, page_dir)
         if 'culcha-menu.js' not in doc and re.search(r'[a-z]+ui-vertical-menu', doc):

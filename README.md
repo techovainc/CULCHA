@@ -51,6 +51,7 @@ npm run customize    # re-apply CULCHA's edits (see below)
 - It rebuilds the menu tray from the `MENU` list at the top of the script: Home, MUSIC (Podcast), ART (Vision), a **CULCHA** folder (WHO WE ARE, CULCHA Space, Contribute, Volunteer) and ACADEMY.
 - It adds `scripts/culcha-menu.js`, which opens and closes the tray and expands the dropdown. The Wix JavaScript that used to do this is removed by the clone.
 
+- It sets the homepage hero background to the guitar photo from the CULCHA Space page. The settings are in `HOME_HERO`, and the image files are in `scripts/assets/`. The photo fills the section on every screen size and stays centered on its focal point (`focus`), so phones show the same hand and sound hole as desktop.
 - It replaces the two members-only pages, ART (`/asetan`) and ACADEMY (`/forum`), which were Wix's "403 Forbidden" page, with a CULCHA "coming soon" page. The message is set in `PLACEHOLDER_TEXT`.
 - It removes Wix from the site's code:
   - Wix meta tags, build comments and links.
