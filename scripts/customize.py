@@ -7,7 +7,7 @@
 2. Menu tray built from MENU (CULCHA folder after ART).
 3. Adds assets/culcha-menu.js so the tray and dropdown work without Wix.
 4. Replaces Wix's "403 Forbidden" pages (PLACEHOLDERS) with a CULCHA "coming soon" page.
-5. Homepage hero background -> HOME_HERO image, framed on its focal point on every screen size.
+5. Hero backgrounds (HEROES: homepage, CULCHA Space) -> local photos, framed on their focal point on every screen size.
 6. Homepage design elements: assets/culcha-art.css + painted SVGs in assets/art (see scripts/art).
 7. Header on every page: transparent at the top, pinned and white once scrolled (culcha-header.css/.js).
 8. Removes REMOVE_ELEMENTS (Wix-only widgets such as the member login) from the markup.
@@ -48,10 +48,16 @@ PLACEHOLDER_TEMPLATE = 'space'  # page whose header, menu and footer the placeho
 PLACEHOLDER_TEXT = 'This page is coming soon. Please check back later.'
 FAVICON_SOURCE = 'M_A_C_20Logo'  # start of the logo image's file name in assets/
 
-# Homepage hero: background photo of the first section. Sized copies live in scripts/assets/<image>-<width>.jpg.
-# focus is the point kept in view on every screen size (x% y%); the guitar photo's focal point in Wix was 57% 41%.
-HOME_HERO = {'section': 'comp-l4ihbx4f', 'image': 'home-hero', 'widths': (800, 1400, 2000), 'focus': '57% 41%',
-             'alt': 'Hands with silver rings resting on an acoustic guitar'}
+# Hero backgrounds, by page folder ('' = homepage): the photo behind each page's first section.
+# Sized copies live in scripts/assets/<image>-<width>.jpg. focus is the point kept in view on every
+# screen size (x% y%). The guitar photo's focal point in Wix was 57% 41%. The face-paint photo
+# (homepage CULCHA section) only exists at 640px, so it also has a sharpened 1280px upscale.
+HEROES = {
+    '': {'section': 'comp-l4ihbx4f', 'image': 'home-hero', 'widths': (800, 1400, 2000), 'focus': '57% 41%',
+         'alt': 'Hands with silver rings resting on an acoustic guitar'},
+    'space': {'section': 'comp-l1gyjn0u', 'image': 'space-hero', 'widths': (640, 1280), 'focus': '50% 66%',
+              'alt': 'Woman in a gold head wrap with white face paint'},
+}
 
 # Elements removed from every page, by the end of their id (the start differs per page).
 REMOVE_ELEMENTS = {
@@ -165,18 +171,20 @@ def make_placeholder(doc, page_dir):
     return tpl[:s] + main_open + placeholder_section(label, page_dir) + '</main>' + tpl[e:]
 
 
-def set_home_hero(doc, page_dir):
-    if page_dir:
+def set_hero(doc, page_dir):
+    hero = HEROES.get(page_dir)
+    if not hero:
         return doc
-    m = re.search(r'<div[^>]*id="bgMedia_' + re.escape(HOME_HERO['section']) + r'"', doc)
+    m = re.search(r'<div[^>]*id="bgMedia_' + re.escape(hero['section']) + r'"', doc)
     if not m:
         return doc
     img = re.compile(r'<img\b[^>]*>').search(doc, m.end())
-    name, widths = HOME_HERO['image'], HOME_HERO['widths']
-    srcset = ', '.join(f'assets/media/{name}-{w}.jpg {w}w' for w in widths)
-    tag = (f'<img src="assets/media/{name}-{widths[1]}.jpg" srcset="{srcset}" sizes="100vw" '
-           f'alt="{html.escape(HOME_HERO["alt"])}" fetchpriority="high" data-culcha-hero="1" '
-           f'style="display:block;width:100%;height:100%;object-fit:cover;object-position:{HOME_HERO["focus"]};">')
+    name, widths = hero['image'], hero['widths']
+    base = '../' * len(page_dir.split('/')) if page_dir else ''
+    srcset = ', '.join(f'{base}assets/media/{name}-{w}.jpg {w}w' for w in widths)
+    tag = (f'<img src="{base}assets/media/{name}-{widths[len(widths) // 2]}.jpg" srcset="{srcset}" sizes="100vw" '
+           f'alt="{html.escape(hero["alt"])}" fetchpriority="high" data-culcha-hero="1" '
+           f'style="display:block;width:100%;height:100%;object-fit:cover;object-position:{hero["focus"]};">')
     return doc[:img.start()] + tag + doc[img.end():]
 
 
@@ -317,9 +325,10 @@ def main():
         if name.endswith('.svg'):
             shutil.copyfile(os.path.join(here, 'art', name), os.path.join(SITE, 'assets', 'art', name))
     hero_src = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'assets')
-    for w in HOME_HERO['widths']:
-        name = f"{HOME_HERO['image']}-{w}.jpg"
-        shutil.copyfile(os.path.join(hero_src, name), os.path.join(SITE, 'assets', 'media', name))
+    for hero in HEROES.values():
+        for w in hero['widths']:
+            name = f"{hero['image']}-{w}.jpg"
+            shutil.copyfile(os.path.join(hero_src, name), os.path.join(SITE, 'assets', 'media', name))
     for root, _, files in os.walk(os.path.join(SITE, 'assets')):
         for name in files:
             if name.endswith(('.css', '.js')):
@@ -338,7 +347,7 @@ def main():
         doc = orig = open(path, encoding='utf-8').read()
 
         doc = make_placeholder(doc, page_dir)
-        doc = set_home_hero(doc, page_dir)
+        doc = set_hero(doc, page_dir)
         doc = remove_elements(doc)
         if '<header' in doc and 'culcha-header.css' not in doc:
             css = os.path.relpath(os.path.join('assets', 'culcha-header.css'), page_dir or '.')
