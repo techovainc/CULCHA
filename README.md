@@ -17,6 +17,25 @@ A static copy of the CULCHA Foundation site
 npm run serve        # then open http://localhost:8080
 ```
 
+## Deploy with Docker / Coolify
+
+The repo includes a `Dockerfile` that serves `site/` with nginx on port **80**.
+
+```bash
+docker build -t culcha-site .
+docker run -p 8080:80 culcha-site      # then open http://localhost:8080
+```
+
+In **Coolify**:
+
+1. Add a new resource and choose this GitHub repository and branch.
+2. Set **Build Pack** to **Dockerfile** (Coolify picks up the `Dockerfile` in the repo root).
+3. Set **Ports Exposes** to `80`.
+4. Add your domain, for example `https://culcha.org`. Coolify's proxy handles HTTPS.
+5. Deploy.
+
+The container has a built-in health check at `/healthz`, which Coolify uses to mark the deployment healthy. Clean URLs such as `/donate` work, and assets in `/assets/` are cached for 30 days.
+
 ## Re-run the clone
 
 ```bash

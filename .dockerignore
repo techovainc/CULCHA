@@ -1,0 +1,7 @@
+node_modules
+.git
+scripts
+*.md
+package*.json
+Dockerfile
+.dockerignore
