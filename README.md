@@ -52,6 +52,12 @@ npm run customize    # re-apply CULCHA's edits (see below)
 - It adds `scripts/culcha-menu.js`, which opens and closes the tray and expands the dropdown. The Wix JavaScript that used to do this is removed by the clone.
 
 - It sets the homepage hero background to the guitar photo from the CULCHA Space page. The settings are in `HOME_HERO`, and the image files are in `scripts/assets/`. The photo fills the section on every screen size and stays centered on its focal point (`focus`), so phones show the same hand and sound hole as desktop.
+- It adds the homepage design elements: `scripts/culcha-art.css` plus hand-painted SVG shapes in `scripts/art/`. Regenerate the shapes with `python3 scripts/art/generate.py`. They use the logo palette:
+  - a torn-paper edge with a paint streak under the hero
+  - painted blocks behind the Music/Art/Culcha tiles
+  - face-paint dot ornaments on the intro and the footer
+  - a brush swash behind each photo pair (red Music, purple Art, blue Culcha, gold Video)
+  - brush underlines under the section titles
 - It replaces the two members-only pages, ART (`/asetan`) and ACADEMY (`/forum`), which were Wix's "403 Forbidden" page, with a CULCHA "coming soon" page. The message is set in `PLACEHOLDER_TEXT`.
 - It removes Wix from the site's code:
   - Wix meta tags, build comments and links.

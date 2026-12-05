@@ -8,7 +8,8 @@
 3. Adds assets/culcha-menu.js so the tray and dropdown work without Wix.
 4. Replaces Wix's "403 Forbidden" pages (PLACEHOLDERS) with a CULCHA "coming soon" page.
 5. Homepage hero background -> HOME_HERO image, framed on its focal point on every screen size.
-6. Removes Wix branding from the code: meta tags, comments, favicon, links, asset folder
+6. Homepage design elements: assets/culcha-art.css + painted SVGs in assets/art (see scripts/art).
+7. Removes Wix branding from the code: meta tags, comments, favicon, links, asset folder
    names, class/variable names, and the last files still loaded from Wix's servers.
 """
 import html
@@ -279,6 +280,12 @@ def main():
         os.remove(manifest)
     move_asset_folders()
     make_favicon()
+    here = os.path.dirname(os.path.abspath(__file__))
+    shutil.copyfile(os.path.join(here, 'culcha-art.css'), os.path.join(SITE, 'assets', 'culcha-art.css'))
+    os.makedirs(os.path.join(SITE, 'assets', 'art'), exist_ok=True)
+    for name in os.listdir(os.path.join(here, 'art')):
+        if name.endswith('.svg'):
+            shutil.copyfile(os.path.join(here, 'art', name), os.path.join(SITE, 'assets', 'art', name))
     hero_src = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'assets')
     for w in HOME_HERO['widths']:
         name = f"{HOME_HERO['image']}-{w}.jpg"
@@ -302,6 +309,8 @@ def main():
 
         doc = make_placeholder(doc, page_dir)
         doc = set_home_hero(doc, page_dir)
+        if not page_dir and 'culcha-art.css' not in doc:
+            doc = doc.replace('</head>', '<link rel="stylesheet" href="assets/culcha-art.css"></head>', 1)
         doc = re.sub(r'(© Copyright CULCHA Foundation )\d{4}', r'\g<1>' + COPYRIGHT_YEAR, doc)
         doc, menu_done = rebuild_menu(doc, page_dir)
         if 'culcha-menu.js' not in doc and re.search(r'[a-z]+ui-vertical-menu', doc):

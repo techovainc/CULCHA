@@ -1,0 +1,145 @@
+#!/usr/bin/env python3
+"""Generate the hand-painted SVG design elements used on the homepage.
+
+  python3 scripts/art/generate.py      # writes the .svg files next to this script
+
+Shapes are drawn with seeded randomness (rough edges) plus SVG turbulence filters
+(dry-brush streaks), so they look painted but are reproducible. Files ending in
+-mask.svg are black shapes used as CSS masks, so any colour/gradient can fill them.
+"""
+import math
+import os
+import random
+
+OUT = os.path.dirname(os.path.abspath(__file__))
+RED, GOLD, BLUE, PURPLE = '#E8141B', '#F2A814', '#1A2EDC', '#8F1FD0'
+
+
+def write(name, body, w, h, aspect='none'):
+    svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" '
+           f'preserveAspectRatio="{aspect}">{body}</svg>\n')
+    with open(os.path.join(OUT, name), 'w') as f:
+        f.write(svg)
+
+
+def pts(points):
+    return ' '.join(f'{x:.1f},{y:.1f}' for x, y in points)
+
+
+def brush_filter(fid, streak_freq='0.002 0.35', edge=6, seed=3, dry=0.2):
+    """Rough edges (displacement) + horizontal dry-brush streaks (alpha cut by turbulence).
+    dry is roughly the share of the stroke left unpainted by bristle gaps."""
+    return (
+        f'<filter id="{fid}" x="-5%" y="-20%" width="110%" height="140%">'
+        f'<feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="3" seed="{seed}" result="n1"/>'
+        f'<feDisplacementMap in="SourceGraphic" in2="n1" scale="{edge}" xChannelSelector="R" yChannelSelector="G" result="rough"/>'
+        f'<feTurbulence type="fractalNoise" baseFrequency="{streak_freq}" numOctaves="2" seed="{seed + 7}" result="n2"/>'
+        # turn noise into a mostly-opaque alpha with thin gaps (bristle streaks)
+        f'<feColorMatrix in="n2" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  12 0 0 0 {-12 * (0.5 + 0.55 * (0.5 - dry)):.2f}" result="streaks"/>'
+        f'<feComposite in="rough" in2="streaks" operator="out"/>'
+        f'</filter>')
+
+
+def stroke_shape(rng, length, thick, y0=0.0, wave=0.0, waves=1.0, taper=0.12, steps=90):
+    """Closed polygon of a tapered brush stroke running left->right."""
+    top, bot = [], []
+    for i in range(steps + 1):
+        t = i / steps
+        x = t * length
+        cy = y0 + wave * math.sin(t * math.pi * 2 * waves)
+        # taper both ends, slightly blunter at the start (brush lands, then lifts)
+        k = min(1.0, t / taper * 1.4, (1 - t) / taper)
+        k = max(0.05, k) ** 0.6
+        half = thick / 2 * k * (1 + rng.uniform(-0.08, 0.08))
+        top.append((x, cy - half + rng.uniform(-1.5, 1.5)))
+        bot.append((x, cy + half + rng.uniform(-1.5, 1.5)))
+    return top + bot[::-1]
+
+
+def underline():
+    rng = random.Random(11)
+    w, h = 600, 60
+    shape = stroke_shape(rng, 580, 34, y0=30, wave=4, waves=0.5)
+    shape = [(x + 10, y) for x, y in shape]
+    body = brush_filter('f', streak_freq='0.003 0.5', edge=5, dry=0.22) + \
+        f'<polygon points="{pts(shape)}" fill="#000" filter="url(#f)"/>'
+    write('stroke-mask.svg', body, w, h)
+
+
+def block():
+    rng = random.Random(5)
+    w = h = 400
+    edge = []
+    for side in range(4):
+        for i in range(24):
+            t = i / 24
+            j = rng.uniform(-7, 7)
+            p = [(20 + 360 * t, 20 + j), (380 + j, 20 + 360 * t), (380 - 360 * t, 380 + j), (20 + j, 380 - 360 * t)][side]
+            edge.append(p)
+    body = brush_filter('f', streak_freq='0.003 0.12', edge=14, dry=0.12, seed=9) + \
+        f'<polygon points="{pts(edge)}" fill="#000" filter="url(#f)"/>'
+    write('block-mask.svg', body, w, h)
+
+
+def swash(name, w, h, angle, length, thick, wave, seed):
+    """One sweeping stroke drawn horizontally, then rotated, so streaks follow the brush direction."""
+    rng = random.Random(seed)
+    shape = stroke_shape(rng, length, thick, y0=0, wave=wave, waves=1.0, taper=0.18, steps=140)
+    shape = [(x - length / 2 + w / 2, y + h / 2) for x, y in shape]
+    body = brush_filter('f', streak_freq='0.0015 0.08', edge=18, dry=0.2, seed=seed) + \
+        f'<g transform="rotate({angle} {w / 2} {h / 2})"><polygon points="{pts(shape)}" fill="#000" filter="url(#f)"/></g>'
+    write(name, body, w, h)
+
+
+def torn_edge():
+    """Hero bottom: logo-gradient paint streak above a torn white paper edge."""
+    rng = random.Random(21)
+    w, h = 1440, 110
+    streak = stroke_shape(rng, 1500, 26, y0=44, wave=6, waves=1.5, taper=0.06, steps=160)
+    streak = [(x - 30, y) for x, y in streak]
+    paper = [(-10, h + 5)]
+    x, y = -10, 64
+    while x < w + 10:
+        y = min(86, max(60, y + rng.uniform(-6, 6)))
+        paper.append((x, y))
+        x += rng.uniform(6, 22)
+    paper.append((w + 10, h + 5))
+    body = (
+        f'<defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="{BLUE}"/>'
+        f'<stop offset=".35" stop-color="{PURPLE}"/><stop offset=".65" stop-color="{RED}"/>'
+        f'<stop offset="1" stop-color="{GOLD}"/></linearGradient>'
+        + brush_filter('f', streak_freq='0.002 0.45', edge=5, dry=0.18, seed=4)
+        + '<filter id="t" x="-2%" y="-50%" width="104%" height="200%"><feTurbulence type="fractalNoise" '
+          'baseFrequency="0.08" numOctaves="2" seed="2"/><feDisplacementMap in="SourceGraphic" scale="6"/></filter></defs>'
+        f'<polygon points="{pts(streak)}" fill="url(#g)" filter="url(#f)"/>'
+        f'<polygon points="{pts(paper)}" fill="#fff" filter="url(#t)"/>')
+    write('torn-edge.svg', body, w, h)
+
+
+def dots():
+    """Face-paint dot ornament: a teardrop flanked by dots that shrink outwards."""
+    w, h = 420, 44
+    cx, cy = w / 2, h / 2
+    colors = [RED, PURPLE, BLUE, GOLD]
+    parts = [f'<path d="M{cx},{cy - 15} C{cx + 9},{cy - 2} {cx + 8},{cy + 13} {cx},{cy + 13} '
+             f'C{cx - 8},{cy + 13} {cx - 9},{cy - 2} {cx},{cy - 15}Z" fill="{GOLD}"/>']
+    for i in range(1, 9):
+        r = max(3.2, 9.5 - i * 0.8)
+        dx = 16 + i * 23
+        c = colors[(i - 1) % 4]
+        for sx in (-1, 1):
+            parts.append(f'<circle cx="{cx + sx * dx:.1f}" cy="{cy + (1.5 if i % 2 else -1.5):.1f}" r="{r:.1f}" fill="{c}"/>')
+    body = ('<filter id="p"><feTurbulence type="fractalNoise" baseFrequency="0.3" numOctaves="2" seed="6"/>'
+            '<feDisplacementMap in="SourceGraphic" scale="2.2"/></filter>'
+            f'<g filter="url(#p)">{"".join(parts)}</g>')
+    write('dots.svg', body, w, h, aspect='xMidYMid meet')
+
+
+if __name__ == '__main__':
+    underline()
+    block()
+    swash('swash-mask.svg', 1440, 1024, angle=-24, length=1750, thick=300, wave=40, seed=13)
+    swash('swash-v-mask.svg', 390, 1300, angle=-72, length=1500, thick=250, wave=26, seed=17)
+    torn_edge()
+    dots()
+    print('wrote', sorted(f for f in os.listdir(OUT) if f.endswith('.svg')))
