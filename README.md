@@ -41,7 +41,18 @@ The container has a built-in health check at `/healthz`, which Coolify uses to m
 ```bash
 npm install
 npm run clone        # or: node scripts/clone.js <startUrl> <outDir>
+npm run customize    # re-apply CULCHA's edits (see below)
 ```
+
+### Site edits on top of the clone
+
+`scripts/customize.py` applies our changes to the cloned pages. It is safe to run more than once:
+
+- It sets the footer copyright year (`COPYRIGHT_YEAR`).
+- It rebuilds the menu tray as one **CULCHA** folder whose dropdown holds every page. The order is in the `MENU` list at the top of the script.
+- It adds `scripts/culcha-menu.js`, which opens and closes the tray and expands the dropdown. The Wix JavaScript that used to do this is removed by the clone.
+
+Always run it after a fresh clone, or the edits are lost.
 
 Environment variables:
 
