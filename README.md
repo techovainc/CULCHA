@@ -8,7 +8,6 @@ A static copy of the CULCHA Foundation site
 - `site/`: the cloned website. Open it with any static file host.
   - `site/index.html` is the home page; each other page is at `site/<slug>/index.html`.
   - `site/assets/` holds the downloaded images, fonts, CSS and videos.
-  - `site/manifest.json` lists every page that was captured and its source URL.
 - `scripts/clone.js`: the Puppeteer crawler that builds `site/`.
 
 ## Preview locally
@@ -52,7 +51,17 @@ npm run customize    # re-apply CULCHA's edits (see below)
 - It rebuilds the menu tray from the `MENU` list at the top of the script: Home, MUSIC (Podcast), ART (Vision), a **CULCHA** folder (WHO WE ARE, CULCHA Space, Contribute, Volunteer) and ACADEMY.
 - It adds `scripts/culcha-menu.js`, which opens and closes the tray and expands the dropdown. The Wix JavaScript that used to do this is removed by the clone.
 
+- It replaces the two members-only pages, ART (`/asetan`) and ACADEMY (`/forum`), which were Wix's "403 Forbidden" page, with a CULCHA "coming soon" page. The message is set in `PLACEHOLDER_TEXT`.
+- It removes Wix from the site's code:
+  - Wix meta tags, build comments and links.
+  - Wix's favicon, replaced with one made from the CULCHA logo.
+  - Asset folder names, which become `assets/media`, `assets/static`, `assets/site` and `assets/video`.
+  - Class and variable names (`wix` becomes `cul`).
+  - The canonical and share links, which now point to culcha.org.
+
 Always run it after a fresh clone, or the edits are lost.
+
+The festival and Royally Speaking videos were too big to clone directly. They are compressed 720p copies in `site/assets/video/<id>.mp4`, and `customize.py` points the pages at them when they are present.
 
 Environment variables:
 
@@ -70,6 +79,4 @@ What the crawler does:
 ## Limitations
 
 - **This is a static copy.** Features that ran on Wix's servers do not work: member login, forms, the forum, the donate/PayPal widget and the cookie settings. To keep them, replace them with a third-party service, for example Formspree for forms or a PayPal/Stripe donate link.
-- `/asetan` and `/forum` serve Wix's "403 Forbidden" page on the live site (they are members-only or restricted), so the clone has that error page too.
-- Two 1080p videos are larger than `MAX_ASSET_MB`, so they still load from `video.wixstatic.com`.
 - Wix's CSS is generated and machine-named (for example `.comp-l5k548oy`). It is fine to host as-is, but hand edits are easier on a rebuilt site.

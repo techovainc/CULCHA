@@ -1,6 +1,6 @@
 /* Menu tray behaviour for the static CULCHA site.
- * The Wix runtime that used to open the tray and expand dropdowns was removed
- * by the clone, so this re-creates it using the same CSS classes Wix toggles. */
+ * Opens/closes the menu tray and expands its dropdowns by toggling the
+ * classes the site's stylesheets already define for those states. */
 (function () {
   var tray = document.querySelector('div[id^="comp-"][id$="_r_comp-l5k52qk8"]');
   if (!tray) return;

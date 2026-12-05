@@ -6,6 +6,9 @@
 1. Footer copyright year -> COPYRIGHT_YEAR.
 2. Menu tray built from MENU (CULCHA folder after ART).
 3. Adds assets/culcha-menu.js so the tray and dropdown work without Wix.
+4. Replaces Wix's "403 Forbidden" pages (PLACEHOLDERS) with a CULCHA "coming soon" page.
+5. Removes Wix branding from the code: meta tags, comments, favicon, links, asset folder
+   names, class/variable names, and the last files still loaded from Wix's servers.
 """
 import html
 import os
@@ -14,6 +17,7 @@ import shutil
 import sys
 
 import bs4
+from PIL import Image
 
 SITE = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(__file__), '..', 'site'))
 COPYRIGHT_YEAR = '2027'
@@ -33,6 +37,23 @@ MENU = [
     ('forum', 'ACADEMY', None),
 ]
 
+SITE_URL = 'https://culcha.org'
+# Pages that are Wix's "403 Forbidden" page on the live site -> label for the placeholder.
+PLACEHOLDERS = {'asetan': 'ART', 'forum': 'ACADEMY'}
+PLACEHOLDER_TEMPLATE = 'space'  # page whose header, menu and footer the placeholder reuses
+PLACEHOLDER_TEXT = 'This page is coming soon. Please check back later.'
+FAVICON_SOURCE = 'M_A_C_20Logo'  # start of the logo image's file name in assets/
+
+# Downloaded asset folders, named after Wix's CDN hosts -> neutral names.
+HOST_DIRS = {
+    'static.wixstatic.com': 'media',
+    'video.wixstatic.com': 'video',
+    'music.wixstatic.com': 'audio',
+    'static.parastorage.com': 'static',
+    'siteassets.parastorage.com': 'site',
+}
+WIX_URL = re.compile(r'(?:https?:)?//[a-z0-9.-]*(?:wix|parastorage)[a-z0-9.-]*\.(?:com|net)[^"\'\s)<>]*', re.I)
+
 TOP_LI = 'Onlmt7 GrMktH WIf5uD wixui-vertical-menu__item'
 HAS_SUB = 'Hp2waC'
 SUB_LI = 'Onlmt7 GrMktH jieHoL wixui-vertical-menu__item'
@@ -47,9 +68,10 @@ def page_href(page_dir, target):
 
 
 def rebuild_menu(doc, page_dir):
-    start = doc.find('wixui-vertical-menu')
-    if start < 0:
+    m = re.search(r'[a-z]+ui-vertical-menu', doc)
+    if not m:
         return doc, False
+    start = m.start()
     s = doc.rfind('<nav', 0, start)
     e = doc.find('</nav>', start) + len('</nav>')
     nav_raw = doc[s:e]
@@ -58,7 +80,7 @@ def rebuild_menu(doc, page_dir):
     ul_class = ' '.join(nav.ul.get('class', []))
     sub_ul_class = ' '.join(nav.ul.find('ul').get('class', [])) if nav.ul.find('ul') else 'tFexI9 wixui-vertical-menu__submenu'
     # Raw chevron markup (bs4 would lowercase the SVG's viewBox).
-    arrow = re.search(r'<div class="[^"]*wixui-vertical-menu__arrow">.*?</div>', nav_raw, re.S).group(0)
+    arrow = re.search(r'<div class="[^"]*ui-vertical-menu__arrow">.*?</div>', nav_raw, re.S).group(0)
 
     current = os.path.normpath(page_dir or '.')
     is_cur = lambda target: target is not None and os.path.normpath(target or '.') == current
@@ -97,11 +119,154 @@ def rebuild_menu(doc, page_dir):
     return doc[:s] + new_nav + doc[e:], True
 
 
+def placeholder_section(label, page_dir):
+    home = page_href(page_dir, '')
+    text = 'margin:0;max-width:560px;width:100%;white-space:normal;overflow-wrap:break-word;color:#333;font-size:18px;line-height:1.6'
+    return (
+        '<section data-culcha-placeholder="1" style="box-sizing:border-box;width:100%;min-height:70vh;display:flex;'
+        'flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:28px;'
+        'padding:140px 24px;background:#fff">'
+        f'<h1 class="font_2" style="margin:0;white-space:normal">{html.escape(label)}</h1>'
+        f'<p class="font_8" style="{text}">{html.escape(PLACEHOLDER_TEXT)}</p>'
+        f'<a href="{home}" class="font_8" style="display:inline-block;padding:12px 32px;border:1px solid #333;'
+        'border-radius:999px;text-decoration:none;color:#333;font-size:16px;white-space:nowrap">Back to home</a></section>')
+
+
+def make_placeholder(doc, page_dir):
+    """Turn Wix's 403 page into a CULCHA page: template header/menu/footer + a short message."""
+    label = PLACEHOLDERS.get(page_dir)
+    if not label:
+        return doc
+    if 'data-culcha-placeholder' in doc:  # already converted: refresh the message block only
+        return re.sub(r'<section data-culcha-placeholder.*?</section>', lambda m: placeholder_section(label, page_dir), doc, flags=re.S)
+    if '403' not in doc[:doc.find('</title>')]:
+        return doc
+    tpl_path = os.path.join(SITE, PLACEHOLDER_TEMPLATE, 'index.html')
+    tpl = open(tpl_path, encoding='utf-8').read()  # same folder depth, so relative links still work
+    tpl_title = re.search(r'<title>(.*?)</title>', tpl, re.S).group(1)
+    tpl = tpl.replace(tpl_title, html.escape(f'{label} | CULCHA'))
+    tpl = re.sub(r'<meta (?:name|property)="(?:description|og:description|twitter:description)"[^>]*>', '', tpl)
+    s = tpl.find('<main'); e = tpl.find('</main>') + len('</main>')
+    main_open = tpl[s:tpl.index('>', s) + 1]
+    return tpl[:s] + main_open + placeholder_section(label, page_dir) + '</main>' + tpl[e:]
+
+
+def case_like(word, repl):
+    return repl.upper() if word.isupper() else repl.capitalize() if word[0].isupper() else repl
+
+
+def rename_token(text):
+    """wix -> cul, keeping case (wixui -> cului, Wix -> Cul, WIX_ADS -> CUL_ADS)."""
+    return re.sub(r'wix', lambda m: case_like(m.group(0), 'cul'), text, flags=re.I)
+
+
+def outside_data_uris(text, fn):
+    """Apply fn to text but leave data: URIs (base64 could contain 'wix' by chance) untouched."""
+    parts = re.split(r'(data:[^"\'\s)]+)', text)
+    return ''.join(p if i % 2 else fn(p) for i, p in enumerate(parts))
+
+
+def move_asset_folders():
+    assets = os.path.join(SITE, 'assets')
+    for old, new in HOST_DIRS.items():
+        src = os.path.join(assets, old)
+        if not os.path.isdir(src):
+            continue
+        dst = os.path.join(assets, new)
+        os.makedirs(dst, exist_ok=True)
+        for name in os.listdir(src):
+            shutil.move(os.path.join(src, name), os.path.join(dst, name))
+        os.rmdir(src)
+    for root, _, files in os.walk(assets):
+        for name in files:
+            if re.search('wix', name, re.I):
+                os.replace(os.path.join(root, name), os.path.join(root, rename_token(name)))
+
+
+def make_favicon():
+    out = os.path.join(SITE, 'assets', 'favicon.png')
+    media = os.path.join(SITE, 'assets', 'media')
+    if os.path.exists(out) or not os.path.isdir(media):
+        return
+    logos = [os.path.join(media, f) for f in os.listdir(media) if f.startswith(FAVICON_SOURCE)]
+    if not logos:
+        return
+    img = Image.open(max(logos, key=os.path.getsize)).convert('RGBA')
+    img = img.crop(img.getbbox() or (0, 0, *img.size))
+    side = max(img.size)
+    square = Image.new('RGBA', (side, side), (0, 0, 0, 0))
+    square.paste(img, ((side - img.width) // 2, (side - img.height) // 2))
+    square.resize((192, 192), Image.LANCZOS).save(out)
+    square.resize((32, 32), Image.LANCZOS).save(os.path.join(SITE, 'assets', 'favicon-32.png'))
+
+
+def local_video(url):
+    """A remote Wix video we keep a compressed copy of in assets/video/<id>.mp4."""
+    m = re.search(r'/video/([0-9a-f]+_[0-9a-f]+)/', url)
+    if m and os.path.exists(os.path.join(SITE, 'assets', 'video', m.group(1) + '.mp4')):
+        return f'assets/video/{m.group(1)}.mp4'
+    return None
+
+
+def clean_text_asset(text):
+    """CSS/JS: neutral folder names, no source maps or Wix URLs, renamed identifiers."""
+    for old, new in HOST_DIRS.items():
+        text = re.sub(r'(?<!//)(?<![\w.-])' + re.escape(old) + '/', new + '/', text)
+    text = re.sub(r'/\*# sourceMappingURL=[^*]*\*/', '', text)
+    text = re.sub(r'url\((["\']?)' + WIX_URL.pattern + r'\1\)', 'url(data:,)', text, flags=re.I)  # fonts Wix 404s too
+    text = WIX_URL.sub('', text)
+    return outside_data_uris(text, rename_token)
+
+
+def clean_page(doc, page_dir):
+    rel = lambda p: os.path.relpath(p, page_dir or '.')
+    for old, new in HOST_DIRS.items():
+        doc = re.sub(r'(?<!//)(?<![\w.-])' + re.escape(old) + '/', new + '/', doc)
+    # Wix-only head tags.
+    doc = re.sub(r'<meta [^>]*(?:name="generator"|http-equiv="X-Wix-)[^>]*>\s*', '', doc)
+    doc = re.sub(r'<link [^>]*rel="(?:icon|shortcut icon|apple-touch-icon|mask-icon)"[^>]*>\s*', '', doc)
+    doc = re.sub(r'<link [^>]*(?:blog-feed\.xml|rel="alternate" type="application/rss)[^>]*>\s*', '', doc)
+    icons = (f'<link rel="icon" type="image/png" sizes="32x32" href="{rel("assets/favicon-32.png")}">'
+             f'<link rel="icon" type="image/png" sizes="192x192" href="{rel("assets/favicon.png")}">'
+             f'<link rel="apple-touch-icon" href="{rel("assets/favicon.png")}">')
+    if 'assets/favicon.png' not in doc:
+        doc = doc.replace('</head>', icons + '</head>', 1)
+    # Canonical and share links: culcha.org instead of the Wix address; share images need absolute URLs.
+    url = SITE_URL + ('/' + page_dir + '/' if page_dir else '/')
+    doc = re.sub(r'(<link rel="canonical" href=")[^"]*', r'\g<1>' + url, doc)
+    doc = re.sub(r'(<meta property="og:url" content=")[^"]*', r'\g<1>' + url, doc)
+    doc = re.sub(r'(<meta (?:property="og:image"|name="twitter:image") content=")(?!https?:)([^"]*)',
+                 lambda m: m.group(1) + SITE_URL + '/' + os.path.normpath(os.path.join(page_dir, m.group(2))), doc)
+    doc = re.sub(r'<!--(?!\[if).*?-->', '', doc, flags=re.S)  # Wix build comments
+    # Videos still on Wix's servers -> local compressed copies.
+    doc = WIX_URL.sub(lambda m: rel(local_video(m.group(0))) if local_video(m.group(0)) else m.group(0), doc)
+    doc = re.sub(r'(<style[^>]*>)(.*?)(</style>)', lambda m: m.group(1) + clean_text_asset(m.group(2)) + m.group(3), doc, flags=re.S)
+    leftovers = sorted(set(WIX_URL.findall(doc)))
+    for u in leftovers:
+        print(f'  note: {page_dir or "home"} still references {u[:100]}')
+    doc = re.sub(r'\n\s*\n+', '\n', doc)
+    return outside_data_uris(doc, rename_token)
+
+
 def main():
     changed = 0
     os.makedirs(os.path.join(SITE, 'assets'), exist_ok=True)
     shutil.copyfile(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'culcha-menu.js'),
                     os.path.join(SITE, 'assets', 'culcha-menu.js'))
+    manifest = os.path.join(SITE, 'manifest.json')  # crawl log listing the old Wix addresses
+    if os.path.exists(manifest):
+        os.remove(manifest)
+    move_asset_folders()
+    make_favicon()
+    for root, _, files in os.walk(os.path.join(SITE, 'assets')):
+        for name in files:
+            if name.endswith(('.css', '.js')):
+                path = os.path.join(root, name)
+                text = open(path, encoding='utf-8', errors='surrogateescape').read()
+                new = clean_text_asset(text)
+                if new != text:
+                    open(path, 'w', encoding='utf-8', errors='surrogateescape').write(new)
+                    changed += 1
     for root, _, files in os.walk(SITE):
         if 'index.html' not in files or '/assets' in root:
             continue
@@ -110,17 +275,19 @@ def main():
         page_dir = '' if page_dir == '.' else page_dir
         doc = orig = open(path, encoding='utf-8').read()
 
+        doc = make_placeholder(doc, page_dir)
         doc = re.sub(r'(© Copyright CULCHA Foundation )\d{4}', r'\g<1>' + COPYRIGHT_YEAR, doc)
         doc, menu_done = rebuild_menu(doc, page_dir)
-        if 'culcha-menu.js' not in doc and 'wixui-vertical-menu' in doc:
+        if 'culcha-menu.js' not in doc and re.search(r'[a-z]+ui-vertical-menu', doc):
             src = os.path.relpath(os.path.join('assets', 'culcha-menu.js'), page_dir or '.')
             doc = doc.replace('</body>', f'<script src="{src}" defer></script>\n</body>', 1)
 
+        doc = clean_page(doc, page_dir)
         if doc != orig:
             open(path, 'w', encoding='utf-8').write(doc)
             changed += 1
             print(f'updated {os.path.relpath(path, SITE)}' + (' (menu rebuilt)' if menu_done else ''))
-    print(f'{changed} page(s) changed')
+    print(f'{changed} file(s) changed')
 
 
 if __name__ == '__main__':
