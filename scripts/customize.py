@@ -10,7 +10,8 @@
 5. Homepage hero background -> HOME_HERO image, framed on its focal point on every screen size.
 6. Homepage design elements: assets/culcha-art.css + painted SVGs in assets/art (see scripts/art).
 7. Header on every page: transparent at the top, pinned and white once scrolled (culcha-header.css/.js).
-8. Removes Wix branding from the code: meta tags, comments, favicon, links, asset folder
+8. Removes REMOVE_ELEMENTS (Wix-only widgets such as the member login) from the markup.
+9. Removes Wix branding from the code: meta tags, comments, favicon, links, asset folder
    names, class/variable names, and the last files still loaded from Wix's servers.
 """
 import html
@@ -51,6 +52,11 @@ FAVICON_SOURCE = 'M_A_C_20Logo'  # start of the logo image's file name in assets
 # focus is the point kept in view on every screen size (x% y%); the guitar photo's focal point in Wix was 57% 41%.
 HOME_HERO = {'section': 'comp-l4ihbx4f', 'image': 'home-hero', 'widths': (800, 1400, 2000), 'focus': '57% 41%',
              'alt': 'Hands with silver rings resting on an acoustic guitar'}
+
+# Elements removed from every page, by the end of their id (the start differs per page).
+REMOVE_ELEMENTS = {
+    '_r_comp-leyvrxw7': 'member login in the header (Wix members only; does nothing on a static site)',
+}
 
 # Downloaded asset folders, named after Wix's CDN hosts -> neutral names.
 HOST_DIRS = {
@@ -172,6 +178,28 @@ def set_home_hero(doc, page_dir):
            f'alt="{html.escape(HOME_HERO["alt"])}" fetchpriority="high" data-culcha-hero="1" '
            f'style="display:block;width:100%;height:100%;object-fit:cover;object-position:{HOME_HERO["focus"]};">')
     return doc[:img.start()] + tag + doc[img.end():]
+
+
+def remove_elements(doc):
+    """Cut out each REMOVE_ELEMENTS element, matching its closing tag by counting nested tags."""
+    for suffix in REMOVE_ELEMENTS:
+        while True:
+            m = re.search(r'<(\w+)[^>]*\bid="[^"]*' + re.escape(suffix) + r'"[^>]*>', doc)
+            if not m:
+                break
+            tag, depth, pos = m.group(1), 1, m.end()
+            pattern = re.compile(r'<(/?)' + tag + r'\b[^>]*?(/?)>')
+            while depth:
+                t = pattern.search(doc, pos)
+                if not t:
+                    raise ValueError(f'unbalanced <{tag}> while removing {suffix}')
+                if t.group(1):
+                    depth -= 1
+                elif not t.group(2):
+                    depth += 1
+                pos = t.end()
+            doc = doc[:m.start()] + doc[pos:]
+    return doc
 
 
 def case_like(word, repl):
@@ -311,6 +339,7 @@ def main():
 
         doc = make_placeholder(doc, page_dir)
         doc = set_home_hero(doc, page_dir)
+        doc = remove_elements(doc)
         if '<header' in doc and 'culcha-header.css' not in doc:
             css = os.path.relpath(os.path.join('assets', 'culcha-header.css'), page_dir or '.')
             js = os.path.relpath(os.path.join('assets', 'culcha-header.js'), page_dir or '.')
