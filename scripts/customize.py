@@ -9,7 +9,8 @@
 4. Replaces Wix's "403 Forbidden" pages (PLACEHOLDERS) with a CULCHA "coming soon" page.
 5. Homepage hero background -> HOME_HERO image, framed on its focal point on every screen size.
 6. Homepage design elements: assets/culcha-art.css + painted SVGs in assets/art (see scripts/art).
-7. Removes Wix branding from the code: meta tags, comments, favicon, links, asset folder
+7. Header on every page: transparent at the top, pinned and white once scrolled (culcha-header.css/.js).
+8. Removes Wix branding from the code: meta tags, comments, favicon, links, asset folder
    names, class/variable names, and the last files still loaded from Wix's servers.
 """
 import html
@@ -281,7 +282,8 @@ def main():
     move_asset_folders()
     make_favicon()
     here = os.path.dirname(os.path.abspath(__file__))
-    shutil.copyfile(os.path.join(here, 'culcha-art.css'), os.path.join(SITE, 'assets', 'culcha-art.css'))
+    for name in ('culcha-art.css', 'culcha-header.css', 'culcha-header.js'):
+        shutil.copyfile(os.path.join(here, name), os.path.join(SITE, 'assets', name))
     os.makedirs(os.path.join(SITE, 'assets', 'art'), exist_ok=True)
     for name in os.listdir(os.path.join(here, 'art')):
         if name.endswith('.svg'):
@@ -309,6 +311,11 @@ def main():
 
         doc = make_placeholder(doc, page_dir)
         doc = set_home_hero(doc, page_dir)
+        if '<header' in doc and 'culcha-header.css' not in doc:
+            css = os.path.relpath(os.path.join('assets', 'culcha-header.css'), page_dir or '.')
+            js = os.path.relpath(os.path.join('assets', 'culcha-header.js'), page_dir or '.')
+            doc = doc.replace('</head>', f'<link rel="stylesheet" href="{css}"></head>', 1)
+            doc = doc.replace('</body>', f'<script src="{js}" defer></script>\n</body>', 1)
         if not page_dir and 'culcha-art.css' not in doc:
             doc = doc.replace('</head>', '<link rel="stylesheet" href="assets/culcha-art.css"></head>', 1)
         doc = re.sub(r'(© Copyright CULCHA Foundation )\d{4}', r'\g<1>' + COPYRIGHT_YEAR, doc)

@@ -58,6 +58,7 @@ npm run customize    # re-apply CULCHA's edits (see below)
   - face-paint dot ornaments on the intro and the footer
   - a brush swash behind each photo pair (red Music, purple Art, blue Culcha, gold Video)
   - brush underlines under the section titles
+- It makes the header transparent on every page: it floats over the top of the page with a soft shade so the menu icon stays readable, stays pinned while scrolling, and fades to white with a gold menu icon once you scroll (`scripts/culcha-header.css` and `.js`).
 - It replaces the two members-only pages, ART (`/asetan`) and ACADEMY (`/forum`), which were Wix's "403 Forbidden" page, with a CULCHA "coming soon" page. The message is set in `PLACEHOLDER_TEXT`.
 - It removes Wix from the site's code:
   - Wix meta tags, build comments and links.
