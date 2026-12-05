@@ -1,0 +1,45 @@
+# CULCHA: static website clone
+
+A static copy of the CULCHA Foundation site
+(<https://culchasociety.wixstudio.com/culcha2>), captured with Puppeteer.
+
+## Layout
+
+- `site/`: the cloned website. Open it with any static file host.
+  - `site/index.html` is the home page; each other page is at `site/<slug>/index.html`.
+  - `site/assets/` holds the downloaded images, fonts, CSS and videos.
+  - `site/manifest.json` lists every page that was captured and its source URL.
+- `scripts/clone.js`: the Puppeteer crawler that builds `site/`.
+
+## Preview locally
+
+```bash
+npm run serve        # then open http://localhost:8080
+```
+
+## Re-run the clone
+
+```bash
+npm install
+npm run clone        # or: node scripts/clone.js <startUrl> <outDir>
+```
+
+Environment variables:
+
+- `CHROME_PATH`: the Chrome or Chromium binary to use (default `/opt/pw-browsers/chromium`).
+- `MAX_ASSET_MB`: files larger than this stay on Wix's CDN instead of being downloaded (default 25).
+
+What the crawler does:
+
+1. Starts at the home page and follows every internal link under `/culcha2`.
+2. Loads each page in headless Chromium, scrolls it so lazy images load, and saves the rendered DOM.
+3. Saves every image, font, stylesheet and video the page loaded. Then it downloads assets that the HTML or CSS references but that were not loaded on first paint.
+4. Rewrites asset URLs and internal links to relative local paths, so the site works from any folder.
+5. Removes Wix runtime scripts, the "Built on Wix Studio" ad bar and the cookie-consent banner. None of these work without the Wix platform.
+
+## Limitations
+
+- **This is a static copy.** Features that ran on Wix's servers do not work: member login, forms, the forum, the donate/PayPal widget and the cookie settings. To keep them, replace them with a third-party service, for example Formspree for forms or a PayPal/Stripe donate link.
+- `/asetan` and `/forum` serve Wix's "403 Forbidden" page on the live site (they are members-only or restricted), so the clone has that error page too.
+- Two 1080p videos are larger than `MAX_ASSET_MB`, so they still load from `video.wixstatic.com`.
+- Wix's CSS is generated and machine-named (for example `.comp-l5k548oy`). It is fine to host as-is, but hand edits are easier on a rebuilt site.

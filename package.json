@@ -1,0 +1,25 @@
+{
+  "name": "culcha",
+  "version": "1.0.0",
+  "description": "Static clone of the CULCHA Foundation Wix site, captured with Puppeteer",
+  "main": "scripts/clone.js",
+  "scripts": {
+    "clone": "node scripts/clone.js",
+    "serve": "python3 -m http.server 8080 --directory site"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/techovainc/CULCHA.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/techovainc/CULCHA/issues"
+  },
+  "homepage": "https://github.com/techovainc/CULCHA#readme",
+  "dependencies": {
+    "puppeteer-core": "^26.0.0"
+  },
+  "private": true
+}
