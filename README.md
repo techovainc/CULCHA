@@ -86,5 +86,5 @@ What the crawler does:
 
 ## Limitations
 
-- **This is a static copy.** Features that ran on Wix's servers do not work: member login, forms, the forum, the donate/PayPal widget and the cookie settings. To keep them, replace them with a third-party service, for example Formspree for forms or a PayPal/Stripe donate link.
+- **This is a static copy.** Features that ran on Wix's servers do not work: forms, the forum, the donate/PayPal widget and the cookie settings. To keep them, replace them with a third-party service, for example Formspree for forms or a PayPal/Stripe donate link. The member login was removed from the header (`REMOVE_ELEMENTS` in `scripts/customize.py`).
 - Wix's CSS is generated and machine-named (for example `.comp-l5k548oy`). It is fine to host as-is, but hand edits are easier on a rebuilt site.
