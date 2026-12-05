@@ -49,7 +49,7 @@ npm run customize    # re-apply CULCHA's edits (see below)
 `scripts/customize.py` applies our changes to the cloned pages. It is safe to run more than once:
 
 - It sets the footer copyright year (`COPYRIGHT_YEAR`).
-- It rebuilds the menu tray as one **CULCHA** folder whose dropdown holds every page. The order is in the `MENU` list at the top of the script.
+- It rebuilds the menu tray from the `MENU` list at the top of the script: Home, MUSIC (Podcast), ART (Vision), a **CULCHA** folder (WHO WE ARE, CULCHA Space, Contribute, Volunteer) and ACADEMY.
 - It adds `scripts/culcha-menu.js`, which opens and closes the tray and expands the dropdown. The Wix JavaScript that used to do this is removed by the clone.
 
 Always run it after a fresh clone, or the edits are lost.

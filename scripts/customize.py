@@ -4,7 +4,7 @@
   python3 scripts/customize.py [site_dir]
 
 1. Footer copyright year -> COPYRIGHT_YEAR.
-2. Menu tray: a single "CULCHA" folder whose dropdown holds every page.
+2. Menu tray built from MENU (CULCHA folder after ART).
 3. Adds assets/culcha-menu.js so the tray and dropdown work without Wix.
 """
 import html
@@ -17,24 +17,24 @@ import bs4
 
 SITE = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(__file__), '..', 'site'))
 COPYRIGHT_YEAR = '2027'
-FOLDER_LABEL = 'CULCHA'
-FOLDER_LINK = 'weare'  # where the folder label goes if JavaScript is off
-
-# Dropdown order: (page folder, label). '' is the home page.
+# Menu tray, top to bottom: (page folder, label, sub-items or None).
+# '' is the home page. A page folder of None makes a folder: its label only opens the dropdown
+# (with JavaScript off it links to its first sub-item).
 MENU = [
-    ('', 'Home'),
-    ('weare', 'WHO WE ARE'),
-    ('music', 'MUSIC'),
-    ('podcast', 'Podcast'),
-    ('asetan', 'ART'),
-    ('oju', 'Vision'),
-    ('space', 'CULCHA Space'),
-    ('donate', 'Contribute'),
-    ('volunteer', 'Volunteer'),
-    ('forum', 'ACADEMY'),
+    ('', 'Home', None),
+    ('music', 'MUSIC', [('podcast', 'Podcast')]),
+    ('asetan', 'ART', [('oju', 'Vision')]),
+    (None, 'CULCHA', [
+        ('weare', 'WHO WE ARE'),
+        ('space', 'CULCHA Space'),
+        ('donate', 'Contribute'),
+        ('volunteer', 'Volunteer'),
+    ]),
+    ('forum', 'ACADEMY', None),
 ]
 
-TOP_LI = 'Onlmt7 GrMktH WIf5uD Hp2waC wixui-vertical-menu__item'
+TOP_LI = 'Onlmt7 GrMktH WIf5uD wixui-vertical-menu__item'
+HAS_SUB = 'Hp2waC'
 SUB_LI = 'Onlmt7 GrMktH jieHoL wixui-vertical-menu__item'
 SELECTED, EXPANDED = 'jqR3kU', 'rErQ82'
 LABEL_A = 'G7GdaI wixui-vertical-menu__item-label'
@@ -48,7 +48,7 @@ def page_href(page_dir, target):
 
 def rebuild_menu(doc, page_dir):
     start = doc.find('wixui-vertical-menu')
-    if start < 0 or 'data-culcha-menu' in doc:
+    if start < 0:
         return doc, False
     s = doc.rfind('<nav', 0, start)
     e = doc.find('</nav>', start) + len('</nav>')
@@ -61,27 +61,39 @@ def rebuild_menu(doc, page_dir):
     arrow = re.search(r'<div class="[^"]*wixui-vertical-menu__arrow">.*?</div>', nav_raw, re.S).group(0)
 
     current = os.path.normpath(page_dir or '.')
-    items = []
-    for i, (target, label) in enumerate(MENU):
-        is_current = os.path.normpath(target or '.') == current
-        cls = SUB_LI + (' ' + SELECTED if is_current else '')
-        aria = ' aria-current="page"' if is_current else ''
-        items.append(
-            f'<li data-testid="{nav_id}-0-{i}" class="{cls}"{aria}><div data-testid="itemWrapper" class="keDKhi">'
-            f'<span data-testid="linkWrapper" class="j945c8"><a data-testid="linkElement" href="{html.escape(page_href(page_dir, target))}" '
-            f'target="_self" class="{LABEL_A}">{html.escape(label)}</a></span></div></li>')
+    is_cur = lambda target: target is not None and os.path.normpath(target or '.') == current
 
-    folder_cls = TOP_LI + ' ' + SELECTED  # every page lives in this folder
-    new_nav = (
-        nav_raw[:nav_raw.index('>') + 1]
-        + f'<ul class="{ul_class}" data-culcha-menu="1">'
-        + f'<li data-testid="{nav_id}-0" class="{folder_cls}"><div data-testid="itemWrapper" class="keDKhi">'
-        + f'<span data-testid="linkWrapper" class="j945c8"><a data-testid="linkElement" data-menu-folder="1" '
-        + f'href="{page_href(page_dir, FOLDER_LINK)}" target="_self" class="{LABEL_A}">{FOLDER_LABEL}</a></span>'
-        + f'<button aria-expanded="false" aria-haspopup="true" aria-label="{FOLDER_LABEL}" class="NUCS6n" '
-        + f'data-testid="expandablemenu-toggle">{arrow}</button></div>'
-        + f'<ul class="{sub_ul_class}">' + ''.join(items) + '</ul></li></ul></nav>'
-    )
+    def link(target, label, testid, cls, extra=''):
+        aria = ' aria-current="page"' if is_cur(target) else ''
+        return (f'<li data-testid="{testid}" class="{cls}"{aria}><div data-testid="itemWrapper" class="keDKhi">'
+                f'<span data-testid="linkWrapper" class="j945c8"><a data-testid="linkElement"{extra} '
+                f'href="{html.escape(page_href(page_dir, target))}" target="_self" class="{LABEL_A}">{html.escape(label)}</a></span>')
+
+    out = []
+    for i, (target, label, subs) in enumerate(MENU):
+        tid = f'{nav_id}-{i}'
+        if not subs:
+            cls = TOP_LI + (' ' + SELECTED if is_cur(target) else '')
+            out.append(link(target, label, tid, cls) + '</div></li>')
+            continue
+        child_current = any(is_cur(t) for t, _ in subs)
+        cls = TOP_LI + ' ' + HAS_SUB
+        if is_cur(target) or child_current:
+            cls += ' ' + SELECTED
+        if child_current:  # Wix opens the group that holds the current page
+            cls += ' ' + EXPANDED
+        folder = target is None
+        head = link(subs[0][0] if folder else target, label, tid, cls, ' data-menu-folder="1"' if folder else '')
+        head += (f'<button aria-expanded="{str(child_current).lower()}" aria-haspopup="true" aria-label="{html.escape(label)}" '
+                 f'class="NUCS6n" data-testid="expandablemenu-toggle">{arrow}</button></div>')
+        kids = ''.join(
+            link(t, l, f'{tid}-{j}', SUB_LI + (' ' + SELECTED if is_cur(t) else '')) + '</div></li>'
+            for j, (t, l) in enumerate(subs))
+        out.append(head + f'<ul class="{sub_ul_class}">{kids}</ul></li>')
+
+    new_nav = nav_raw[:nav_raw.index('>') + 1] + f'<ul class="{ul_class}" data-culcha-menu="1">' + ''.join(out) + '</ul></nav>'
+    if new_nav == nav_raw:
+        return doc, False
     return doc[:s] + new_nav + doc[e:], True
 
 
