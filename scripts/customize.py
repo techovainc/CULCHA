@@ -50,13 +50,14 @@ FAVICON_SOURCE = 'M_A_C_20Logo'  # start of the logo image's file name in assets
 
 # Hero backgrounds, by page folder ('' = homepage): the photo behind each page's first section.
 # Sized copies live in scripts/assets/<image>-<width>.jpg. focus is the point kept in view on every
-# screen size (x% y%). The guitar photo's focal point in Wix was 57% 41%. The face-paint photo
-# (homepage CULCHA section) only exists at 640px, so it also has a sharpened 1280px upscale.
+# screen size (x% y%). The guitar photo's focal point in Wix was 57% 41%. CULCHA Space uses the
+# storefront photo from the homepage's third tile (CULCHA). shade (optional) dims the photo so the
+# white page title stays readable over busy or light backgrounds (1 = unchanged).
 HEROES = {
     '': {'section': 'comp-l4ihbx4f', 'image': 'home-hero', 'widths': (800, 1400, 2000), 'focus': '57% 41%',
          'alt': 'Hands with silver rings resting on an acoustic guitar'},
-    'space': {'section': 'comp-l1gyjn0u', 'image': 'space-hero', 'widths': (640, 1280), 'focus': '50% 66%',
-              'alt': 'Woman in a gold head wrap with white face paint'},
+    'space': {'section': 'comp-l1gyjn0u', 'image': 'space-hero', 'widths': (800, 1400, 2000), 'focus': '50% 60%', 'shade': 0.55,
+              'alt': 'Storefront window reading Co-working, Co-creating, Community Space, Creative Hub, above a display of beaded jewelry'},
 }
 
 # Elements removed from every page, by the end of their id (the start differs per page).
@@ -184,7 +185,8 @@ def set_hero(doc, page_dir):
     srcset = ', '.join(f'{base}assets/media/{name}-{w}.jpg {w}w' for w in widths)
     tag = (f'<img src="{base}assets/media/{name}-{widths[len(widths) // 2]}.jpg" srcset="{srcset}" sizes="100vw" '
            f'alt="{html.escape(hero["alt"])}" fetchpriority="high" data-culcha-hero="1" '
-           f'style="display:block;width:100%;height:100%;object-fit:cover;object-position:{hero["focus"]};">')
+           f'style="display:block;width:100%;height:100%;object-fit:cover;object-position:{hero["focus"]};'
+           + (f'filter:brightness({hero["shade"]});' if hero.get('shade') else '') + '">')
     return doc[:img.start()] + tag + doc[img.end():]
 
 

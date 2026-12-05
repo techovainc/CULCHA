@@ -51,7 +51,7 @@ npm run customize    # re-apply CULCHA's edits (see below)
 - It rebuilds the menu tray from the `MENU` list at the top of the script: Home, MUSIC (Podcast), ART (Vision), a **CULCHA** folder (WHO WE ARE, CULCHA Space, Contribute, Volunteer) and ACADEMY.
 - It adds `scripts/culcha-menu.js`, which opens and closes the tray and expands the dropdown. The Wix JavaScript that used to do this is removed by the clone.
 
-- It sets the hero background photos (`HEROES`, keyed by page folder; image files in `scripts/assets/`). The homepage uses the guitar photo from the CULCHA Space page, and CULCHA Space uses the face-paint photo from the homepage's CULCHA section. That photo only exists at 640px, so a sharpened 1280px copy is also used. Each photo fills its section on every screen size and stays centered on its focal point (`focus`), so phones show the same subject as desktop.
+- It sets the hero background photos (`HEROES`, keyed by page folder; image files in `scripts/assets/`). The homepage uses the guitar photo from the CULCHA Space page, and CULCHA Space uses the storefront photo from the homepage's third tile (CULCHA), dimmed (`shade`) so the white page title stays readable. Each photo fills its section on every screen size and stays centered on its focal point (`focus`), so phones show the same subject as desktop.
 - It adds the homepage design elements: `scripts/culcha-art.css` plus hand-painted SVG shapes in `scripts/art/`. Regenerate the shapes with `python3 scripts/art/generate.py`. They use the logo palette:
   - a torn-paper edge with a paint streak under the hero
   - painted blocks behind the Music/Art/Culcha tiles
