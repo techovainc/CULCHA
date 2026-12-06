@@ -117,3 +117,35 @@ header[id^="comp-"] div[id$="_r_comp-lg1iunw1"] {  /* the box, not the image ins
   .culcha-video-play::before { left: 22px; top: 17px; border-width: 11px 0 11px 17px; }
   .culcha-video-play::after { inset: -7px; border-width: 2.5px; }
 }
+
+/* Footer: our own markup (.culcha-footer, built by customize.py) replaces Cul's footer items. */
+footer[id], footer [id$="_r_comp-l1gy3uxk"] { min-height: 0 !important; height: auto !important; }
+footer [id$="_r_comp-l1gy3uxk"] > div[id*="_r_comp-"]:not([id^="bgLayers_"]) { display: none !important; }
+.culcha-footer {
+  grid-area: 1 / 1 / 2 / 2; position: relative; box-sizing: border-box; width: 100%;
+  padding: 72px 24px 40px; text-align: center; color: #111; background: #fff;
+  font-family: adobe-caslon-w01-smbd, serif;
+}
+.culcha-footer a { color: inherit; text-decoration: none; }
+.culcha-footer a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.cf-logo { display: inline-block; margin-bottom: 40px; }
+.cf-logo img { width: 160px; height: auto; display: block; }
+.cf-cols {
+  display: grid; grid-template-columns: 1.25fr 1fr 1fr 1.2fr 1fr; gap: 32px 20px;
+  max-width: 1280px; margin: 0 auto; align-items: start;
+}
+.cf-h {
+  margin: 0 0 18px; font: 700 clamp(18px, 1.65vw, 26px)/1.15 wfont_03c09f_8d2c0bd37bbe487c8e850c4c90b0af44,
+    wf_8d2c0bd37bbe487c8e850c4c9, orig_cinzel_decorative_bold, serif;
+  text-shadow: rgba(0, 0, 0, .4) 0 4px 5px;
+}
+.cf-gold .cf-h { color: #E8BE4D; }
+.cf-col p { margin: 0; font-size: 18px; line-height: 1.45; text-shadow: rgba(0, 0, 0, .25) 0 3px 4px; }
+.cf-social { list-style: none; display: flex; justify-content: center; gap: 6px; margin: 0; padding: 0; }
+.cf-social img { width: 30px; height: 30px; display: block; }
+.cf-copy { margin: 48px 0 0; font-size: 15px; }
+#comp-lszmcmng { scroll-margin-top: 80px; }
+@media (max-width: 1000px) {
+  .cf-cols { grid-template-columns: 1fr; gap: 34px; }
+  .cf-h { font-size: 26px; margin-bottom: 10px; }
+}

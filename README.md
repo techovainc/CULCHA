@@ -49,7 +49,8 @@ npm run customize    # re-apply CULCHA's edits (see below)
 `scripts/customize.py` applies our changes to the cloned pages. It is safe to run more than once:
 
 - It sets the footer copyright year (`COPYRIGHT_YEAR`).
-- It rebuilds the menu tray from the `MENU` list at the top of the script: Home, MUSIC (Podcast), ART (Vision), FESTIVAL and a **CULCHA** folder (WHO WE ARE, CULCHA Space, Contribute, Volunteer, ACADEMY).
+- It rebuilds the menu tray from the `MENU` list at the top of the script: Home, MUSIC (Podcast), ART (Vision), a **CULCHA** folder (WHO WE ARE, CULCHA Space, Contribute, Volunteer, ACADEMY) and FESTIVAL last.
+- It rebuilds the footer on every page from `FOOTER`: the logo, then STAY CONNECTED (social icons), CONTACT, DONATE, HEADQUARTERS and PRESS (links to the Press section on the Festival page) side by side, stacked on phones, then the copyright. Styles are in `culcha-header.css`.
 - It adds `scripts/culcha-menu.js`, which opens and closes the tray and expands the dropdown. The Wix JavaScript that used to do this is removed by the clone.
 
 - It sets section background photos (`HEROES`, one entry per page section; image files in `scripts/assets/`). The homepage MUSIC section uses the singer silhouette from the photo pair that was above it (that pair, with the sound bowl photo, is removed). The homepage hero uses the guitar photo from the CULCHA Space page, and CULCHA Space uses the dancer photo (the homepage's former ART tile) behind the section after its hero, and the storefront photo that was the homepage's CULCHA tile, dimmed (`shade`) so the white page title stays readable. Each photo fills its section on every screen size and stays centered on its focal point (`focus`), so phones show the same subject as desktop.

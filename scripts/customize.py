@@ -35,7 +35,6 @@ MENU = [
     ('', 'Home', None),
     ('music', 'MUSIC', [('podcast', 'Podcast')]),
     ('asetan', 'ART', [('oju', 'Vision')]),
-    ('festival', 'FESTIVAL', None),
     (None, 'CULCHA', [
         ('weare', 'WHO WE ARE'),
         ('space', 'CULCHA Space'),
@@ -43,6 +42,25 @@ MENU = [
         ('volunteer', 'Volunteer'),
         ('forum', 'ACADEMY'),
     ]),
+    ('festival', 'FESTIVAL', None),
+]
+
+# Footer on every page: logo, then these columns left to right (stacked on phones), then the copyright.
+# Each column: (heading, link target or None, lines). A link target is a page folder plus optional #anchor,
+# or a full URL / mailto:. 'social' as lines means the social-media icons.
+FOOTER_LOGO = 'assets/media/M_A_C_20Logo-353a1f3e3879.png'
+FOOTER_SOCIAL = [
+    ('Instagram', 'http://www.instagram.com/musicartculture', 'assets/media/01c3aff52f2a4dffa526d7a9843d46ea-cfd68bd491ef.png'),
+    ('SoundCloud', 'https://soundcloud.com/MorGlobal', 'assets/media/03ea2af965014a3eb32df628a4c18c0e-0914e0f848fd.png'),
+    ('Facebook', 'http://www.facebook.com/TheMACFoundation', 'assets/media/0fdef751204647a3bbd7eaa2827ed4f9-ca8873cfe0cb.png'),
+    ('YouTube', 'https://www.youtube.com/channel/UC52e51IASxOsP_65sdxVNJw?view_as=subscriber', 'assets/media/78aa2057f0cb42fbbaffcbc36280a64a-12e81c8d9269.png'),
+]
+FOOTER = [
+    ('STAY CONNECTED', None, 'social'),
+    ('CONTACT', None, [('Info@Culcha.org', 'mailto:Tribe@Culcha.org?subject=Hail Tribe!')]),
+    ('DONATE', 'donate', [('Contribute', 'donate')]),
+    ('HEADQUARTERS', None, [('16192 Coastal HWY', None), ('Lewes, DE', None)]),
+    ('PRESS', 'festival#comp-lszmcmng', [('In the news', 'festival#comp-lszmcmng')]),
 ]
 
 SITE_URL = 'https://culcha.org'
@@ -276,6 +294,50 @@ def rebuild_menu(doc, page_dir):
     if new_nav == nav_raw:
         return doc, False
     return doc[:s] + new_nav + doc[e:], True
+
+
+def footer_href(page_dir, target):
+    if re.match(r'[a-z]+:', target):
+        return target
+    folder, _, anchor = target.partition('#')
+    return page_href(page_dir, folder) + ('#' + anchor if anchor else '')
+
+
+def footer_html(page_dir):
+    base = '../' * len(page_dir.split('/')) if page_dir else ''
+    a = lambda text, t, cls='': (f'<a href="{html.escape(footer_href(page_dir, t))}"{cls}>{html.escape(text)}</a>'
+                                 if t else html.escape(text))
+    cols = []
+    for head, target, lines in FOOTER:
+        if lines == 'social':
+            body = '<ul class="cf-social">' + ''.join(
+                f'<li><a href="{html.escape(u)}" target="_blank" rel="noopener" aria-label="{n}">'
+                f'<img src="{base}{img}" alt="{n}" width="30" height="30" loading="lazy"></a></li>'
+                for n, u, img in FOOTER_SOCIAL) + '</ul>'
+        else:
+            body = '<p>' + '<br>'.join(a(t, u) for t, u in lines) + '</p>'
+        gold = ' cf-gold' if head == 'DONATE' else ''
+        cols.append(f'<div class="cf-col{gold}"><h2 class="cf-h">{a(head, target)}</h2>{body}</div>')
+    return (f'<div class="culcha-footer"><a class="cf-logo" href="{page_href(page_dir, "")}">'
+            f'<img src="{base}{FOOTER_LOGO}" alt="Music Art &amp; Culture Foundation" width="160" height="160" loading="lazy"></a>'
+            f'<div class="cf-cols">{"".join(cols)}</div>'
+            f'<p class="cf-copy">© Copyright CULCHA Foundation {COPYRIGHT_YEAR}</p></div>')
+
+
+def rebuild_footer(doc, page_dir):
+    """Put our footer inside the Wix footer's section (replacing an earlier run's); CSS hides Wix's items."""
+    doc = re.sub(r'<div class="culcha-footer">.*?<p class="cf-copy">[^<]*</p></div>', '', doc, flags=re.S)
+    m = re.search(r'<section id="comp-[\w]+_r_comp-l1gy3uxk"[^>]*>', doc)
+    if not m:
+        return doc
+    depth, pos = 1, m.end()
+    pat = re.compile(r'<(/?)section\b[^>]*>')
+    while depth:
+        t = pat.search(doc, pos)
+        depth += -1 if t.group(1) else 1
+        pos = t.end()
+    end = pos - len('</section>')
+    return doc[:end] + footer_html(page_dir) + doc[end:]
 
 
 def placeholder_section(label, page_dir):
@@ -636,6 +698,7 @@ def main():
             src = os.path.relpath(os.path.join('assets', 'culcha-art.js'), page_dir or '.')
             doc = doc.replace('</body>', f'<script src="{src}" defer></script>\n</body>', 1)
         doc = re.sub(r'(© Copyright CULCHA Foundation )\d{4}', r'\g<1>' + COPYRIGHT_YEAR, doc)
+        doc = rebuild_footer(doc, page_dir)
         doc, menu_done = rebuild_menu(doc, page_dir)
         if 'culcha-menu.js' not in doc and re.search(r'[a-z]+ui-vertical-menu', doc):
             src = os.path.relpath(os.path.join('assets', 'culcha-menu.js'), page_dir or '.')
