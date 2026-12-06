@@ -214,35 +214,15 @@
 }
 
 /* ===== Vision page ===== */
-/* Hero: one big brush stroke cut on a diagonal; each piece holds one photo (layer added by customize.py).
- * Both pieces share one frame and their masks are cut from the same stroke, so they line up as one. */
-#comp-l1gyisec { --bg-overlay-color: #0c0a10; }
-.culcha-split { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
-.culcha-split > div {
-  position: absolute;
-  inset: 11% 0 5% 0;  /* the stroke runs edge to edge */
-  -webkit-mask: var(--m) center / 100% 100% no-repeat; mask: var(--m) center / 100% 100% no-repeat;
-}
-.culcha-split > div::after {  /* bristle streaks over the photos, so they read as paint */
-  content: "";
-  position: absolute; inset: 0;
-  background: url(art/bristle-texture.svg?v=4366ca9dba) center / 100% 100%;
-  mix-blend-mode: soft-light;
-  opacity: .3;
-}
-.culcha-split img { position: absolute; top: 0; height: 100%; object-fit: cover; }
-.culcha-split-a { --m: url(art/split-a-mask.svg?v=1cd437db6d); }
-.culcha-split-b { --m: url(art/split-b-mask.svg?v=0fecd36f33); }
-.culcha-split-a img { left: -10%; width: 72%; object-position: 50% 45%; }  /* her face left of the cut */
-.culcha-split-b img { right: 0; width: 56%; object-position: 40% 45%; filter: contrast(1.15) saturate(1.1); }
-
+/* Hero: full-width photo of the woman being filmed (layer added by customize.py, in place of the video) */
+.culcha-photo { position: absolute; inset: 0; z-index: 1; }
+.culcha-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 66% 42%; }
 @media (max-width: 750px) {
-  .culcha-split > div { inset: 15% 0 3% 0; }
-  .culcha-split-a { --m: url(art/split-m-a-mask.svg?v=b838db8065); }
-  .culcha-split-b { --m: url(art/split-m-b-mask.svg?v=0030344cdf); }
-  .culcha-split-a img { left: -50%; width: 120%; object-position: 50% 50%; }
-  .culcha-split-b img { right: 0; width: 60%; object-position: 32% 45%; }
+  .culcha-photo img { object-position: 74% 50%; }  /* her face, not the camera */
 }
+
+/* EORAURA section, now on the camera operator photo (dimmed): its text turns white */
+#comp-lf1mpnlo, #comp-lf1mpnlo * { color: #fff !important; }
 
 /* Vision page, below the hero */
 #comp-lf1m9vn2::before, #comp-lf1mpnlo::after {

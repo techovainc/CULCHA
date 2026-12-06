@@ -11,8 +11,8 @@
 6. Design elements on ART_PAGES (homepage, CULCHA Space): assets/culcha-art.css + painted SVGs in assets/art.
 7. Header on every page: transparent at the top, pinned and white once scrolled (culcha-header.css/.js).
 8. Removes REMOVE_ELEMENTS (Wix-only widgets such as the member login) from every page, and
-   PAGE_REMOVE from single pages; PAGE_LAYERS adds painted layers (homepage "Shaping CULCHA",
-   Vision hero's split brush stroke).
+   PAGE_REMOVE from single pages; PAGE_LAYERS adds layers behind sections (homepage "Shaping CULCHA"
+   brush strokes, Vision hero photo).
 9. Removes Wix branding from the code: meta tags, comments, favicon, links, asset folder
    names, class/variable names, and the last files still loaded from Wix's servers.
 """
@@ -68,6 +68,9 @@ HEROES = [
     # photo on black that was the homepage's ART tile.
     {'page': 'space', 'section': 'comp-leku7vvo', 'image': 'space-art', 'widths': (800, 1400, 1805), 'focus': '50% 45%',
      'alt': 'Black and white photo of a dancer arching backwards on a black background'},
+    # Vision, section after the hero (EORAURA): the camera operator, the other VIDEO section photo.
+    {'page': 'oju', 'section': 'comp-lf1m9vn2', 'image': 'vision-b', 'widths': (800, 1400, 2000), 'focus': '42% 45%',
+     'shade': 0.78, 'lazy': True, 'alt': 'Camera operator filming a performer in a studio'},
 ]
 
 # Elements removed from every page, by the end of their id (the start differs per page).
@@ -82,7 +85,7 @@ PAGE_REMOVE = {
         'comp-l4ih0vn7': 'sound bowl + singer photos above MUSIC (the singer is now the MUSIC background)',
     },
     'oju': {
-        'bgMedia_comp-l1gyisec': 'space video behind the Vision hero (replaced by the split brush stroke)',
+        'bgMedia_comp-l1gyisec': 'space video behind the Vision hero (replaced by a photo, see PAGE_LAYERS)',
     },
 }
 
@@ -95,19 +98,12 @@ PAGE_LAYERS = {
     # "Shaping CULCHA", the first section after the homepage hero: red / purple / blue brush strokes
     # in place of its background photo.
     '': {'comp-l352k1uz': '<div class="culcha-paint" aria-hidden="true"><i></i><i></i><i></i></div>'},
-    # Vision hero: one big brush stroke cut on a diagonal, filled with the two photos that were in the
-    # homepage VIDEO section (woman being filmed, camera operator filming).
+    # Vision hero: the woman being filmed (one of the two photos from the homepage VIDEO section).
     'oju': {'comp-l1gyisec': (
-        '<div class="culcha-split">'
-        '<div class="culcha-split-a"><img src="{base}assets/media/vision-a-1400.jpg" '
+        '<div class="culcha-photo"><img src="{base}assets/media/vision-a-1400.jpg" '
         'srcset="{base}assets/media/vision-a-800.jpg 800w, {base}assets/media/vision-a-1400.jpg 1400w, '
-        '{base}assets/media/vision-a-2000.jpg 2000w" sizes="(max-width: 750px) 120vw, 72vw" '
-        'alt="Smiling woman being filmed outdoors, a camera and a hand in the foreground" fetchpriority="high"></div>'
-        '<div class="culcha-split-b"><img src="{base}assets/media/vision-b-1400.jpg" '
-        'srcset="{base}assets/media/vision-b-800.jpg 800w, {base}assets/media/vision-b-1400.jpg 1400w, '
-        '{base}assets/media/vision-b-2000.jpg 2000w" sizes="(max-width: 750px) 140vw, 64vw" '
-        'alt="Camera operator filming a performer in a studio"></div>'
-        '</div>')},
+        '{base}assets/media/vision-a-2000.jpg 2000w" sizes="(max-width: 750px) 150vw, 100vw" '
+        'alt="Smiling woman being filmed outdoors, a camera in the foreground" fetchpriority="high"></div>')},
 }
 
 # Downloaded asset folders, named after Wix's CDN hosts -> neutral names.
@@ -228,7 +224,7 @@ def set_hero(doc, page_dir):
         name, widths = hero['image'], hero['widths']
         base = '../' * len(page_dir.split('/')) if page_dir else ''
         srcset = ', '.join(f'{base}assets/media/{name}-{w}.jpg {w}w' for w in widths)
-        first = hero is next(h for h in HEROES if h['page'] == page_dir)
+        first = hero is next(h for h in HEROES if h['page'] == page_dir) and not hero.get('lazy')
         tag = (f'<img src="{base}assets/media/{name}-{widths[len(widths) // 2]}.jpg" srcset="{srcset}" sizes="100vw" '
                f'alt="{html.escape(hero["alt"])}"' + (' fetchpriority="high"' if first else ' loading="lazy"')
                + ' data-culcha-hero="1" '
@@ -262,18 +258,23 @@ def remove_elements(doc, ids=REMOVE_ELEMENTS, exact=False):
 
 
 def add_layers(doc, page_dir):
-    """Insert PAGE_LAYERS at the back of their sections (first thing inside bgLayers)."""
+    """Insert PAGE_LAYERS at the back of their sections (first thing inside bgLayers). A layer added
+    by an earlier run (any <div class="culcha-..."> in that spot) is replaced, or removed if the
+    section no longer has one, so changing PAGE_LAYERS and re-running updates the pages."""
     base = '../' * len(page_dir.split('/')) if page_dir else ''
-    for section, layer in PAGE_LAYERS.get(page_dir, {}).items():
-        m = re.search(r'<div id="bgLayers_' + re.escape(section) + r'"[^>]*>', doc)
-        if not m:
-            continue
-        old = re.match(r'<div class="culcha-split">(?:<div class="culcha-split-[ab]"><img[^>]*></div>){2}</div>', doc[m.end():])
-        if old:  # replace an earlier version of the split layer
-            doc = doc[:m.end()] + doc[m.end() + old.end():]
-        elif doc.startswith('<div class="culcha-', m.end()):
-            continue
-        doc = doc[:m.end()] + layer.replace('{base}', base) + doc[m.end():]
+    layers = PAGE_LAYERS.get(page_dir, {})
+    for m in reversed(list(re.finditer(r'<div id="bgLayers_([\w-]+)"[^>]*>', doc))):
+        start = m.end()
+        if doc.startswith('<div class="culcha-', start):
+            depth, pos = 0, start
+            for t in re.finditer(r'<(/?)div\b[^>]*>', doc[start:]):
+                depth += -1 if t.group(1) else 1
+                if depth == 0:
+                    pos = start + t.end()
+                    break
+            doc = doc[:start] + doc[pos:]
+        if m.group(1) in layers:
+            doc = doc[:start] + layers[m.group(1)].replace('{base}', base) + doc[start:]
     return doc
 
 
@@ -404,7 +405,7 @@ def main():
     for name in os.listdir(os.path.join(here, 'art')):
         if name.endswith('.svg'):
             shutil.copyfile(os.path.join(here, 'art', name), os.path.join(SITE, 'assets', 'art', name))
-    # Our own photos (hero backgrounds, Vision split stroke): scripts/assets -> assets/media.
+    # Our own photos (section backgrounds, Vision hero): scripts/assets -> assets/media.
     photo_src = os.path.join(here, 'assets')
     photos = sorted(n for n in os.listdir(photo_src) if n.endswith('.jpg'))
     for name in photos:
