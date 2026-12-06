@@ -78,4 +78,31 @@
     });
   }, { rootMargin: '0px 0px -12% 0px' });
   els.forEach(function (el) { io.observe(el); });
+
+  // Dot ornaments as paint drops: the same shapes as dots.svg (scripts/art/generate.py, dots()), one element per dot.
+  var NS = 'http://www.w3.org/2000/svg', COLORS = ['#E8141B', '#8F1FD0', '#1A2EDC', '#F2A814'];
+  function drops() {
+    var svg = '<svg xmlns="' + NS + '" viewBox="0 0 420 44" preserveAspectRatio="xMidYMid meet">' +
+      '<filter id="cdp"><feTurbulence type="fractalNoise" baseFrequency="0.3" numOctaves="2" seed="6"/>' +
+      '<feDisplacementMap in="SourceGraphic" scale="2.2"/></filter><g filter="url(#cdp)">' +
+      '<path class="d" d="M210,7 C219,20 218,35 210,35 C202,35 201,20 210,7Z" fill="#F2A814"/>';
+    for (var i = 1; i <= 8; i++) {
+      var r = Math.max(3.2, 9.5 - i * 0.8), dx = 16 + i * 23, cy = 22 + (i % 2 ? 1.5 : -1.5);
+      [-1, 1].forEach(function (sx) {
+        svg += '<circle class="d" style="--dd:' + (0.25 + i * 0.09 + (sx > 0 ? 0.04 : 0)).toFixed(2) + 's" cx="' +
+          (210 + sx * dx) + '" cy="' + cy + '" r="' + r.toFixed(1) + '" fill="' + COLORS[(i - 1) % 4] + '"/>';
+      });
+    }
+    return svg + '</g></svg>';
+  }
+  ['#comp-l352k1uz', '#comp-l1gyl3fb', '#comp-leku7vvo', '#comp-l1gyjryt', '#comp-l1gyitho'].forEach(function (sel) {
+    var host = document.querySelector(sel);
+    if (!host) return;
+    var span = document.createElement('span');
+    span.className = 'culcha-drops';
+    span.setAttribute('aria-hidden', 'true');
+    span.innerHTML = drops();
+    host.appendChild(span);
+    io.observe(span);
+  });
 })();

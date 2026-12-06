@@ -51,6 +51,7 @@ npm run customize    # re-apply CULCHA's edits (see below)
 - It sets the footer copyright year (`COPYRIGHT_YEAR`).
 - It rebuilds the menu tray from the `MENU` list at the top of the script: Home, MUSIC (Podcast), ART (Vision), a **CULCHA** folder (WHO WE ARE, CULCHA Space, Contribute, Volunteer, ACADEMY) and FESTIVAL last.
 - On the design pages (homepage, CULCHA Space, Vision, Festival) every brush stroke paints itself in, from the end where the brush lands to the frayed end, the first time it scrolls into view, so the ones on screen draw as the page loads (`culcha-art.css` / `culcha-art.js`, started by a small script in `<head>`; off for people who prefer reduced motion).
+- The coloured dot ornaments on those pages fall in as paint drops when they come into view: each dot drops, splats and settles, the gold teardrop first and then the pairs outwards (a live copy of `dots.svg` built by `culcha-art.js`).
 - It rebuilds the footer on every page from `FOOTER`: the logo, then STAY CONNECTED (social icons), CONTACT, DONATE, HEADQUARTERS and PRESS (links to the Press section on the Festival page) side by side, stacked on phones, then the copyright. Styles are in `culcha-header.css`.
 - It adds `scripts/culcha-menu.js`, which opens and closes the tray and expands the dropdown. The Wix JavaScript that used to do this is removed by the clone.
 

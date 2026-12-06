@@ -48,7 +48,7 @@
 .culcha-paint i:nth-child(3) { --c: var(--art-blue);   --m: url(art/paint-stroke-3-mask.svg?v=a327628192); left: 57%; transform: rotate(-0.8deg); }
 
 /* 3. "Shaping CULCHA": face-paint dot ornament above the heading */
-#comp-l352k1uz::after {
+#comp-l352k1uz::after, #comp-l352k1uz > .culcha-drops {
   content: "";
   position: absolute;
   left: 50%; top: 44px;
@@ -88,7 +88,7 @@
 
 /* 6. Footer: dot ornament as a beaded divider on its top edge */
 #comp-l1gyl3fb { position: relative; }
-#comp-l1gyl3fb::after {
+#comp-l1gyl3fb::after, #comp-l1gyl3fb > .culcha-drops {
   content: "";
   position: absolute;
   left: 50%; top: -20px;
@@ -109,7 +109,7 @@
   .culcha-paint i:nth-child(1) { top: 7%;  height: 37%; --c: var(--art-purple); transform: rotate(-1.2deg); }
   .culcha-paint i:nth-child(2) { top: 35%; height: 37%; --c: var(--art-red);    transform: scaleX(-1) rotate(-1deg); }
   .culcha-paint i:nth-child(3) { top: 63%; height: 37%; --c: var(--art-blue);   transform: rotate(-0.8deg); }
-  #comp-l352k1uz::after { top: 18px; width: 300px; height: 32px; }
+  #comp-l352k1uz::after, #comp-l352k1uz > .culcha-drops { top: 18px; width: 300px; height: 32px; }
   #comp-l4kh7075::after, #comp-lep3b53k::after, #comp-lep38opl::after {
     -webkit-mask-image: url(art/swash-v-mask.svg?v=ab593af7eb); mask-image: url(art/swash-v-mask.svg?v=ab593af7eb);
   }
@@ -118,7 +118,7 @@
   #comp-lewgt4wd::after { --u: 160px; }
   #comp-lndgo347::after { --u: 260px; }
   #comp-lewh1mt6::after { --u: 220px; }
-  #comp-l1gyl3fb::after { width: 320px; height: 32px; top: -16px; }
+  #comp-l1gyl3fb::after, #comp-l1gyl3fb > .culcha-drops { width: 320px; height: 32px; top: -16px; }
 }
 
 /* ===== CULCHA Space page ===== */
@@ -142,7 +142,7 @@
   -webkit-mask-image: url(art/stroke-mask.svg?v=431e7d983f); mask-image: url(art/stroke-mask.svg?v=431e7d983f);
   z-index: 3;
 }
-#comp-leku7vvo::after {
+#comp-leku7vvo::after, #comp-leku7vvo > .culcha-drops {
   content: "";
   position: absolute;
   left: 50%; top: 120px;
@@ -186,7 +186,7 @@
 
 /* 4. Footer: beaded dot divider on its top edge */
 #comp-l1gyjryt { position: relative; }
-#comp-l1gyjryt::after {
+#comp-l1gyjryt::after, #comp-l1gyjryt > .culcha-drops {
   content: "";
   position: absolute;
   left: 50%; top: -20px;
@@ -198,7 +198,7 @@
 }
 
 @media (max-width: 750px) {
-  #comp-leku7vvo::after { top: 110px; width: 300px; height: 32px; }
+  #comp-leku7vvo::after, #comp-leku7vvo > .culcha-drops { top: 110px; width: 300px; height: 32px; }
   /* the text sits on the dancer's body on phones: dim the photo so it stays readable */
   #bgMedia_comp-leku7vvo img { filter: brightness(.5); }
   #comp-lxn4k5792::after { width: 190px; height: 15px; }
@@ -210,7 +210,7 @@
   #comp-lis8em12::after { --u: 250px; }
   #comp-lis811nh::after { --u: 260px; }
   #comp-l1gyjpl8::after { --u: 270px; }
-  #comp-l1gyjryt::after { width: 320px; height: 32px; top: -16px; }
+  #comp-l1gyjryt::after, #comp-l1gyjryt > .culcha-drops { width: 320px; height: 32px; top: -16px; }
 }
 
 /* ===== Vision page ===== */
@@ -327,7 +327,7 @@
 }
 /* Footer: beaded dot divider */
 #comp-l1gyitho { position: relative; }
-#comp-l1gyitho::after {
+#comp-l1gyitho::after, #comp-l1gyitho > .culcha-drops {
   content: "";
   position: absolute;
   left: 50%; top: -20px;
@@ -340,7 +340,7 @@
 @media (max-width: 750px) {
   #comp-lf1mpnlo p { padding: 0 9%; }  /* keep the tagline's lines on solid paint, off the frayed ends */
   #comp-lf1mpnlo::after { height: 15px; bottom: -12px; }
-  #comp-l1gyitho::after { width: 320px; height: 32px; top: -16px; }
+  #comp-l1gyitho::after, #comp-l1gyitho > .culcha-drops { width: 320px; height: 32px; top: -16px; }
 }
 
 /* ---------- Festival page: artistic timeline below the hero ----------
@@ -513,4 +513,22 @@ html.cd-js :is(.culcha-paint i, .culcha-brush, .culcha-brush-left).cd-on {
 @media (max-width: 750px) {
   /* on phones the swashes run top to bottom */
   #comp-l4kh7075, #comp-lep3b53k, #comp-lep38opl, #comp-lxn4k55r { --cd-from: inset(-50% -50% 100% -50%); }
+}
+
+/* ---------- Dot ornaments fall in as paint drops ----------
+ * With .cd-js, culcha-art.js puts a live copy of the dot ornament (.culcha-drops, same box as the ::after above) in each
+ * spot and hides the ::after; when it comes into view each dot falls, splats and settles, the teardrop first, then
+ * the pairs outwards. Without the script (or with reduced motion) the plain ::after ornament shows. */
+html.cd-js :is(#comp-l352k1uz, #comp-l1gyl3fb, #comp-leku7vvo, #comp-l1gyjryt, #comp-l1gyitho)::after { background: none; }
+.culcha-drops { background: none !important; display: block; }
+.culcha-drops svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.culcha-drops .d { transform-box: fill-box; transform-origin: 50% 100%; opacity: 0; }
+.culcha-drops.cd-on .d { animation: culcha-drop .75s cubic-bezier(.45, 0, .55, 1) var(--dd, 0s) both; }
+@keyframes culcha-drop {
+  0%   { opacity: 0; transform: translateY(-70px) scale(.55, 1.7); }
+  15%  { opacity: 1; }
+  52%  { transform: translateY(0) scale(.7, 1.35); }
+  66%  { transform: translateY(0) scale(1.5, .55); }   /* splat */
+  82%  { transform: translateY(0) scale(.9, 1.12); }
+  100% { opacity: 1; transform: none; }
 }
