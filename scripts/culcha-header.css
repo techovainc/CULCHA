@@ -249,7 +249,7 @@ footer [id$="_r_comp-l1gy3uxk"] > div[id*="_r_comp-"]:not([id^="bgLayers_"]) { d
 .cp-soon .cp-artist { margin-top: 20px; }
 @media (max-width: 750px) {
   .culcha-player { grid-template-columns: 1fr; gap: 28px; padding: 24px 18px 28px; }
-  .cp-art { width: min(86%, 500px); }
+  .cp-art { width: min(80%, 500px); margin: 0 auto; }
   .cp-bar { grid-template-columns: auto auto auto; justify-content: start; }
   .cp-now { grid-column: 1 / -1; margin: 8px 0 0; }
   .cp-track { font-size: 16px; padding: 12px 4px; }
