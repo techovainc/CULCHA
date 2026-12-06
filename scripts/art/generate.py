@@ -76,9 +76,12 @@ def swash(name, w, h, angle, length, thick, wave, seed):
     write(name, body, w, h)
 
 
-def bristle_bundle(rng, x0, reach, w, cy, thick, tilt=0.0, bow=0.0, density=2.6, ragged=0.0):
+def bristle_bundle(rng, x0, reach, w, cy, thick, tilt=0.0, bow=0.0, density=2.6, ragged=0.0, start=0.0):
     """Polygons for one brush stroke made of bristle marks: they land together at x0 (rounded) and
-    run out around reach, some ending early, some trailing towards w (dry brush)."""
+    run out around reach, some ending early, some trailing towards w (dry brush).
+    With start > 0 the landing is unfinished instead of rounded: each bristle begins somewhere in the
+    first start px, thin, so the end is a ragged comb of streaks.
+    """
     polys = []
     count = int(thick / density)
     for k in range(count):
@@ -86,6 +89,8 @@ def bristle_bundle(rng, x0, reach, w, cy, thick, tilt=0.0, bow=0.0, density=2.6,
         edge = abs(off) * 2                                   # 0 centre .. 1 edge
         half = thick / count * rng.uniform(0.9, 1.7)         # overlap neighbours in the dense part
         sx = x0 + edge ** 3 * thick * 0.35 + rng.uniform(0, 6)  # rounded landing
+        if start:
+            sx = x0 + edge ** 2 * thick * 0.04 + start * rng.random() ** 1.6
         if ragged:
             # broken, uneven outer bristles: some missing, some landing late, some thinner
             if edge > 0.55 and rng.random() < ragged * edge:
@@ -107,6 +112,8 @@ def bristle_bundle(rng, x0, reach, w, cy, thick, tilt=0.0, bow=0.0, density=2.6,
             u = (x - x0) / max(1, w - x0)
             y = cy + off * thick + tilt * (u - 0.5) + bow * math.sin(u * math.pi)
             hw = half * (1 - 0.85 * t ** 3)                   # taper to the tip
+            if start:
+                hw *= 0.3 + 0.7 * min(1, t * 6)               # thin, dry start
             top.append((x, y - hw))
             bot.append((x, y + hw))
         polys.append(f'<polygon points="{pts(top + bot[::-1])}"/>')
@@ -135,19 +142,23 @@ def paint_stroke(name, seed, w=640, h=480, n=5):
     write(name, rough(seed) + f'<g fill="#000" filter="url(#f)">{"".join(parts)}</g>', w, h)
 
 
-def broad_stroke(name, w, h, seed, thick, angle, core=0.7, mirror=True):
+def broad_stroke(name, w, h, seed, thick, angle, core=0.7, mirror=True, start=0.08):
     """One broad diagonal brush stroke that lands on the right and drags to the left, fraying into
     dry-brush trails at the left end (drawn left-to-right, then mirrored), rotated by angle degrees.
     With mirror=False it lands on the left and frays to the right.
-    Several overlapping passes make it full; the outer bristles are broken and uneven."""
+    Several overlapping passes make it full; the outer bristles are broken and uneven, and both ends
+    look unfinished: the landing is a ragged comb of streaks (start, as a share of the length), not a
+    rounded end."""
     rng = random.Random(seed)
     L = w * 1.02
-    parts = bristle_bundle(rng, 0, L * 0.9, L, 0, thick, tilt=0, bow=-thick * 0.04, ragged=0.45)
-    parts += bristle_bundle(rng, L * 0.02, L * 0.86, L * 0.97, thick * 0.04, thick * 0.86, tilt=0, bow=thick * 0.03, ragged=0.4)
-    parts += bristle_bundle(rng, L * 0.01, L * 0.88, L, -thick * 0.08, thick * 0.55, tilt=0, bow=-thick * 0.03, ragged=0.3)
-    # a solid body under the bristles where the photo's subjects sit: no gaps or broken edges there
-    parts.append(f'<rect x="{thick * 0.04:.0f}" y="{-thick * 0.4:.0f}" width="{L * core:.0f}" '
-                 f'height="{thick * 0.8:.0f}" rx="{thick * 0.32:.0f}"/>')
+    S = L * start
+    parts = bristle_bundle(rng, 0, L * 0.9, L, 0, thick, tilt=0, bow=-thick * 0.04, ragged=0.45, start=S)
+    parts += bristle_bundle(rng, L * 0.01, L * 0.86, L * 0.97, thick * 0.04, thick * 0.86, tilt=0, bow=thick * 0.03, ragged=0.4, start=S)
+    parts += bristle_bundle(rng, L * 0.005, L * 0.88, L, -thick * 0.08, thick * 0.55, tilt=0, bow=-thick * 0.03, ragged=0.3, start=S)
+    # a solid body under the bristles where the photo's subjects sit (no gaps or broken edges there),
+    # starting where the ragged landing has filled in
+    parts.append(f'<rect x="{S * 0.95:.0f}" y="{-thick * 0.4:.0f}" width="{L * core - S * 0.95:.0f}" '
+                 f'height="{thick * 0.8:.0f}" rx="{thick * 0.08:.0f}"/>')
     # centre the stroke, mirror it (lands right, frays left) and tilt it
     g = (f'<g transform="translate({w / 2} {h / 2}) rotate({angle}) {'scale(-1 1) ' if mirror else ''}translate({-L / 2} 0)">'
          f'<g fill="#000" filter="url(#f)">{"".join(parts)}</g></g>')
