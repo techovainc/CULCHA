@@ -135,15 +135,25 @@ def paint_stroke(name, seed, w=640, h=480, n=5):
     write(name, rough(seed) + f'<g fill="#000" filter="url(#f)">{"".join(parts)}</g>', w, h)
 
 
-def split_stroke(prefix, w, h, seed, thick, cut, gap, tilt):
+def split_stroke(prefix, w, h, seed, thick, cut, gap, tilt, full=False):
     """One big brush stroke cut diagonally into two pieces (prefix-a / prefix-b masks, same frame),
     so two photos can fill it side by side and still read as a single stroke.
-    cut = (x at the top, x at the bottom) of the diagonal; gap = width of the cut."""
+    cut = (x at the top, x at the bottom) of the diagonal; gap = width of the cut.
+    full: the stroke runs past both sides of the frame, so the photos fill the full width."""
     rng = random.Random(seed)
+    if full:
+        parts = bristle_bundle(rng, -w * 0.08, w * 1.06, w * 1.12, h / 2, thick, tilt=tilt, bow=-h * 0.03, ragged=0.55)
+        parts += bristle_bundle(rng, -w * 0.06, w * 1.04, w * 1.1, h / 2 + thick * 0.05, thick * 0.82, tilt=tilt * 1.1, bow=h * 0.02, ragged=0.5)
+        parts += bristle_bundle(rng, -w * 0.07, w * 1.08, w * 1.12, h / 2 - thick * 0.08, thick * 0.55, tilt=tilt * 0.9, bow=-h * 0.02, ragged=0.3)
+        return _split(prefix, w, h, seed, parts, cut, gap)
     # two passes of the brush on top of each other make the stroke fuller and less regular
     parts = bristle_bundle(rng, w * 0.02, w * 0.88, w * 0.995, h / 2, thick, tilt=tilt, bow=-h * 0.03, ragged=0.55)
     parts += bristle_bundle(rng, w * 0.05, w * 0.84, w * 0.97, h / 2 + thick * 0.05, thick * 0.82, tilt=tilt * 1.1, bow=h * 0.02, ragged=0.5)
     parts += bristle_bundle(rng, w * 0.03, w * 0.9, w * 0.99, h / 2 - thick * 0.08, thick * 0.55, tilt=tilt * 0.9, bow=-h * 0.02, ragged=0.3)
+    return _split(prefix, w, h, seed, parts, cut, gap)
+
+
+def _split(prefix, w, h, seed, parts, cut, gap):
     stroke = f'<g fill="#000" filter="url(#f)">{"".join(parts)}</g>'
     (t, b), g = cut, gap / 2
     sides = {'a': [(-10, -10), (t - g, -10), (b - g, h + 10), (-10, h + 10)],
@@ -218,8 +228,8 @@ if __name__ == '__main__':
         paint_stroke(f'paint-stroke-{i}-mask.svg', seed)
     bristle_texture()
     # Vision hero: two photos in one stroke, cut on a diagonal (desktop landscape, phone portrait-ish)
-    split_stroke('split', 1440, 700, seed=71, thick=500, cut=(790, 630), gap=26, tilt=-110)
-    split_stroke('split-m', 400, 440, seed=73, thick=320, cut=(236, 164), gap=14, tilt=-40)
+    split_stroke('split', 1440, 700, seed=71, thick=500, cut=(800, 640), gap=26, tilt=-110, full=True)
+    split_stroke('split-m', 400, 440, seed=73, thick=320, cut=(232, 168), gap=14, tilt=-40, full=True)
     swash('swash-mask.svg', 1440, 1024, angle=-24, length=1750, thick=300, wave=40, seed=13)
     swash('swash-v-mask.svg', 390, 1300, angle=-72, length=1500, thick=250, wave=26, seed=17)
     torn_edge()

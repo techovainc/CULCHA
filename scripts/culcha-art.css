@@ -220,7 +220,7 @@
 .culcha-split { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
 .culcha-split > div {
   position: absolute;
-  inset: 11% 1% 5% 1%;
+  inset: 11% 0 5% 0;  /* the stroke runs edge to edge */
   -webkit-mask: var(--m) center / 100% 100% no-repeat; mask: var(--m) center / 100% 100% no-repeat;
 }
 .culcha-split > div::after {  /* bristle streaks over the photos, so they read as paint */
@@ -233,8 +233,8 @@
 .culcha-split img { position: absolute; top: 0; height: 100%; object-fit: cover; }
 .culcha-split-a { --m: url(art/split-a-mask.svg); }
 .culcha-split-b { --m: url(art/split-b-mask.svg); }
-.culcha-split-a img { left: -14%; width: 72%; object-position: 50% 45%; }  /* her face left of the cut */
-.culcha-split-b img { right: 0; width: 54%; object-position: 30% 45%; filter: contrast(1.15) saturate(1.1); }
+.culcha-split-a img { left: -10%; width: 72%; object-position: 50% 45%; }  /* her face left of the cut */
+.culcha-split-b img { right: 0; width: 56%; object-position: 40% 45%; filter: contrast(1.15) saturate(1.1); }
 
 @media (max-width: 750px) {
   .culcha-split > div { inset: 15% 0 3% 0; }

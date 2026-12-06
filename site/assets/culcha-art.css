@@ -220,7 +220,7 @@
 .culcha-split { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
 .culcha-split > div {
   position: absolute;
-  inset: 11% 1% 5% 1%;
+  inset: 11% 0 5% 0;  /* the stroke runs edge to edge */
   -webkit-mask: var(--m) center / 100% 100% no-repeat; mask: var(--m) center / 100% 100% no-repeat;
 }
 .culcha-split > div::after {  /* bristle streaks over the photos, so they read as paint */
@@ -231,15 +231,15 @@
   opacity: .3;
 }
 .culcha-split img { position: absolute; top: 0; height: 100%; object-fit: cover; }
-.culcha-split-a { --m: url(art/split-a-mask.svg?v=2fc42101be); }
-.culcha-split-b { --m: url(art/split-b-mask.svg?v=5ef4d01e4f); }
-.culcha-split-a img { left: -14%; width: 72%; object-position: 50% 45%; }  /* her face left of the cut */
-.culcha-split-b img { right: 0; width: 54%; object-position: 30% 45%; filter: contrast(1.15) saturate(1.1); }
+.culcha-split-a { --m: url(art/split-a-mask.svg?v=1cd437db6d); }
+.culcha-split-b { --m: url(art/split-b-mask.svg?v=0fecd36f33); }
+.culcha-split-a img { left: -10%; width: 72%; object-position: 50% 45%; }  /* her face left of the cut */
+.culcha-split-b img { right: 0; width: 56%; object-position: 40% 45%; filter: contrast(1.15) saturate(1.1); }
 
 @media (max-width: 750px) {
   .culcha-split > div { inset: 15% 0 3% 0; }
-  .culcha-split-a { --m: url(art/split-m-a-mask.svg?v=8a14dada6e); }
-  .culcha-split-b { --m: url(art/split-m-b-mask.svg?v=e4ec7d1cf4); }
+  .culcha-split-a { --m: url(art/split-m-a-mask.svg?v=b838db8065); }
+  .culcha-split-b { --m: url(art/split-m-b-mask.svg?v=0030344cdf); }
   .culcha-split-a img { left: -50%; width: 120%; object-position: 50% 50%; }
   .culcha-split-b img { right: 0; width: 60%; object-position: 32% 45%; }
 }
