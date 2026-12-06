@@ -91,15 +91,21 @@
   // Dot ornaments as paint drops: the same shapes as dots.svg (scripts/art/generate.py, dots()), one element per dot.
   var NS = 'http://www.w3.org/2000/svg', COLORS = ['#E8141B', '#8F1FD0', '#1A2EDC', '#F2A814'];
   function drops() {
+    // the 17 dots (teardrop + 8 pairs) appear in a random order, a new one each time
+    var order = [];
+    for (var k = 0; k < 17; k++) order.push(k);
+    for (var j = order.length - 1; j > 0; j--) { var r = Math.floor(Math.random() * (j + 1)), t = order[j]; order[j] = order[r]; order[r] = t; }
+    var delay = function (k) { return 'style="--dd:' + (0.05 + order[k] * 0.09 + Math.random() * 0.05).toFixed(2) + 's" '; };
     var svg = '<svg xmlns="' + NS + '" viewBox="0 0 420 44" preserveAspectRatio="xMidYMid meet">' +
       '<filter id="cdp"><feTurbulence type="fractalNoise" baseFrequency="0.3" numOctaves="2" seed="6"/>' +
       '<feDisplacementMap in="SourceGraphic" scale="2.2"/></filter><g filter="url(#cdp)">' +
-      '<path class="d" d="M210,7 C219,20 218,35 210,35 C202,35 201,20 210,7Z" fill="#F2A814"/>';
+      '<path class="d" ' + delay(0) + 'd="M210,7 C219,20 218,35 210,35 C202,35 201,20 210,7Z" fill="#F2A814"/>';
+    var n = 1;
     for (var i = 1; i <= 8; i++) {
-      var r = Math.max(3.2, 9.5 - i * 0.8), dx = 16 + i * 23, cy = 22 + (i % 2 ? 1.5 : -1.5);
+      var rad = Math.max(3.2, 9.5 - i * 0.8), dx = 16 + i * 23, cy = 22 + (i % 2 ? 1.5 : -1.5);
       [-1, 1].forEach(function (sx) {
-        svg += '<circle class="d" style="--dd:' + (0.25 + i * 0.09 + (sx > 0 ? 0.04 : 0)).toFixed(2) + 's" cx="' +
-          (210 + sx * dx) + '" cy="' + cy + '" r="' + r.toFixed(1) + '" fill="' + COLORS[(i - 1) % 4] + '"/>';
+        svg += '<circle class="d" ' + delay(n++) + 'cx="' + (210 + sx * dx) + '" cy="' + cy + '" r="' + rad.toFixed(1) +
+          '" fill="' + COLORS[(i - 1) % 4] + '"/>';
       });
     }
     return svg + '</g></svg>';

@@ -565,8 +565,8 @@ html.cd-js :is(.culcha-paint i, .culcha-brush, .culcha-brush-left).cd-on {
 
 /* ---------- Dot ornaments fall in as paint drops ----------
  * With .cd-js, culcha-art.js puts a live copy of the dot ornament (.culcha-drops, same box as the ::after above) in each
- * spot and hides the ::after; when it comes into view each dot falls, splats and settles, the teardrop first, then
- * the pairs outwards. Without the script (or with reduced motion) the plain ::after ornament shows. */
+ * spot and hides the ::after; when it comes into view the dots fade in as they fall, splat and settle, in a random
+ * order. Without the script (or with reduced motion) the plain ::after ornament shows. */
 html.cd-js :is(#comp-l352k1uz, #comp-l1gyl3fb, #comp-leku7vvo, #comp-l1gyjryt, #comp-l1gyitho)::after { background: none; }
 .culcha-drops { background: none !important; display: block; }
 .culcha-drops svg { display: block; width: 100%; height: 100%; overflow: visible; }
@@ -574,7 +574,7 @@ html.cd-js :is(#comp-l352k1uz, #comp-l1gyl3fb, #comp-leku7vvo, #comp-l1gyjryt, #
 .culcha-drops.cd-on .d { animation: culcha-drop .75s cubic-bezier(.45, 0, .55, 1) var(--dd, 0s) both; }
 @keyframes culcha-drop {
   0%   { opacity: 0; transform: translateY(-70px) scale(.55, 1.7); }
-  15%  { opacity: 1; }
+  45%  { opacity: 1; }  /* fades in as it falls */
   52%  { transform: translateY(0) scale(.7, 1.35); }
   66%  { transform: translateY(0) scale(1.5, .55); }   /* splat */
   82%  { transform: translateY(0) scale(.9, 1.12); }
