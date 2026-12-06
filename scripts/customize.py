@@ -112,7 +112,7 @@ PAGE_LAYERS = {
     # one broad diagonal brush stroke on white. The sharp photo sits in the solid middle of the stroke
     # (her face and the camera stay clear of the frayed ends); a blurred copy fills the stroke's ends.
     'oju': {'comp-l1gyisec': (
-        '<div class="culcha-brush">'
+        '<div class="culcha-brush" data-culcha-parallax>'
         '<img class="culcha-brush-fill" src="{base}assets/media/vision-a-800.jpg" alt="" aria-hidden="true">'
         '<img class="culcha-brush-photo" src="{base}assets/media/vision-a-1400.jpg" '
         'srcset="{base}assets/media/vision-a-800.jpg 800w, {base}assets/media/vision-a-1400.jpg 1400w, '
@@ -121,7 +121,7 @@ PAGE_LAYERS = {
         # EORAURA, the section after it: the camera operator (the other VIDEO photo), dimmed under the
         # white text, in a broad stroke going the other way: it lands on the left and frays to the right.
         'comp-lf1m9vn2': (
-            '<div class="culcha-brush-left">'
+            '<div class="culcha-brush-left" data-culcha-parallax>'
             '<img src="{base}assets/media/vision-b-1400.jpg" '
             'srcset="{base}assets/media/vision-b-800.jpg 800w, {base}assets/media/vision-b-1400.jpg 1400w, '
             '{base}assets/media/vision-b-2000.jpg 2000w" sizes="100vw" '
@@ -421,7 +421,7 @@ def main():
     move_asset_folders()
     make_favicon()
     here = os.path.dirname(os.path.abspath(__file__))
-    for name in ('culcha-art.css', 'culcha-header.css', 'culcha-header.js'):
+    for name in ('culcha-art.css', 'culcha-art.js', 'culcha-header.css', 'culcha-header.js'):
         shutil.copyfile(os.path.join(here, name), os.path.join(SITE, 'assets', name))
     os.makedirs(os.path.join(SITE, 'assets', 'art'), exist_ok=True)
     for name in os.listdir(os.path.join(here, 'art')):
@@ -449,7 +449,7 @@ def main():
     css = open(css_path, encoding='utf-8').read()
     css = re.sub(r'url\((art/[\w.-]+\.svg)(?:\?v=[0-9a-f]+)?\)', lambda m: f'url({m.group(1)}?v={art[m.group(1)]})', css)
     open(css_path, 'w', encoding='utf-8').write(css)
-    own = [f'assets/{n}' for n in ('culcha-art.css', 'culcha-header.css', 'culcha-header.js', 'culcha-menu.js')]
+    own = [f'assets/{n}' for n in ('culcha-art.css', 'culcha-art.js', 'culcha-header.css', 'culcha-header.js', 'culcha-menu.js')]
     own += [f'assets/media/{n}' for n in photos]
     versions = {o: file_version(os.path.join(SITE, o)) for o in own}
 
@@ -476,6 +476,9 @@ def main():
         if page_dir in ART_PAGES and 'culcha-art.css' not in doc:
             href = os.path.relpath(os.path.join('assets', 'culcha-art.css'), page_dir or '.')
             doc = doc.replace('</head>', f'<link rel="stylesheet" href="{href}"></head>', 1)
+        if 'data-culcha-parallax' in doc and 'culcha-art.js' not in doc:
+            src = os.path.relpath(os.path.join('assets', 'culcha-art.js'), page_dir or '.')
+            doc = doc.replace('</body>', f'<script src="{src}" defer></script>\n</body>', 1)
         doc = re.sub(r'(© Copyright CULCHA Foundation )\d{4}', r'\g<1>' + COPYRIGHT_YEAR, doc)
         doc, menu_done = rebuild_menu(doc, page_dir)
         if 'culcha-menu.js' not in doc and re.search(r'[a-z]+ui-vertical-menu', doc):

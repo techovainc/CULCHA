@@ -227,7 +227,9 @@
   -webkit-mask: url(art/broad-stroke-mask.svg?v=c5fbedf79b) center / 100% 100% no-repeat; mask: url(art/broad-stroke-mask.svg?v=c5fbedf79b) center / 100% 100% no-repeat;
 }
 .culcha-brush img { position: absolute; display: block; }
-.culcha-brush-fill { inset: 0; width: 100%; height: 100%; object-fit: cover; filter: blur(18px) saturate(1.1); transform: scale(1.12); }
+.culcha-brush-fill { left: 0; top: -14%; width: 100%; height: 128%; object-fit: cover; filter: blur(18px) saturate(1.1); transform: scale(1.12); }
+/* parallax: culcha-art.js moves the photos inside the strokes by --culcha-py as the page scrolls */
+[data-culcha-parallax] img { translate: 0 var(--culcha-py, 0); will-change: translate; }
 .culcha-brush-photo {
   left: 30%; width: 64%; top: 8%; height: 84%;
   object-fit: cover; object-position: 50% 50%;
@@ -269,7 +271,8 @@
   mask: url(art/broad-stroke-l-mask.svg?v=6bbf6e90ba) center / 100% 100% no-repeat;
 }
 .culcha-brush-left img {
-  display: block; width: 100%; height: 100%;
+  position: absolute; left: 0; top: -14%;
+  display: block; width: 100%; height: 128%;
   object-fit: cover; object-position: 42% 45%;
   filter: brightness(.62);
 }
@@ -309,16 +312,6 @@
   -webkit-mask-image: url(art/stroke-mask.svg?v=431e7d983f); mask-image: url(art/stroke-mask.svg?v=431e7d983f);
   z-index: 1;
 }
-#comp-lf1m9vn2::after {
-  content: "";
-  position: absolute;
-  left: 50%; top: 456px;
-  width: 380px; height: 40px;
-  transform: translateX(-50%);
-  background: url(art/dots.svg?v=1c53a13703) center / contain no-repeat;
-  pointer-events: none;
-  z-index: 2;
-}
 /* "FOR THE CULCHA" video gallery: a bristle stroke behind each video thumbnail, peeking out under
  * its bottom edge and frayed into the gap beside it (the titles below stay on white) */
 #comp-lgtw6txl .r72D1C { overflow: visible !important; isolation: isolate; }
@@ -345,7 +338,6 @@
   z-index: 3;
 }
 @media (max-width: 750px) {
-  #comp-lf1m9vn2::after { top: 372px; width: 260px; height: 28px; }
   #comp-lf1mpnlo p { padding: 0 9%; }  /* keep the tagline's lines on solid paint, off the frayed ends */
   #comp-lf1mpnlo::after { height: 15px; bottom: -12px; }
   #comp-l1gyitho::after { width: 320px; height: 32px; top: -16px; }
