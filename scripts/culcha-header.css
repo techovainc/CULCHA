@@ -74,4 +74,4 @@ header[id^="comp-"] div[id$="_r_comp-lg1iunw1"] {  /* the box, not the image ins
 /* No sideways scrolling: a few Wix elements (a footer column, festival photos, a volunteer-page
  * box on phones) reach past the right edge. Clip them at the page edge like the original site did;
  * `clip` (unlike `hidden`) keeps the sticky photo backgrounds working. */
-#SITE_CONTAINER { overflow-x: clip; }
+#SITE_CONTAINER { overflow-x: clip; }  /* (see README: no sideways scrolling) */
