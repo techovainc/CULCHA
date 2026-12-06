@@ -694,7 +694,10 @@ html.cd-js :is(#comp-l352k1uz, #comp-l1gyl3fb, #comp-leku7vvo, #comp-l1gyjryt, #
 }
 .vinyl-spin {
   position: absolute; inset: 0; border-radius: 50%;
-  background: radial-gradient(circle, transparent 0 31%, #0d0d0d 31.5% 33.5%, transparent 34%),
+  background:
+    conic-gradient(transparent 0 8%, rgba(255, 255, 255, .2) 11%, transparent 15%, transparent 38%,
+      rgba(255, 255, 255, .12) 42%, transparent 45%, transparent 66%, rgba(255, 255, 255, .22) 70%, transparent 75%),  /* streaks that show it turning */
+    radial-gradient(circle, transparent 0 31%, #0d0d0d 31.5% 33.5%, transparent 34%),
     repeating-radial-gradient(circle, #121212 0 1.2px, #232323 1.6px 2.8px);
   box-shadow: 0 14px 28px -8px rgba(0, 0, 0, .55);
   transition: transform 1.2s cubic-bezier(.3, .7, .25, 1);

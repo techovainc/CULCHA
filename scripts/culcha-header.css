@@ -197,8 +197,14 @@ footer [id$="_r_comp-l1gy3uxk"] > div[id*="_r_comp-"]:not([id^="bgLayers_"]) { d
   background: conic-gradient(from 20deg, transparent, rgba(255, 255, 255, .16) 7%, transparent 15%, transparent 50%, rgba(255, 255, 255, .12) 57%, transparent 65%); }
 .cp-disc-label { position: absolute; inset: 34%; border-radius: 50%;
   background: radial-gradient(circle, #0d0d0d 0 5%, rgba(255, 255, 255, .3) 5.5% 7%, transparent 7.5%), linear-gradient(140deg, #E8141B, #F2A814); }
-.culcha-player.is-playing .cp-disc, .cp-soon .cp-disc { transform: translateX(15%); }
-.culcha-player.is-playing .cp-disc-label { animation: cp-spin 2.4s linear infinite; }
+.culcha-player .cp-disc { transform: translateX(15%); }   /* the record always shows beside the cover... */
+.culcha-player.is-playing .cp-disc { transform: translateX(19%); }
+/* ...and always turns: light streaks across the grooves (and the label) go round with it */
+.cp-disc::before { content: ""; position: absolute; inset: 0; border-radius: 50%; z-index: 1;
+  background: conic-gradient(transparent 0 8%, rgba(255, 255, 255, .2) 11%, transparent 15%, transparent 38%,
+    rgba(255, 255, 255, .12) 42%, transparent 45%, transparent 66%, rgba(255, 255, 255, .22) 70%, transparent 75%);
+  animation: cp-spin 3.2s linear infinite; }
+.cp-disc-label { animation: cp-spin 3.2s linear infinite; }
 @keyframes cp-spin { to { transform: rotate(360deg); } }
 .cp-kicker { margin: 4px 0 6px; font: italic 400 15px/1.3 'playfair display', serif; letter-spacing: .14em; text-transform: uppercase; color: #8F1FD0; }
 .cp-title { position: relative; display: inline-block; margin: 0 0 22px;
@@ -265,7 +271,7 @@ footer [id$="_r_comp-l1gy3uxk"] > div[id*="_r_comp-"]:not([id^="bgLayers_"]) { d
   .cp-soon { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .cp-disc { transition: none; } .is-playing .cp-disc-label, .is-playing .cp-track[aria-current] .cp-n i { animation: none; }
+  .cp-disc { transition: none; } .cp-disc::before, .cp-disc-label, .is-playing .cp-track[aria-current] .cp-n i { animation: none; }
 }
 
 /* Artist bio: button under the hero's social icons, text in a dialog */
