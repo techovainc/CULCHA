@@ -713,7 +713,12 @@ html.cd-js :is(#comp-l352k1uz, #comp-l1gyl3fb, #comp-leku7vvo, #comp-l1gyjryt, #
 .vinyl-label b { font: 700 clamp(8px, .8vw, 12px)/1 'playfair display', serif; letter-spacing: .12em; text-transform: uppercase; transform: translateY(-140%); }
 .vinyl-label small { font: 400 clamp(6px, .55vw, 8px)/1 'playfair display', serif; letter-spacing: .3em; transform: translateY(160%); }
 .vinyl:hover .vinyl-disc, .vinyl:focus-visible .vinyl-disc { transform: translateX(48%); }
-.vinyl:hover .vinyl-spin, .vinyl:focus-visible .vinyl-spin { animation: vinyl-spin 2.2s linear infinite; }
+/* the record keeps turning in its sleeve (once it has slid out, with JS) */
+.vinyl-spin { animation: vinyl-spin 3.6s linear infinite; }
+html.cd-js .vinyl .vinyl-spin { animation: none; }
+html.cd-js .vinyl.cd-on .vinyl-spin { animation: vinyl-spin 3.6s linear 1.2s infinite; }
+html.cd-js .vinyl-row li:nth-child(2) .vinyl.cd-on .vinyl-spin { animation-delay: 1.4s; }
+html.cd-js .vinyl-row li:nth-child(3) .vinyl.cd-on .vinyl-spin { animation-delay: 1.6s; }
 .vinyl:hover .vinyl-sleeve, .vinyl:focus-visible .vinyl-sleeve { transform: rotate(-1.5deg) translateY(-4px); }
 .vinyl:focus-visible { outline: 3px solid var(--v2); outline-offset: 6px; border-radius: 3px; }
 @keyframes vinyl-spin { to { transform: rotate(360deg); } }
@@ -753,21 +758,21 @@ html.cd-js .vinyl.cd-on:hover .vinyl-disc, html.cd-js .vinyl.cd-on:focus-visible
 }
 @media (prefers-reduced-motion: reduce) {
   .vinyl-disc, .vinyl-spin, .vinyl-sleeve { transition: none !important; }
-  .vinyl:hover .vinyl-spin { animation: none; }
+  .vinyl-spin, html.cd-js .vinyl.cd-on .vinyl-spin { animation: none !important; }
 }
 
-/* EZNIRA player section: dot ornament over the card, paint on the clouds behind it */
-#comp-lh9d1fv3 > .culcha-drops {
+/* EZNIRA and Chris Ove player sections: dot ornament over the card, paint on the clouds behind it */
+#comp-lh9d1fv3 > .culcha-drops, #comp-l1gylxoo > .culcha-drops {
   position: absolute; left: 50%; top: 22px; width: 380px; height: 40px; transform: translateX(-50%); pointer-events: none; z-index: 3;
 }
 /* two strokes peeking out from behind opposite corners of the card: red top-left, blue bottom-right */
-#comp-lh9d1fv3 .culcha-paint i:nth-child(n) { width: 46%; height: 34%; bottom: auto; right: auto; }
-#comp-lh9d1fv3 .culcha-paint i:nth-child(1) { top: 6%; left: 1%; transform: rotate(-3deg); }
-#comp-lh9d1fv3 .culcha-paint i:nth-child(2) { display: none; }
-#comp-lh9d1fv3 .culcha-paint i:nth-child(3) { top: auto; bottom: 3%; left: auto; right: 1%; transform: rotate(-3deg); }
+#comp-lh9d1fv3 .culcha-paint i:nth-child(n), #comp-l1gylxoo .culcha-paint i:nth-child(n) { width: 46%; height: 34%; bottom: auto; right: auto; }
+#comp-lh9d1fv3 .culcha-paint i:nth-child(1), #comp-l1gylxoo .culcha-paint i:nth-child(1) { top: 6%; left: 1%; transform: rotate(-3deg); }
+#comp-lh9d1fv3 .culcha-paint i:nth-child(2), #comp-l1gylxoo .culcha-paint i:nth-child(2) { display: none; }
+#comp-lh9d1fv3 .culcha-paint i:nth-child(3), #comp-l1gylxoo .culcha-paint i:nth-child(3) { top: auto; bottom: 3%; left: auto; right: 1%; transform: rotate(-3deg); }
 @media (max-width: 750px) {
-  #comp-lh9d1fv3 > .culcha-drops { top: 10px; width: 290px; height: 32px; }
-  #comp-lh9d1fv3 .culcha-paint i:nth-child(n) { width: 80%; height: 16%; }
-  #comp-lh9d1fv3 .culcha-paint i:nth-child(1) { top: 4%; left: -6%; --c: var(--art-red); }
-  #comp-lh9d1fv3 .culcha-paint i:nth-child(3) { top: auto; bottom: 1%; left: auto; right: -6%; }
+  #comp-lh9d1fv3 > .culcha-drops, #comp-l1gylxoo > .culcha-drops { top: 10px; width: 290px; height: 32px; }
+  #comp-lh9d1fv3 .culcha-paint i:nth-child(n), #comp-l1gylxoo .culcha-paint i:nth-child(n) { width: 80%; height: 16%; }
+  #comp-lh9d1fv3 .culcha-paint i:nth-child(1), #comp-l1gylxoo .culcha-paint i:nth-child(1) { top: 4%; left: -6%; --c: var(--art-red); }
+  #comp-lh9d1fv3 .culcha-paint i:nth-child(3), #comp-l1gylxoo .culcha-paint i:nth-child(3) { top: auto; bottom: 1%; left: auto; right: -6%; }
 }
