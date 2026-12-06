@@ -38,13 +38,14 @@
 .culcha-paint { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
 #bgLayers_comp-l352k1uz .WnIl2C { z-index: 2; }  /* keep the diamond texture over the paint */
 .culcha-paint i {
-  top: 17%; bottom: 3%;  /* starts below the dot ornament */
-  width: 36%;
-  -webkit-mask-image: url(art/paint-block-mask.svg); mask-image: url(art/paint-block-mask.svg);  /* no streaks behind text */
+  top: 12%; bottom: -3%;  /* starts below the dot ornament */
+  width: 40%;
+  background: url(art/bristle-texture.svg) center / 100% 100%, var(--c);
+  -webkit-mask-image: var(--m); mask-image: var(--m);
 }
-.culcha-paint i:nth-child(1) { left: 4%;  background: var(--art-red);    transform: rotate(-1.4deg); }
-.culcha-paint i:nth-child(2) { left: 32%; background: var(--art-purple); transform: translateY(8px) rotate(1deg); }
-.culcha-paint i:nth-child(3) { left: 60%; background: var(--art-blue);   transform: rotate(-0.8deg); }
+.culcha-paint i:nth-child(1) { --c: var(--art-red);    --m: url(art/paint-stroke-1-mask.svg); left: 3%;  transform: rotate(-1.4deg); }
+.culcha-paint i:nth-child(2) { --c: var(--art-purple); --m: url(art/paint-stroke-2-mask.svg); left: 30%; transform: translateY(6px) rotate(1deg); }
+.culcha-paint i:nth-child(3) { --c: var(--art-blue);   --m: url(art/paint-stroke-3-mask.svg); left: 57%; transform: rotate(-0.8deg); }
 
 /* 3. "Shaping CULCHA": face-paint dot ornament above the heading */
 #comp-l352k1uz::after {
@@ -102,10 +103,13 @@
 /* Phones */
 @media (max-width: 750px) {
   /* painted blocks stack top to bottom, full width; purple behind the heading */
-  .culcha-paint i:nth-child(n) { left: -4%; width: 108%; bottom: auto; }
-  .culcha-paint i:nth-child(1) { top: 9%;  height: 33%; background: var(--art-purple); transform: rotate(-1.2deg); }
-  .culcha-paint i:nth-child(2) { top: 38%; height: 33%; background: var(--art-red);    transform: rotate(1deg); }
-  .culcha-paint i:nth-child(3) { top: 67%; height: 31%; background: var(--art-blue);   transform: rotate(-0.8deg); }
+  /* wider than the screen: the frayed ends run off the edge so the paragraph stays on solid paint */
+  .culcha-paint { overflow: hidden; }
+  .culcha-paint i:nth-child(n) { left: -6%; width: 145%; bottom: auto; }
+  .culcha-paint i:nth-child(2) { left: -39%; }
+  .culcha-paint i:nth-child(1) { top: 7%;  height: 37%; --c: var(--art-purple); transform: rotate(-1.2deg); }
+  .culcha-paint i:nth-child(2) { top: 35%; height: 37%; --c: var(--art-red);    transform: scaleX(-1) rotate(-1deg); }
+  .culcha-paint i:nth-child(3) { top: 63%; height: 37%; --c: var(--art-blue);   transform: rotate(-0.8deg); }
   #comp-l352k1uz::after { top: 18px; width: 300px; height: 32px; }
   #comp-l4ih0vn7::after, #comp-l4kh7075::after, #comp-lep3b53k::after, #comp-lep38opl::after {
     -webkit-mask-image: url(art/swash-v-mask.svg); mask-image: url(art/swash-v-mask.svg);

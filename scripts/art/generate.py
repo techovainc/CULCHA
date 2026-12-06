@@ -66,22 +66,6 @@ def underline():
     write('stroke-mask.svg', body, w, h)
 
 
-def block(name='block-mask.svg', dry=0.12):
-    """Painted block with rough edges; dry controls the bristle streaks (negative = solid fill for text)."""
-    rng = random.Random(5)
-    w = h = 400
-    edge = []
-    for side in range(4):
-        for i in range(24):
-            t = i / 24
-            j = rng.uniform(-7, 7)
-            p = [(20 + 360 * t, 20 + j), (380 + j, 20 + 360 * t), (380 - 360 * t, 380 + j), (20 + j, 380 - 360 * t)][side]
-            edge.append(p)
-    body = brush_filter('f', streak_freq='0.003 0.12', edge=14, dry=dry, seed=9) + \
-        f'<polygon points="{pts(edge)}" fill="#000" filter="url(#f)"/>'
-    write(name, body, w, h)
-
-
 def swash(name, w, h, angle, length, thick, wave, seed):
     """One sweeping stroke drawn horizontally, then rotated, so streaks follow the brush direction."""
     rng = random.Random(seed)
@@ -90,6 +74,66 @@ def swash(name, w, h, angle, length, thick, wave, seed):
     body = brush_filter('f', streak_freq='0.0015 0.08', edge=18, dry=0.2, seed=seed) + \
         f'<g transform="rotate({angle} {w / 2} {h / 2})"><polygon points="{pts(shape)}" fill="#000" filter="url(#f)"/></g>'
     write(name, body, w, h)
+
+
+def paint_stroke(name, seed, w=640, h=480, n=5):
+    """A patch of paint laid down with a wide brush: n overlapping horizontal strokes. Each stroke is
+    a bundle of bristle marks that land together on the left (rounded) and run out at different
+    points on the right, so the stroke frays into dry-brush trails. The middle stays solid, so
+    text on top stays readable."""
+    rng = random.Random(seed)
+    parts = []
+    gap = (h - 110) / n  # margin so the outer strokes keep their rough edges
+    for i in range(n):
+        thick = gap * rng.uniform(1.3, 1.6)
+        cy = 55 + gap * (i + 0.5) + rng.uniform(-5, 5)
+        x0 = rng.uniform(4, 60)
+        reach = w - rng.uniform(40, 150)   # where most bristles run out
+        tilt = rng.uniform(-10, 10)        # rise/fall over the stroke
+        bow = rng.uniform(-6, 6)           # slight arc
+        count = int(thick / 2.6)
+        for k in range(count):
+            off = (k + rng.uniform(0.2, 0.8)) / count - 0.5      # -0.5 .. 0.5 across the brush
+            edge = abs(off) * 2                                   # 0 centre .. 1 edge
+            half = thick / count * rng.uniform(0.9, 1.7)         # overlap neighbours in the dense part
+            sx = x0 + edge ** 3 * thick * 0.35 + rng.uniform(0, 6)  # rounded landing
+            r = rng.random()
+            if r < 0.12:
+                ex = reach - rng.uniform(80, 220)                 # bristle ran dry early
+            elif r < 0.30:
+                ex = reach + rng.uniform(20, w - reach - 4)       # long trail
+            else:
+                ex = reach + rng.uniform(-35, 25)
+            ex -= edge ** 2 * rng.uniform(0, 60)                  # edges thin out sooner
+            top, bot = [], []
+            for j in range(9):
+                t = j / 8
+                x = sx + t * (ex - sx)
+                u = (x - x0) / max(1, w - x0)
+                y = cy + off * thick + tilt * (u - 0.5) + bow * math.sin(u * math.pi)
+                hw = half * (1 - 0.85 * t ** 3)                   # taper to the tip
+                top.append((x, y - hw))
+                bot.append((x, y + hw))
+            parts.append(f'<polygon points="{pts(top + bot[::-1])}"/>')
+    body = ('<filter id="f" x="-2%" y="-5%" width="104%" height="110%">'
+            '<feTurbulence type="fractalNoise" baseFrequency="0.05 0.2" numOctaves="2" seed="' + str(seed) + '" result="n"/>'
+            '<feDisplacementMap in="SourceGraphic" in2="n" scale="4" xChannelSelector="R" yChannelSelector="G"/></filter>'
+            f'<g fill="#000" filter="url(#f)">{"".join(parts)}</g>')
+    write(name, body, w, h)
+
+
+def bristle_texture():
+    """Tonal streaks laid over the paint colour: light and dark bristle lines, mostly horizontal."""
+    w, h = 640, 480
+    body = ('<filter id="b" x="0" y="0" width="100%" height="100%">'
+            '<feTurbulence type="fractalNoise" baseFrequency="0.003 0.09" numOctaves="3" seed="8" result="n"/>'
+            # light streaks
+            '<feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  1.6 0 0 0 -0.92" result="hi"/>'
+            # dark streaks
+            '<feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -1.2 0 0 0 0.52" result="lo"/>'
+            '<feMerge><feMergeNode in="hi"/><feMergeNode in="lo"/></feMerge></filter>'
+            f'<rect width="{w}" height="{h}" filter="url(#b)"/>')
+    write('bristle-texture.svg', body, w, h)
 
 
 def torn_edge():
@@ -138,8 +182,9 @@ def dots():
 
 if __name__ == '__main__':
     underline()
-    block()
-    block('paint-block-mask.svg', dry=-0.6)
+    for i, seed in enumerate((31, 47, 63), 1):
+        paint_stroke(f'paint-stroke-{i}-mask.svg', seed)
+    bristle_texture()
     swash('swash-mask.svg', 1440, 1024, angle=-24, length=1750, thick=300, wave=40, seed=13)
     swash('swash-v-mask.svg', 390, 1300, angle=-72, length=1500, thick=250, wave=26, seed=17)
     torn_edge()
