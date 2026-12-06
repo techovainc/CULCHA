@@ -209,6 +209,7 @@ def vinyls_html(page_dir):
             f'<span class="vinyl-sleeve"><img src="{base}assets/media/{cover}" alt="" loading="lazy" width="900" height="900">'
             f'<span class="vinyl-name">{e(name)}</span><span class="vinyl-from">{e(home)}</span></span></a></li>')
     return ('<section id="culcha-vinyls" class="culcha-vinyls" aria-labelledby="culcha-vinyl-title">'
+            '<div class="culcha-paint" aria-hidden="true"><i></i><i></i><i></i></div>'
             f'<h2 id="culcha-vinyl-title">{html.escape(VINYL_TITLE)}</h2>'
             f'<ul class="vinyl-row">{"".join(items)}</ul></section>')
 

@@ -642,8 +642,19 @@ html.cd-js :is(#comp-l352k1uz, #comp-l1gyl3fb, #comp-leku7vvo, #comp-l1gyjryt, #
   color: #111; text-shadow: rgba(0, 0, 0, .25) 0 4px 5px;
 }
 .culcha-vinyls h2::after { --u: 380px; background: linear-gradient(90deg, var(--art-red), var(--art-purple) 50%, var(--art-blue)); }
-.vinyl-row { list-style: none; margin: 0 auto; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 56px 22px; }
-.vinyl-row li { width: calc(var(--w) * 1.42); text-align: left; }
+.vinyl-row { position: relative; z-index: 2; list-style: none; margin: 0 auto; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 56px clamp(28px, 4vw, 64px); }
+/* each item is exactly sleeve + the part of the record that shows, so the row sits centred */
+.vinyl-row li { width: calc(var(--w) * 1.34); text-align: left; }
+/* site theme: dot ornament above the title, soft red / purple / blue paint behind the records */
+.culcha-vinyls h2 { z-index: 2; }
+.culcha-vinyls > .culcha-drops {
+  position: absolute; left: 50%; top: 28px; width: 380px; height: 40px; transform: translateX(-50%); pointer-events: none; z-index: 2;
+}
+.culcha-vinyls .culcha-paint { z-index: 0; opacity: .2; }
+.culcha-vinyls .culcha-paint i { top: 38%; bottom: 10%; width: 42%; }
+.culcha-vinyls .culcha-paint i:nth-child(1) { left: 2%; }
+.culcha-vinyls .culcha-paint i:nth-child(2) { left: 29%; }
+.culcha-vinyls .culcha-paint i:nth-child(3) { left: 56%; }
 .vinyl { position: relative; display: block; width: var(--w); aspect-ratio: 1; color: #fff; text-decoration: none; }
 .vinyl-sleeve {
   position: absolute; inset: 0; z-index: 1; overflow: hidden; border-radius: 3px;
@@ -724,9 +735,18 @@ html.cd-js .vinyl.cd-on:hover .vinyl-disc, html.cd-js .vinyl.cd-on:focus-visible
   #comp-lyd5nxpm::after { inset: 10% -20% 20% -20%; }
   #comp-l1gymimr::after, #comp-l1gymimr > .culcha-drops, #comp-l1gyk4u0::after, #comp-l1gyk4u0 > .culcha-drops { width: 320px; height: 32px; top: -16px; }
   #comp-lpasxmfo::after, #comp-lpasxmfo > .culcha-drops { top: 14px; width: 290px; height: 32px; }
-  .culcha-vinyls { --w: 58vw; padding: 64px 16px 80px; }
+  .culcha-vinyls { --w: 56vw; padding: 64px 16px 80px; }
   .culcha-vinyls h2 { margin-bottom: 48px; }
+  .culcha-vinyls > .culcha-drops { top: 18px; width: 290px; height: 32px; }
   .vinyl-row { gap: 44px; }
+  /* one per row: the sleeve is centred and the record peeks out to its right */
+  .vinyl-row li { width: var(--w); }
+  html.cd-js .vinyl.cd-on:hover .vinyl-disc, .vinyl:hover .vinyl-disc { transform: translateX(38%); }
+  /* paint runs down the column of records instead of across */
+  .culcha-vinyls .culcha-paint i { top: auto; bottom: auto; left: -10% !important; width: 120%; height: 30%; }
+  .culcha-vinyls .culcha-paint i:nth-child(1) { top: 16%; }
+  .culcha-vinyls .culcha-paint i:nth-child(2) { top: 42%; }
+  .culcha-vinyls .culcha-paint i:nth-child(3) { top: 68%; }
   .vinyl-label b { font-size: 10px; }
   .vinyl-label small { font-size: 6px; }
 }
