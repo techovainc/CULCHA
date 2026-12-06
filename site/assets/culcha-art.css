@@ -26,7 +26,7 @@
   position: absolute;
   left: 0; right: 0; bottom: -2px;
   height: clamp(44px, 7.6vw, 110px);
-  background: url(art/torn-edge.svg) bottom / 100% 100% no-repeat;
+  background: url(art/torn-edge.svg?v=b09bdb984a) bottom / 100% 100% no-repeat;
   pointer-events: none;
   z-index: 2;
 }
@@ -40,12 +40,12 @@
 .culcha-paint i {
   top: 12%; bottom: -3%;  /* starts below the dot ornament */
   width: 40%;
-  background: url(art/bristle-texture.svg) center / 100% 100%, var(--c);
+  background: url(art/bristle-texture.svg?v=4366ca9dba) center / 100% 100%, var(--c);
   -webkit-mask-image: var(--m); mask-image: var(--m);
 }
-.culcha-paint i:nth-child(1) { --c: var(--art-red);    --m: url(art/paint-stroke-1-mask.svg); left: 3%;  transform: rotate(-1.4deg); }
-.culcha-paint i:nth-child(2) { --c: var(--art-purple); --m: url(art/paint-stroke-2-mask.svg); left: 30%; transform: translateY(6px) rotate(1deg); }
-.culcha-paint i:nth-child(3) { --c: var(--art-blue);   --m: url(art/paint-stroke-3-mask.svg); left: 57%; transform: rotate(-0.8deg); }
+.culcha-paint i:nth-child(1) { --c: var(--art-red);    --m: url(art/paint-stroke-1-mask.svg?v=53e0b698b6); left: 3%;  transform: rotate(-1.4deg); }
+.culcha-paint i:nth-child(2) { --c: var(--art-purple); --m: url(art/paint-stroke-2-mask.svg?v=bcadcd9f39); left: 30%; transform: translateY(6px) rotate(1deg); }
+.culcha-paint i:nth-child(3) { --c: var(--art-blue);   --m: url(art/paint-stroke-3-mask.svg?v=0295200a80); left: 57%; transform: rotate(-0.8deg); }
 
 /* 3. "Shaping CULCHA": face-paint dot ornament above the heading */
 #comp-l352k1uz::after {
@@ -54,7 +54,7 @@
   left: 50%; top: 44px;
   width: 380px; height: 40px;
   transform: translateX(-50%);
-  background: url(art/dots.svg) center / contain no-repeat;
+  background: url(art/dots.svg?v=1c53a13703) center / contain no-repeat;
   pointer-events: none;
   z-index: 1;
 }
@@ -67,7 +67,7 @@
   inset: 0;
   z-index: 0;
   opacity: .92;
-  -webkit-mask-image: url(art/swash-mask.svg); mask-image: url(art/swash-mask.svg);
+  -webkit-mask-image: url(art/swash-mask.svg?v=7183a22d92); mask-image: url(art/swash-mask.svg?v=7183a22d92);
 }
 #comp-l4ih0vn7::after { background: linear-gradient(120deg, var(--art-red), var(--art-gold)); }                       /* Music */
 #comp-l4kh7075::after { background: linear-gradient(120deg, var(--art-purple), var(--art-red)); transform: scaleX(-1); } /* Art */
@@ -79,7 +79,7 @@
   left: 50%; bottom: -16px;
   width: min(var(--u, 300px), 86%); height: 22px;
   transform: translateX(-50%) rotate(-1.5deg);
-  -webkit-mask-image: url(art/stroke-mask.svg); mask-image: url(art/stroke-mask.svg);
+  -webkit-mask-image: url(art/stroke-mask.svg?v=431e7d983f); mask-image: url(art/stroke-mask.svg?v=431e7d983f);
   z-index: 1;
 }
 #comp-lsqkfv6i::after { --u: 300px; background: linear-gradient(90deg, var(--art-red), var(--art-gold)); }   /* MUSIC */
@@ -95,7 +95,7 @@
   left: 50%; top: -20px;
   width: 420px; height: 40px;
   transform: translateX(-50%);
-  background: url(art/dots.svg) center / contain no-repeat;
+  background: url(art/dots.svg?v=1c53a13703) center / contain no-repeat;
   pointer-events: none;
   z-index: 3;
 }
@@ -112,7 +112,7 @@
   .culcha-paint i:nth-child(3) { top: 63%; height: 37%; --c: var(--art-blue);   transform: rotate(-0.8deg); }
   #comp-l352k1uz::after { top: 18px; width: 300px; height: 32px; }
   #comp-l4ih0vn7::after, #comp-l4kh7075::after, #comp-lep3b53k::after, #comp-lep38opl::after {
-    -webkit-mask-image: url(art/swash-v-mask.svg); mask-image: url(art/swash-v-mask.svg);
+    -webkit-mask-image: url(art/swash-v-mask.svg?v=ab593af7eb); mask-image: url(art/swash-v-mask.svg?v=ab593af7eb);
   }
   #comp-lsqkfv6i::after, #comp-lewgt4wd::after, #comp-lndgo347::after, #comp-lewh1mt6::after { height: 16px; bottom: -12px; }
   #comp-lsqkfv6i::after { --u: 230px; }

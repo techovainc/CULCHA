@@ -15,6 +15,7 @@
 9. Removes Wix branding from the code: meta tags, comments, favicon, links, asset folder
    names, class/variable names, and the last files still loaded from Wix's servers.
 """
+import hashlib
 import html
 import os
 import re
@@ -234,6 +235,19 @@ def paint_home(doc, page_dir):
     return doc[:m.end()] + layer + doc[m.end():]
 
 
+def file_version(path):
+    return hashlib.sha1(open(path, 'rb').read()).hexdigest()[:10]
+
+
+def stamp_versions(text, versions):
+    """Add ?v=<content hash> to references of our own assets, so browsers fetch a new copy as soon
+    as the file changes (nginx lets browsers cache /assets/ for 30 days)."""
+    def repl(m):
+        return m.group(1) + '?v=' + versions[m.group(2)]
+    names = '|'.join(re.escape(n) for n in sorted(versions, key=len, reverse=True))
+    return re.sub(r'((?<![\w.-])(?:\.\./)*(?:assets/)?(' + names + r'))(?:\?v=[0-9a-f]+)?', repl, text)
+
+
 def case_like(word, repl):
     return repl.upper() if word.isupper() else repl.capitalize() if word[0].isupper() else repl
 
@@ -362,6 +376,18 @@ def main():
                 if new != text:
                     open(path, 'w', encoding='utf-8', errors='surrogateescape').write(new)
                     changed += 1
+    # Cache-busting: art SVGs inside culcha-art.css, then our own files inside the pages.
+    assets = os.path.join(SITE, 'assets')
+    art = {f'art/{n}': file_version(os.path.join(assets, 'art', n))
+           for n in os.listdir(os.path.join(assets, 'art')) if n.endswith('.svg')}
+    css_path = os.path.join(assets, 'culcha-art.css')
+    css = open(css_path, encoding='utf-8').read()
+    css = re.sub(r'url\((art/[\w.-]+\.svg)(?:\?v=[0-9a-f]+)?\)', lambda m: f'url({m.group(1)}?v={art[m.group(1)]})', css)
+    open(css_path, 'w', encoding='utf-8').write(css)
+    own = [f'assets/{n}' for n in ('culcha-art.css', 'culcha-header.css', 'culcha-header.js', 'culcha-menu.js')]
+    own += [f"assets/media/{h['image']}-{w}.jpg" for h in HEROES.values() for w in h['widths']]
+    versions = {o: file_version(os.path.join(SITE, o)) for o in own}
+
     for root, _, files in os.walk(SITE):
         if 'index.html' not in files or '/assets' in root:
             continue
@@ -390,6 +416,7 @@ def main():
             doc = doc.replace('</body>', f'<script src="{src}" defer></script>\n</body>', 1)
 
         doc = clean_page(doc, page_dir)
+        doc = stamp_versions(doc, versions)
         if doc != orig:
             open(path, 'w', encoding='utf-8').write(doc)
             changed += 1
