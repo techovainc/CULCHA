@@ -480,7 +480,3 @@
 @media (prefers-reduced-motion: reduce) {
   .culcha-timeline.tl-js .tl-line, .culcha-timeline.tl-js .tl > li { clip-path: none !important; opacity: 1 !important; transition: none !important; }
 }
-
-/* Festival promo video: its poster (canvas/image) is drawn at the desktop size; fit it to the player
- * on smaller screens so it is not cut off at the right (no sideways scrolling) */
-#comp-lyd5qx38 canvas, #comp-lyd5qx38 img { width: 100% !important; height: 100% !important; object-fit: cover; }

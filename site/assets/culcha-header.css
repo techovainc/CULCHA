@@ -75,3 +75,31 @@ header[id^="comp-"] div[id$="_r_comp-lg1iunw1"] {  /* the box, not the image ins
  * box on phones) reach past the right edge. Clip them at the page edge like the original site did;
  * `clip` (unlike `hidden`) keeps the sticky photo backgrounds working. */
 #SITE_CONTAINER { overflow-x: clip; }  /* (see README: no sideways scrolling) */
+
+/* Videos: Cul's player is replaced by a plain <video controls> (customize.py, native_videos).
+ * The poster fills the frame like before; once playing, the whole picture shows on black. */
+.culcha-video {
+  display: block; width: 100%; height: 100%;
+  object-fit: cover; background: #000;
+}
+.culcha-video.is-playing { object-fit: contain; }
+/* big play button over the poster (the browser's own one is small); gone once the video plays */
+.culcha-video-play {
+  position: absolute; left: 50%; top: 50%;
+  width: 76px; height: 76px; margin: -38px 0 0 -38px;
+  border: 2px solid #fff; border-radius: 50%;
+  background: rgba(0, 0, 0, .35);
+  cursor: pointer;
+  transition: transform .2s ease, background-color .2s ease;
+}
+.culcha-video-play::before {
+  content: ""; position: absolute; left: 31px; top: 24px;
+  border-style: solid; border-width: 14px 0 14px 22px;
+  border-color: transparent transparent transparent #fff;
+}
+.culcha-video-play:hover, .culcha-video-play:focus-visible { transform: scale(1.08); background: rgba(0, 0, 0, .55); }
+.culcha-video.is-playing + .culcha-video-play { display: none; }
+@media (max-width: 750px) {
+  .culcha-video-play { width: 56px; height: 56px; margin: -28px 0 0 -28px; }
+  .culcha-video-play::before { left: 22px; top: 17px; border-width: 11px 0 11px 17px; }
+}

@@ -352,6 +352,55 @@ def insert_sections(doc, page_dir):
     return doc[:m.start()] + section + doc[m.start():] if m else doc
 
 
+def real_jpeg(src, page_dir):
+    """Some downloaded '.jpg' files are really AVIF, which <img> shows but a video poster does not:
+    give such a file a real JPEG copy (<name>-poster.jpg) and return its path."""
+    rel = src.split('?')[0]
+    path = os.path.normpath(os.path.join(SITE, page_dir, rel))
+    if not rel.endswith('-poster.jpg') and os.path.exists(path):
+        with open(path, 'rb') as f:
+            head = f.read(12)
+        if head[:3] != b'\xff\xd8\xff':
+            out = path.rsplit('.', 1)[0] + '-poster.jpg'
+            if not os.path.exists(out):
+                Image.open(path).convert('RGB').save(out, quality=86, optimize=True)
+            return rel.rsplit('.', 1)[0] + '-poster.jpg'
+    return rel
+
+
+def native_videos(doc, page_dir):
+    """Wix's video player only works with Wix's scripts. Swap each one's insides for a plain
+    <video controls> with the same video file and poster image (styled in culcha-header.css)."""
+    out, pos = [], 0
+    for m in re.finditer(r'<div id="([^"]+)" class="VideoPlayer[^"]*cului-video-player"[^>]*>', doc):
+        if m.start() < pos:
+            continue
+        depth, end = 0, None
+        for t in re.compile(r'<(/?)div\b[^>]*>').finditer(doc, m.start()):
+            depth += -1 if t.group(1) else 1
+            if depth == 0:
+                end = t.end()
+                break
+        inner = doc[m.end():end - len('</div>')]
+        src = re.search(r'<video\b[^>]*\bsrc="([^"]+)"', inner)
+        if not src:
+            continue
+        # the poster: the player's preview image, or (re-run) the poster already set
+        poster = re.search(r'<img\b[^>]*\bsrc="([^"]+)"', inner) or re.search(r'\bposter="([^"]+)"', inner)
+        if poster:
+            poster = real_jpeg(poster.group(1), page_dir)
+        title = re.search(r'<img\b[^>]*\balt="([^"]*)"', inner) or re.search(r'aria-label="([^"]*)"', inner)
+        label = title.group(1) if title and 'Your Video Title' not in title.group(1) else 'Video'
+        video = (f'<video class="culcha-video" src="{src.group(1)}" controls preload="none" playsinline'
+                 + (f' poster="{poster}"' if poster else '') + f' aria-label="{label}"'
+                 ' onplay="this.classList.add(\'is-playing\')"></video>'
+                 '<button type="button" class="culcha-video-play" aria-label="Play video"'
+                 ' onclick="this.previousElementSibling.play()"></button>')
+        out.append(doc[pos:m.end()] + video + '</div>')
+        pos = end
+    return ''.join(out) + doc[pos:]
+
+
 def remove_elements(doc, ids=REMOVE_ELEMENTS, exact=False):
     """Cut out each element whose id ends with (or, exact, equals) one of ids,
     matching its closing tag by counting nested tags."""
@@ -567,6 +616,7 @@ def main():
         doc = remove_elements(doc, PAGE_REMOVE.get(page_dir, {}), exact=True)
         doc = add_layers(doc, page_dir)
         doc = insert_sections(doc, page_dir)
+        doc = native_videos(doc, page_dir)
         for a, b in PAGE_TEXT.get(page_dir, []):
             doc = doc.replace(a, b)
         if '<header' in doc and 'culcha-header.css' not in doc:
