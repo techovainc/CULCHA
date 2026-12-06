@@ -480,3 +480,37 @@
 @media (prefers-reduced-motion: reduce) {
   .culcha-timeline.tl-js .tl-line, .culcha-timeline.tl-js .tl > li { clip-path: none !important; opacity: 1 !important; transition: none !important; }
 }
+
+/* ---------- Brush strokes paint themselves in ----------
+ * Each stroke is wiped into view along its length, from the end where the brush lands to the end where it frays,
+ * the first time it scrolls into view (so the ones on screen draw as the page loads). The <head> script adds .cd-js
+ * (not with reduced motion); culcha-art.js adds .cd-on to the stroke, or to the element that carries it.
+ * --cd-from: where the paint starts (default left to right); --cd-t: how long; --cd-d: delay. */
+html.cd-js :is(#comp-l4kh7075, #comp-lep3b53k, #comp-lep38opl, #comp-lsqkfv6i, #comp-lewgt4wd, #comp-lndgo347, #comp-lewh1mt6,
+  #comp-lxn4k5792, #comp-lxn4k55r, #comp-lis8em12, #comp-lis811nh, #comp-l1gyjpl8, #comp-lf1mpnlo, #comp-lszmcmng,
+  .culcha-timeline h2)::after,
+html.cd-js :is(#comp-leku7vvo, #comp-lgtw6txl .r72D1C)::before,
+html.cd-js :is(.culcha-paint i, .culcha-brush, .culcha-brush-left) {
+  clip-path: var(--cd-from, inset(-50% 100% -50% -50%));
+}
+html.cd-js :is(#comp-l4kh7075, #comp-lep3b53k, #comp-lep38opl, #comp-lsqkfv6i, #comp-lewgt4wd, #comp-lndgo347, #comp-lewh1mt6,
+  #comp-lxn4k5792, #comp-lxn4k55r, #comp-lis8em12, #comp-lis811nh, #comp-l1gyjpl8, #comp-lf1mpnlo, #comp-lszmcmng,
+  .culcha-timeline h2).cd-on::after,
+html.cd-js :is(#comp-leku7vvo, #comp-lgtw6txl .r72D1C).cd-on::before,
+html.cd-js :is(.culcha-paint i, .culcha-brush, .culcha-brush-left).cd-on {
+  clip-path: inset(-50%);
+  transition: clip-path var(--cd-t, .9s) cubic-bezier(.6, .04, .3, 1) var(--cd-d, .1s);
+}
+/* big swashes and blocks take longer; the three painted blocks follow one another */
+#comp-l4kh7075, #comp-lep3b53k, #comp-lep38opl, #comp-lxn4k55r, #comp-lgtw6txl .r72D1C, #comp-leku7vvo { --cd-t: 1.3s; }
+#comp-lszmcmng { --cd-t: 1.6s; }
+.culcha-paint i { --cd-t: 1.1s; }
+.culcha-paint i:nth-child(2) { --cd-d: .45s; }
+.culcha-paint i:nth-child(3) { --cd-d: .8s; }
+/* Vision broad strokes: the hero lands on the right and frays left, so it paints right to left */
+.culcha-brush { --cd-t: 1.6s; --cd-from: inset(-50% -50% -50% 100%); }
+.culcha-brush-left { --cd-t: 1.6s; }
+@media (max-width: 750px) {
+  /* on phones the swashes run top to bottom */
+  #comp-l4kh7075, #comp-lep3b53k, #comp-lep38opl, #comp-lxn4k55r { --cd-from: inset(-50% -50% 100% -50%); }
+}

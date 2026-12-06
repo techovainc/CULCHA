@@ -194,6 +194,11 @@ PAGE_TEXT = {
 
 # Pages that load the painted design elements (culcha-art.css).
 ART_PAGES = ('', 'space', 'oju', 'festival')
+# Brush strokes paint themselves in (culcha-art.css/js). This runs first thing in <head> so the strokes start
+# unpainted instead of flashing; without culcha-art.js (or with reduced motion) they simply stay painted.
+DRAW_HEAD = ('<script data-culcha-draw>(function(d){if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;'
+             'd.classList.add("cd-js");setTimeout(function(){if(!window.culchaDraw)d.classList.remove("cd-js")},3000)})'
+             '(document.documentElement)</script>')
 
 # Layers added at the back of a section (inside its bgLayers), by page folder and section id;
 # styled in culcha-art.css. {base} is the path from the page to the site root.
@@ -694,7 +699,9 @@ def main():
         if page_dir in ART_PAGES and 'culcha-art.css' not in doc:
             href = os.path.relpath(os.path.join('assets', 'culcha-art.css'), page_dir or '.')
             doc = doc.replace('</head>', f'<link rel="stylesheet" href="{href}"></head>', 1)
-        if ('data-culcha-parallax' in doc or 'culcha-timeline' in doc) and 'culcha-art.js' not in doc:
+        if page_dir in ART_PAGES and 'data-culcha-draw' not in doc:
+            doc = doc.replace('</head>', DRAW_HEAD + '</head>', 1)
+        if page_dir in ART_PAGES and 'culcha-art.js' not in doc:
             src = os.path.relpath(os.path.join('assets', 'culcha-art.js'), page_dir or '.')
             doc = doc.replace('</body>', f'<script src="{src}" defer></script>\n</body>', 1)
         doc = re.sub(r'(© Copyright CULCHA Foundation )\d{4}', r'\g<1>' + COPYRIGHT_YEAR, doc)

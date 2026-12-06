@@ -60,3 +60,22 @@
   }, { rootMargin: '0px 0px -15% 0px' });
   start.observe(tl.querySelector('.tl-wrap'));
 })();
+
+/* Brush strokes paint themselves in: .cd-on on each stroke (or the element carrying it) the first time it comes into
+ * view; culcha-art.css does the wipe. The <head> script only adds .cd-js when motion is welcome. */
+(function () {
+  window.culchaDraw = true;
+  var root = document.documentElement;
+  if (!root.classList.contains('cd-js')) return;
+  if (!('IntersectionObserver' in window)) { root.classList.remove('cd-js'); return; }
+  var els = [].slice.call(document.querySelectorAll(
+    '#comp-l4kh7075, #comp-lep3b53k, #comp-lep38opl, #comp-lsqkfv6i, #comp-lewgt4wd, #comp-lndgo347, #comp-lewh1mt6,' +
+    '#comp-lxn4k5792, #comp-lxn4k55r, #comp-lis8em12, #comp-lis811nh, #comp-l1gyjpl8, #comp-lf1mpnlo, #comp-lszmcmng,' +
+    '.culcha-timeline h2, #comp-leku7vvo, #comp-lgtw6txl .r72D1C, .culcha-paint i, .culcha-brush, .culcha-brush-left'));
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add('cd-on'); io.unobserve(e.target); }
+    });
+  }, { rootMargin: '0px 0px -12% 0px' });
+  els.forEach(function (el) { io.observe(el); });
+})();
