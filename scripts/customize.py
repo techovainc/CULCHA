@@ -104,7 +104,14 @@ PAGE_REMOVE = {
     },
     'ove': {'comp-l1gylzd3': 'section holding only the Wix "Bio" button (now in the hero, see ARTIST_BIOS)'},
     'eznira': {'comp-lxlsmp8p': 'section holding only the Wix "Bio" button (now in the hero, see ARTIST_BIOS)'},
+    'podcast': {
+        'comp-l1gyh7d1': 'neon ring slideshow (replaced by the podcast photo and "STAY Tuned...", see PAGE_INSERT)',
+        'comp-ltne1ziq': 'empty block (an embed that never loaded)',
+    },
     'music': {
+        'comp-lsy8efsp': 'FESTIVAL tile photo (the FESTIVAL tile is gone; PLAYLIST takes the column)',
+        'comp-lsyair3o': 'FESTIVAL tile text and button',
+        'comp-lpasp2bd': 'Selector/DJ section',
         'comp-lswx44eu': 'artist photo strip (EZNIRA, ASHA, Chris Ove): now vinyl records, see VINYLS',
     },
     'oju': {
@@ -329,7 +336,18 @@ def insert_bio(doc, page_dir):
 PAGE_INSERT = {
     'festival': [('comp-l1gymia0', lambda page_dir: timeline_html())],
     'music': [('comp-lsy8efrc', vinyls_html)],   # where the artist photo strip was (see PAGE_REMOVE)
+    'podcast': [(':start', lambda page_dir: podcast_html(page_dir))],   # ':start' = first section of the page
 }
+
+
+def podcast_html(page_dir):
+    base = '../' * len(page_dir.split('/')) if page_dir else ''
+    return ('<section id="culcha-podcast" class="culcha-podcast" aria-labelledby="culcha-podcast-title">'
+            f'<div class="pc-photo"><img src="{base}assets/media/podcast-radio.jpg" alt="Man in headphones and an embroidered '
+            'cap speaking into a studio microphone, in purple light" width="720" height="1082"></div>'
+            '<div class="pc-text"><p class="pc-kicker">CULCHA</p><h1 id="culcha-podcast-title">Podcasts</h1>'
+            '<p class="pc-sub">Music streaming, recordings, podcast episodes, radio</p>'
+            '<p class="pc-soon">STAY Tuned...</p></div></section>')
 
 # Exact text replacements in single pages (by page folder); a pair whose old text is gone is skipped.
 PAGE_TEXT = {
@@ -343,7 +361,7 @@ PAGE_TEXT = {
 }
 
 # Pages that load the painted design elements (culcha-art.css).
-ART_PAGES = ('', 'space', 'oju', 'festival', 'music', 'eznira', 'ove', 'asha')
+ART_PAGES = ('', 'space', 'oju', 'festival', 'music', 'eznira', 'ove', 'asha', 'podcast')
 # Brush strokes paint themselves in (culcha-art.css/js). This runs first thing in <head> so the strokes start
 # unpainted instead of flashing; without culcha-art.js (or with reduced motion) they simply stay painted.
 DRAW_HEAD = ('<script data-culcha-draw>(function(d){if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;'
@@ -573,6 +591,11 @@ def insert_sections(doc, page_dir):
         section = build(page_dir)
         sid = re.search(r'id="([^"]+)"', section).group(1)
         doc = remove_elements(doc, {sid: ''}, exact=True)
+        if before == ':start':
+            m = re.search(r'<(?:div|main) id="PAGE_SECTIONS[^"]*"[^>]*>', doc)
+            if m:
+                doc = doc[:m.end()] + section + doc[m.end():]
+            continue
         m = re.search(r'<section id="' + re.escape(before) + r'"', doc)
         if m:
             doc = doc[:m.start()] + section + doc[m.start():]

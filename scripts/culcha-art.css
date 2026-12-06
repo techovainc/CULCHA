@@ -534,7 +534,7 @@
 html.cd-js :is(#comp-l4kh7075, #comp-lep3b53k, #comp-lep38opl, #comp-lsqkfv6i, #comp-lewgt4wd, #comp-lndgo347, #comp-lewh1mt6,
   #comp-lxn4k5792, #comp-lxn4k55r, #comp-lis8em12, #comp-lis811nh, #comp-l1gyjpl8, #comp-lf1mpnlo, #comp-lszmcmng,
   .culcha-timeline h2, #comp-lszmyppq, #comp-l1gymiaq3, #comp-lxnb7sr6, #comp-lyd5nxpm, #comp-ltnfgcui, #comp-lxkxpft1,
-  #comp-lsyair3s, #comp-lsyaxf2q3, #comp-lsy8eftt, .culcha-vinyls h2)::after,
+  #comp-lsyair3s, #comp-lsyaxf2q3, #comp-lsy8eftt, .culcha-vinyls h2, .culcha-podcast h1)::after,
 html.cd-js :is(#comp-leku7vvo, #comp-lgtw6txl .r72D1C)::before,
 html.cd-js :is(.culcha-paint i, .culcha-brush, .culcha-brush-left) {
   clip-path: var(--cd-from, inset(-50% 100% -50% -50%));
@@ -542,7 +542,7 @@ html.cd-js :is(.culcha-paint i, .culcha-brush, .culcha-brush-left) {
 html.cd-js :is(#comp-l4kh7075, #comp-lep3b53k, #comp-lep38opl, #comp-lsqkfv6i, #comp-lewgt4wd, #comp-lndgo347, #comp-lewh1mt6,
   #comp-lxn4k5792, #comp-lxn4k55r, #comp-lis8em12, #comp-lis811nh, #comp-l1gyjpl8, #comp-lf1mpnlo, #comp-lszmcmng,
   .culcha-timeline h2, #comp-lszmyppq, #comp-l1gymiaq3, #comp-lxnb7sr6, #comp-lyd5nxpm, #comp-ltnfgcui, #comp-lxkxpft1,
-  #comp-lsyair3s, #comp-lsyaxf2q3, #comp-lsy8eftt, .culcha-vinyls h2).cd-on::after,
+  #comp-lsyair3s, #comp-lsyaxf2q3, #comp-lsy8eftt, .culcha-vinyls h2, .culcha-podcast h1).cd-on::after,
 html.cd-js :is(#comp-leku7vvo, #comp-lgtw6txl .r72D1C).cd-on::before,
 html.cd-js :is(.culcha-paint i, .culcha-brush, .culcha-brush-left).cd-on {
   clip-path: inset(-50%);
@@ -784,4 +784,40 @@ html.cd-js .vinyl.cd-on:hover .vinyl-disc, html.cd-js .vinyl.cd-on:focus-visible
 @media (max-width: 750px) {
   #comp-l1gylxoo .culcha-paint i:nth-child(3) { bottom: 0; height: 4.5%; }
   #comp-l1gylxoo .culcha-paint i:nth-child(1) { height: 13%; }
+}
+
+/* Music page: with the FESTIVAL tile gone, PLAYLIST fills the right-hand column */
+#comp-lsy8efsl3 { grid-template-rows: 1fr !important; }
+#comp-lsy8eftc, #comp-lsyaxf2e { grid-area: 1 / 1 / 2 / 2 !important; }
+
+/* Podcast page: the podcast photo beside "STAY Tuned..." on black */
+.culcha-podcast {
+  grid-area: 1 / 1 / 2 / 2; position: relative; pointer-events: auto; box-sizing: border-box;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: min(100vh, 1000px);
+  background: #000; color: #fff; overflow: hidden;
+}
+.pc-photo { position: relative; min-height: 520px; }
+.pc-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 40% 40%; display: block; }
+.pc-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent 55%, #000); }
+.pc-text { position: relative; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
+  padding: 120px 40px 80px; }
+.pc-text > .culcha-drops { position: absolute; left: 50%; top: 22%; width: 380px; height: 40px; transform: translateX(-50%); pointer-events: none; }
+.pc-kicker { margin: 0 0 6px; font: italic 400 16px/1.3 'playfair display', serif; letter-spacing: .3em; text-transform: uppercase; color: #b45ee8; }
+.culcha-podcast h1 {
+  position: relative; display: inline-block; margin: 0 0 30px;
+  font: 700 clamp(44px, 5.4vw, 84px)/1.05 wfont_03c09f_8d2c0bd37bbe487c8e850c4c90b0af44, wf_8d2c0bd37bbe487c8e850c4c9, orig_cinzel_decorative_bold, serif;
+  color: #fff; text-shadow: rgba(0, 0, 0, .4) 0 4px 8px;
+}
+.culcha-podcast h1::after { --u: 420px; background: linear-gradient(90deg, var(--art-red), var(--art-purple) 50%, var(--art-blue));
+  content: ""; position: absolute; left: -2%; right: -2%; bottom: -14px; height: 16px;
+  -webkit-mask: url(art/stroke-mask.svg) center / 100% 100% no-repeat; mask: url(art/stroke-mask.svg) center / 100% 100% no-repeat; }
+.pc-sub { margin: 18px 0 0; max-width: 420px; font: 400 18px/1.6 'playfair display', serif; color: rgba(255, 255, 255, .75); text-transform: uppercase; letter-spacing: .08em; }
+.pc-soon { margin: 44px 0 0; font: italic 400 clamp(30px, 3.2vw, 48px)/1.2 'playfair display', serif; color: #E8BE4D; letter-spacing: .04em; }
+@media (max-width: 750px) {
+  .culcha-podcast { grid-template-columns: 1fr; min-height: 0; }
+  .pc-photo { min-height: 0; aspect-ratio: 4 / 5; }
+  .pc-photo::after { background: linear-gradient(180deg, transparent 60%, #000); }
+  .pc-text { padding: 40px 24px 72px; }
+  .pc-text > .culcha-drops { position: relative; left: auto; top: auto; transform: none; width: 290px; height: 32px; margin-bottom: 24px; order: -1; }
+  .pc-sub { font-size: 15px; }
 }

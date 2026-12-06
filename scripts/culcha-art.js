@@ -72,7 +72,7 @@
     '#comp-l4kh7075, #comp-lep3b53k, #comp-lep38opl, #comp-lsqkfv6i, #comp-lewgt4wd, #comp-lndgo347, #comp-lewh1mt6,' +
     '#comp-lxn4k5792, #comp-lxn4k55r, #comp-lis8em12, #comp-lis811nh, #comp-l1gyjpl8, #comp-lf1mpnlo, #comp-lszmcmng,' +
     '.culcha-timeline h2, #comp-leku7vvo, #comp-lgtw6txl .r72D1C, .culcha-paint i, .culcha-brush, .culcha-brush-left,' +
-    '#comp-lszmyppq, #comp-l1gymiaq3, #comp-lxnb7sr6, #comp-lyd5nxpm, #comp-ltnfgcui, #comp-lxkxpft1, #comp-lsyair3s,' +
+    '.culcha-podcast h1, #comp-lszmyppq, #comp-l1gymiaq3, #comp-lxnb7sr6, #comp-lyd5nxpm, #comp-ltnfgcui, #comp-lxkxpft1, #comp-lsyair3s,' +
     '#comp-lsyaxf2q3, #comp-lsy8eftt, .culcha-vinyls h2, .vinyl'));
   // A stroke that is itself clipped (.culcha-paint i, .culcha-brush...) starts with no visible area, which some browsers
   // never report as in view, so those are watched through their parent element.
@@ -113,7 +113,7 @@
     return svg + '</g></svg>';
   }
   ['#comp-l352k1uz', '#comp-l1gyl3fb', '#comp-leku7vvo', '#comp-l1gyjryt', '#comp-l1gyitho', '#comp-l1gymimr', '#comp-l1gyk4u0',
-   '#comp-lpasxmfo', '#culcha-vinyls', '#comp-lh9d1fv3', '#comp-l1gylxoo'].forEach(function (sel) {
+   '#comp-lpasxmfo', '#culcha-vinyls', '#comp-lh9d1fv3', '#comp-l1gylxoo', '.pc-text'].forEach(function (sel) {
     var host = document.querySelector(sel);
     if (!host) return;
     var span = document.createElement('span');
