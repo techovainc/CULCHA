@@ -243,3 +243,72 @@
   .culcha-split-a img { left: -50%; width: 120%; object-position: 50% 50%; }
   .culcha-split-b img { right: 0; width: 60%; object-position: 32% 45%; }
 }
+
+/* Vision page, below the hero */
+#comp-lf1m9vn2::before, #comp-lf1mpnlo::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+  -webkit-mask-size: 100% 100%; mask-size: 100% 100%;
+  -webkit-mask-position: center; mask-position: center;
+}
+/* Hero -> EORAURA: gradient paint stroke across the seam */
+#comp-lf1m9vn2 { position: relative; }
+#comp-lf1m9vn2::before {
+  left: 0; right: 0; top: -18px;
+  height: clamp(26px, 3.4vw, 46px);
+  transform: rotate(0.6deg);
+  background: linear-gradient(90deg, var(--art-blue), var(--art-purple) 40%, var(--art-red) 70%, var(--art-gold));
+  -webkit-mask-image: url(art/stroke-mask.svg?v=431e7d983f); mask-image: url(art/stroke-mask.svg?v=431e7d983f);
+  z-index: 3;
+}
+/* EORAURA tagline: brush underline, dot ornament below */
+#comp-lf1mpnlo::after {
+  left: 50%; bottom: -16px;
+  width: min(460px, 80%); height: 20px;
+  transform: translateX(-50%) rotate(-1.2deg);
+  background: linear-gradient(90deg, var(--art-gold), var(--art-red));
+  -webkit-mask-image: url(art/stroke-mask.svg?v=431e7d983f); mask-image: url(art/stroke-mask.svg?v=431e7d983f);
+  z-index: 1;
+}
+#comp-lf1m9vn2::after {
+  content: "";
+  position: absolute;
+  left: 50%; top: 456px;
+  width: 380px; height: 40px;
+  transform: translateX(-50%);
+  background: url(art/dots.svg?v=1c53a13703) center / contain no-repeat;
+  pointer-events: none;
+  z-index: 2;
+}
+/* "FOR THE CULCHA" video gallery: a bristle stroke behind each video thumbnail, peeking out under
+ * its bottom edge and frayed into the gap beside it (the titles below stay on white) */
+#comp-lgtw6txl .r72D1C { overflow: visible !important; isolation: isolate; }
+#comp-lgtw6txl .r72D1C::before {
+  content: "";
+  position: absolute;
+  inset: -7% -5%;
+  transform: translate(-16px, 14px) rotate(-1.4deg);
+  background: url(art/bristle-texture.svg?v=4366ca9dba) center / 100% 100%, linear-gradient(100deg, var(--art-blue), var(--art-purple));
+  -webkit-mask: url(art/paint-stroke-1-mask.svg?v=53e0b698b6) center / 100% 100% no-repeat; mask: url(art/paint-stroke-1-mask.svg?v=53e0b698b6) center / 100% 100% no-repeat;
+  pointer-events: none;
+  z-index: -1;
+}
+/* Footer: beaded dot divider */
+#comp-l1gyitho { position: relative; }
+#comp-l1gyitho::after {
+  content: "";
+  position: absolute;
+  left: 50%; top: -20px;
+  width: 420px; height: 40px;
+  transform: translateX(-50%);
+  background: url(art/dots.svg?v=1c53a13703) center / contain no-repeat;
+  pointer-events: none;
+  z-index: 3;
+}
+@media (max-width: 750px) {
+  #comp-lf1m9vn2::after { top: 372px; width: 300px; height: 32px; }
+  #comp-lf1mpnlo::after { height: 15px; bottom: -12px; }
+  #comp-l1gyitho::after { width: 320px; height: 32px; top: -16px; }
+}
