@@ -407,7 +407,7 @@
   -webkit-mask: url(art/timeline-line-mask.svg) center / 100% 100% no-repeat; mask: url(art/timeline-line-mask.svg) center / 100% 100% no-repeat;
 }
 .tl { list-style: none; margin: 0; padding: 0; position: relative; }
-.tl > li { position: relative; }
+.tl > li { position: relative; }  /* the page stacks earlier items (and the place labels) in front, so a drop falls behind them */
 
 /* place names: painted tags sitting on the line */
 .tl-place { text-align: center; margin: 34px 0 26px; }
@@ -429,17 +429,28 @@
 /* events: alternate sides of the line, a numbered paint dot on the line */
 .tl-item { width: 50%; padding: 0 56px 34px 0; box-sizing: border-box; text-align: right; }
 .tl-r { margin-left: 50%; padding: 0 0 34px 56px; text-align: left; }
-.tl-dot {
+.tl-dot {  /* the paint blob is ::before (so it can fall and splat on its own), the splash ::after, the number .tl-num */
+  --br: 53% 47% 58% 42% / 46% 57% 43% 54%;
+  --ring: 0 0 0 5px #fff, 9px -7px 0 -15px var(--c), -11px 9px 0 -16px var(--c);  /* white ring + paint flecks */
   position: absolute; top: -4px; right: -21px;
   width: 42px; height: 42px;
   display: grid; place-items: center;
   font: 700 15px/1 'playfair display', serif; color: #fff;
-  background: var(--c);
-  border-radius: 53% 47% 58% 42% / 46% 57% 43% 54%;
-  box-shadow: 0 0 0 5px #fff, 9px -7px 0 -15px var(--c), -11px 9px 0 -16px var(--c);  /* white ring + paint flecks */
-  z-index: 1;
+  z-index: 1; isolation: isolate;
 }
-.tl-r .tl-dot { right: auto; left: -21px; border-radius: 45% 55% 43% 57% / 56% 44% 58% 42%; }
+.tl-dot::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: var(--c); border-radius: var(--br); box-shadow: var(--ring);
+  transform-origin: 50% 100%;
+}
+.tl-dot::after {  /* splash droplets (box-shadows of an empty dot), only seen during the splat */
+  content: ""; position: absolute; left: 50%; bottom: 3px; width: 6px; height: 6px; margin-left: -3px;
+  border-radius: 50%; opacity: 0; pointer-events: none;
+  box-shadow: -17px -5px 0 0 var(--c), 18px -8px 0 -.5px var(--c), -9px -15px 0 -1px var(--c),
+    11px -16px 0 -1.5px var(--c), -25px 1px 0 -1.5px var(--c), 26px 0 0 -2px var(--c);
+}
+.tl-num { font-weight: inherit; position: relative; }
+.tl-r .tl-dot { right: auto; left: -21px; --br: 45% 55% 43% 57% / 56% 44% 58% 42%; }
 .tl-card time {
   position: relative; display: inline-block;
   font: 400 14px/1.3 'playfair display', serif; letter-spacing: .12em; text-transform: uppercase;
@@ -462,9 +473,9 @@
 /* animation (only once culcha-art.js has marked the timeline; without it everything just shows) */
 .culcha-timeline.tl-js .tl-line { clip-path: inset(0 0 100% 0); }
 .culcha-timeline.tl-js.tl-go .tl-line { clip-path: inset(0 0 0 0); transition: clip-path 2.6s cubic-bezier(.55, .1, .35, 1); }
-.culcha-timeline.tl-js .tl > li { clip-path: inset(-90px 100% -12px -30px); opacity: 0; }  /* headroom for the falling dot */
+.culcha-timeline.tl-js .tl > li { clip-path: inset(-140px 100% -12px -30px); opacity: 0; }  /* headroom for the falling dot */
 .culcha-timeline.tl-js .tl > li.tl-in {
-  clip-path: inset(-90px -30px -12px -30px); opacity: 1;
+  clip-path: inset(-140px -30px -12px -30px); opacity: 1;
   transition: clip-path .75s cubic-bezier(.6, .05, .3, 1), opacity .35s ease;
 }
 
@@ -477,14 +488,42 @@
   .tl-item, .tl-r { width: auto; margin-left: 0; padding: 0 0 28px 58px; text-align: left; }
   .tl-dot, .tl-r .tl-dot { left: 2px; right: auto; width: 38px; height: 38px; font-size: 14px; }
 }
-/* each event's dot falls in as a paint drop (keyframes culcha-drop, below) once the wipe reaches it:
- * at once on the right-hand events, at the end of the wipe on the left-hand ones */
-.culcha-timeline.tl-js .tl-dot { opacity: 0; transform-origin: 50% 100%; }
-.culcha-timeline.tl-js .tl > li.tl-in .tl-dot { animation: culcha-drop .75s cubic-bezier(.45, 0, .55, 1) var(--dd, .08s) both; }
+/* each event's dot falls in as a paint drop once the wipe reaches it (at once on the right-hand events, at the end
+ * of the wipe on the left-hand ones): a teardrop speeding up as it falls, a splat that throws droplets out, a wobble
+ * back into the round dot, and then the number appears */
+.culcha-timeline.tl-js .tl-dot::before, .culcha-timeline.tl-js .tl-num { opacity: 0; }
+.culcha-timeline.tl-js .tl > li.tl-in .tl-dot::before { animation: tl-drop 1.1s var(--dd, .08s) both; }
+.culcha-timeline.tl-js .tl > li.tl-in .tl-dot::after { animation: tl-splash .6s ease-out calc(var(--dd, .08s) + .47s) both; }
+.culcha-timeline.tl-js .tl > li.tl-in .tl-num { animation: tl-num .4s cubic-bezier(.3, 1.4, .5, 1) calc(var(--dd, .08s) + .95s) both; }
 .tl-l { --dd: .42s; }
 @media (max-width: 750px) { .tl-l { --dd: .08s; } }  /* dots all sit on the left line */
+@keyframes tl-drop {
+  0%   { opacity: 0; transform: translateY(-120px) scale(.36, .66); border-radius: 50% / 72% 72% 28% 28%;
+         box-shadow: 0 0 0 0 #fff, 0 0 0 -30px var(--c), 0 0 0 -30px var(--c);
+         animation-timing-function: cubic-bezier(.55, 0, .95, .55); }  /* gravity: slow start, fast finish */
+  10%  { opacity: 1; }
+  43%  { transform: translateY(0) scale(.38, .8); border-radius: 50% / 72% 72% 28% 28%;
+         box-shadow: 0 0 0 0 #fff, 0 0 0 -30px var(--c), 0 0 0 -30px var(--c);
+         animation-timing-function: cubic-bezier(.2, .7, .4, 1); }
+  53%  { transform: scale(1.6, .4); border-radius: 50% 50% 46% 54% / 64% 60% 40% 36%; }  /* splat */
+  65%  { transform: scale(.84, 1.15); border-radius: 50%; }
+  77%  { transform: scale(1.08, .93); }
+  89%  { transform: scale(.97, 1.03); }
+  100% { opacity: 1; transform: none; border-radius: var(--br); box-shadow: var(--ring); }
+}
+@keyframes tl-splash {
+  0%   { opacity: 0; transform: scale(.25); }
+  12%  { opacity: 1; }
+  65%  { opacity: 1; transform: translateY(-5px) scale(1.25); }
+  100% { opacity: 0; transform: translateY(10px) scale(1.4); }
+}
+@keyframes tl-num {
+  from { opacity: 0; transform: scale(.4); }
+  to   { opacity: 1; transform: none; }
+}
 @media (prefers-reduced-motion: reduce) {
-  .culcha-timeline.tl-js .tl-dot { opacity: 1 !important; animation: none !important; }
+  .culcha-timeline.tl-js .tl-dot::before, .culcha-timeline.tl-js .tl-num { opacity: 1 !important; animation: none !important; }
+  .culcha-timeline.tl-js .tl-dot::after { animation: none !important; }
   .culcha-timeline.tl-js .tl-line, .culcha-timeline.tl-js .tl > li { clip-path: none !important; opacity: 1 !important; transition: none !important; }
 }
 

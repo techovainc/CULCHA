@@ -160,11 +160,11 @@ def timeline_html():
     e = html.escape
     rows, n = [], 0
     for place, events in TIMELINE:
-        rows.append(f'<li class="tl-place"><span>{e(place)}</span></li>')
+        rows.append(f'<li class="tl-place" style="z-index:50"><span>{e(place)}</span></li>')
         for shown, iso, title, note in events:
             n += 1
             rows.append(
-                f'<li class="tl-item tl-{"lr"[(n - 1) % 2]} tl-c{n}"><span class="tl-dot" aria-hidden="true">{n}</span>'
+                f'<li class="tl-item tl-{"lr"[(n - 1) % 2]} tl-c{n}" style="z-index:{40 - n}"><span class="tl-dot" aria-hidden="true"><b class="tl-num">{n}</b></span>'
                 f'<div class="tl-card"><time datetime="{iso}">{e(shown)}</time><h3>{e(title)}</h3>'
                 + (f'<p>{e(note)}</p>' if note else '') + '</div></li>')
     return ('<section id="culcha-timeline" class="culcha-timeline" aria-labelledby="culcha-tl-title">'
