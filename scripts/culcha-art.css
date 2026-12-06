@@ -786,9 +786,6 @@ html.cd-js .vinyl.cd-on:hover .vinyl-disc, html.cd-js .vinyl.cd-on:focus-visible
   #comp-l1gylxoo .culcha-paint i:nth-child(1) { height: 13%; }
 }
 
-/* Music page: with the FESTIVAL tile gone, PLAYLIST fills the right-hand column */
-#comp-lsy8efsl3 { grid-template-rows: 1fr !important; }
-#comp-lsy8eftc, #comp-lsyaxf2e { grid-area: 1 / 1 / 2 / 2 !important; }
 
 /* Podcast page: the podcast photo beside "STAY Tuned..." on black */
 .culcha-podcast {

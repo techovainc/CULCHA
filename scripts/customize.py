@@ -109,8 +109,7 @@ PAGE_REMOVE = {
         'comp-ltne1ziq': 'empty block (an embed that never loaded)',
     },
     'music': {
-        'comp-lsy8efsp': 'FESTIVAL tile photo (the FESTIVAL tile is gone; PLAYLIST takes the column)',
-        'comp-lsyair3o': 'FESTIVAL tile text and button',
+        'comp-lsy8efrc': 'PLAYLIST / PODCASTS / FESTIVAL tiles section',
         'comp-lpasp2bd': 'Selector/DJ section',
         'comp-lswx44eu': 'artist photo strip (EZNIRA, ASHA, Chris Ove): now vinyl records, see VINYLS',
     },
@@ -332,10 +331,11 @@ def insert_bio(doc, page_dir):
 
 
 # New sections inserted into a page before an existing section: page folder -> [(section id, builder(page_dir))].
+# 'after:<id>' inserts after that section instead.
 # A section added by an earlier run (same id) is replaced.
 PAGE_INSERT = {
     'festival': [('comp-l1gymia0', lambda page_dir: timeline_html())],
-    'music': [('comp-lsy8efrc', vinyls_html)],   # where the artist photo strip was (see PAGE_REMOVE)
+    'music': [('after:comp-lpasxmfo', vinyls_html)],   # after ORIJIN, where the artist photo strip was (see PAGE_REMOVE)
     'podcast': [(':start', lambda page_dir: podcast_html(page_dir))],   # ':start' = first section of the page
 }
 
@@ -593,6 +593,11 @@ def insert_sections(doc, page_dir):
         doc = remove_elements(doc, {sid: ''}, exact=True)
         if before == ':start':
             m = re.search(r'<(?:div|main) id="PAGE_SECTIONS[^"]*"[^>]*>', doc)
+            if m:
+                doc = doc[:m.end()] + section + doc[m.end():]
+            continue
+        if before.startswith('after:'):
+            m = re.search(r'<section id="' + re.escape(before[6:]) + r'".*?</section>', doc, flags=re.S)
             if m:
                 doc = doc[:m.end()] + section + doc[m.end():]
             continue
