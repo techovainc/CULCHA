@@ -100,10 +100,12 @@ PAGE_LAYERS = {
     'oju': {'comp-l1gyisec': (
         '<div class="culcha-split">'
         '<div class="culcha-split-a"><img src="{base}assets/media/vision-a-1400.jpg" '
-        'srcset="{base}assets/media/vision-a-800.jpg 800w, {base}assets/media/vision-a-1400.jpg 1400w" sizes="60vw" '
+        'srcset="{base}assets/media/vision-a-800.jpg 800w, {base}assets/media/vision-a-1400.jpg 1400w, '
+        '{base}assets/media/vision-a-2000.jpg 2000w" sizes="(max-width: 750px) 120vw, 72vw" '
         'alt="Smiling woman being filmed outdoors, a camera and a hand in the foreground" fetchpriority="high"></div>'
         '<div class="culcha-split-b"><img src="{base}assets/media/vision-b-1400.jpg" '
-        'srcset="{base}assets/media/vision-b-800.jpg 800w, {base}assets/media/vision-b-1400.jpg 1400w" sizes="60vw" '
+        'srcset="{base}assets/media/vision-b-800.jpg 800w, {base}assets/media/vision-b-1400.jpg 1400w, '
+        '{base}assets/media/vision-b-2000.jpg 2000w" sizes="(max-width: 750px) 140vw, 64vw" '
         'alt="Camera operator filming a performer in a studio"></div>'
         '</div>')},
 }
