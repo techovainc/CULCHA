@@ -7,6 +7,7 @@ A static copy of the CULCHA Foundation site
 
 - `site/`: the cloned website. Open it with any static file host.
   - `site/index.html` is the home page; each other page is at `site/<slug>/index.html`.
+  - Links between pages point at the page folder (`../music/`, `./`), never at `index.html`; `customize.py` rewrites them.
   - `site/assets/` holds the downloaded images, fonts, CSS and videos.
 - `scripts/clone.js`: the Puppeteer crawler that builds `site/`.
 

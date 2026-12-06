@@ -163,8 +163,8 @@ LABEL_A = 'G7GdaI wixui-vertical-menu__item-label'
 
 def page_href(page_dir, target):
     """Relative link from page_dir (e.g. 'music' or '') to target page folder."""
-    dest = os.path.join(target, 'index.html') if target else 'index.html'
-    return os.path.relpath(dest, page_dir or '.')
+    rel = os.path.relpath(target or '.', page_dir or '.')
+    return './' if rel == '.' else rel + '/'   # folder links, no "index.html"
 
 
 def rebuild_menu(doc, page_dir):
@@ -430,6 +430,9 @@ def clean_page(doc, page_dir):
     doc = re.sub(r'(<meta (?:property="og:image"|name="twitter:image") content=")(?!https?:)([^"]*)',
                  lambda m: m.group(1) + SITE_URL + '/' + os.path.normpath(os.path.join(page_dir, m.group(2))), doc)
     doc = re.sub(r'<!--(?!\[if).*?-->', '', doc, flags=re.S)  # Wix build comments
+    # Page links point at folders, without "index.html": "../music/index.html" -> "../music/".
+    doc = re.sub(r'(href=")((?:\.\./|[\w-]+/)*)index\.html(?=["#?])',
+                 lambda m: m.group(1) + (m.group(2) or './'), doc)
     # Videos still on Wix's servers -> local compressed copies.
     doc = WIX_URL.sub(lambda m: rel(local_video(m.group(0))) if local_video(m.group(0)) else m.group(0), doc)
     doc = re.sub(r'(<style[^>]*>)(.*?)(</style>)', lambda m: m.group(1) + clean_text_asset(m.group(2)) + m.group(3), doc, flags=re.S)
