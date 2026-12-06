@@ -66,7 +66,8 @@ def underline():
     write('stroke-mask.svg', body, w, h)
 
 
-def block():
+def block(name='block-mask.svg', dry=0.12):
+    """Painted block with rough edges; dry controls the bristle streaks (negative = solid fill for text)."""
     rng = random.Random(5)
     w = h = 400
     edge = []
@@ -76,9 +77,9 @@ def block():
             j = rng.uniform(-7, 7)
             p = [(20 + 360 * t, 20 + j), (380 + j, 20 + 360 * t), (380 - 360 * t, 380 + j), (20 + j, 380 - 360 * t)][side]
             edge.append(p)
-    body = brush_filter('f', streak_freq='0.003 0.12', edge=14, dry=0.12, seed=9) + \
+    body = brush_filter('f', streak_freq='0.003 0.12', edge=14, dry=dry, seed=9) + \
         f'<polygon points="{pts(edge)}" fill="#000" filter="url(#f)"/>'
-    write('block-mask.svg', body, w, h)
+    write(name, body, w, h)
 
 
 def swash(name, w, h, angle, length, thick, wave, seed):
@@ -138,6 +139,7 @@ def dots():
 if __name__ == '__main__':
     underline()
     block()
+    block('paint-block-mask.svg', dry=-0.6)
     swash('swash-mask.svg', 1440, 1024, angle=-24, length=1750, thick=300, wave=40, seed=13)
     swash('swash-v-mask.svg', 390, 1300, angle=-72, length=1500, thick=250, wave=26, seed=17)
     torn_edge()

@@ -9,7 +9,7 @@
 }
 
 /* Shared mask behaviour for painted shapes */
-#comp-lsq2kstn [id^="comp-lsq2m62x__item"]::before,
+.culcha-paint i,
 #comp-l4ih0vn7::after, #comp-l4kh7075::after, #comp-lep3b53k::after, #comp-lep38opl::after,
 #comp-lsqkfv6i::after, #comp-lewgt4wd::after, #comp-lndgo347::after, #comp-lewh1mt6::after {
   content: "";
@@ -31,18 +31,20 @@
   z-index: 2;
 }
 
-/* 2. Music / Art / Culcha tiles: misregistered painted block behind each tile */
-#comp-lsq2kstn [id^="comp-lsq2m62x__item"] { isolation: isolate; }
-#comp-lsq2kstn [id^="comp-lsq2m62x__item"] > * { z-index: 1; }
-#comp-lsq2kstn [id^="comp-lsq2m62x__item"]::before {
-  inset: -5.5%;  /* the mask art has a 5% margin */
-  transform: translate(-16px, 20px) rotate(-1.2deg);
-  -webkit-mask-image: url(art/block-mask.svg); mask-image: url(art/block-mask.svg);
-  z-index: 0;
+/* 2. "Shaping CULCHA" (first section after the hero): three overlapping painted blocks in place of
+ *    its background photo, so the heading and paragraph sit on paint (layer added by customize.py). */
+#comp-l352k1uz { --bg-overlay-color: #fff; }
+#bgMedia_comp-l352k1uz { display: none; }
+.culcha-paint { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
+#bgLayers_comp-l352k1uz .WnIl2C { z-index: 2; }  /* keep the diamond texture over the paint */
+.culcha-paint i {
+  top: 17%; bottom: 3%;  /* starts below the dot ornament */
+  width: 36%;
+  -webkit-mask-image: url(art/paint-block-mask.svg); mask-image: url(art/paint-block-mask.svg);  /* no streaks behind text */
 }
-#comp-lsq2m62x__item1::before { background: var(--art-red); }
-#comp-lsq2m62x__item-j9ples3e::before { background: var(--art-purple); transform: translate(14px, 20px) rotate(1deg); }
-#comp-lsq2m62x__item-j9plerjk::before { background: var(--art-blue); }
+.culcha-paint i:nth-child(1) { left: 4%;  background: var(--art-red);    transform: rotate(-1.4deg); }
+.culcha-paint i:nth-child(2) { left: 32%; background: var(--art-purple); transform: translateY(8px) rotate(1deg); }
+.culcha-paint i:nth-child(3) { left: 60%; background: var(--art-blue);   transform: rotate(-0.8deg); }
 
 /* 3. "Shaping CULCHA": face-paint dot ornament above the heading */
 #comp-l352k1uz::after {
@@ -99,8 +101,11 @@
 
 /* Phones */
 @media (max-width: 750px) {
-  #comp-lsq2kstn [id^="comp-lsq2m62x__item"]::before { transform: translate(-8px, 12px) rotate(-1deg); }
-  #comp-lsq2m62x__item-j9ples3e::before { transform: translate(8px, 12px) rotate(1deg); }
+  /* painted blocks stack top to bottom, full width; purple behind the heading */
+  .culcha-paint i:nth-child(n) { left: -4%; width: 108%; bottom: auto; }
+  .culcha-paint i:nth-child(1) { top: 9%;  height: 33%; background: var(--art-purple); transform: rotate(-1.2deg); }
+  .culcha-paint i:nth-child(2) { top: 38%; height: 33%; background: var(--art-red);    transform: rotate(1deg); }
+  .culcha-paint i:nth-child(3) { top: 67%; height: 31%; background: var(--art-blue);   transform: rotate(-0.8deg); }
   #comp-l352k1uz::after { top: 18px; width: 300px; height: 32px; }
   #comp-l4ih0vn7::after, #comp-l4kh7075::after, #comp-lep3b53k::after, #comp-lep38opl::after {
     -webkit-mask-image: url(art/swash-v-mask.svg); mask-image: url(art/swash-v-mask.svg);

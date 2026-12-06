@@ -51,10 +51,10 @@ npm run customize    # re-apply CULCHA's edits (see below)
 - It rebuilds the menu tray from the `MENU` list at the top of the script: Home, MUSIC (Podcast), ART (Vision), a **CULCHA** folder (WHO WE ARE, CULCHA Space, Contribute, Volunteer) and ACADEMY.
 - It adds `scripts/culcha-menu.js`, which opens and closes the tray and expands the dropdown. The Wix JavaScript that used to do this is removed by the clone.
 
-- It sets the hero background photos (`HEROES`, keyed by page folder; image files in `scripts/assets/`). The homepage uses the guitar photo from the CULCHA Space page, and CULCHA Space uses the storefront photo from the homepage's third tile (CULCHA), dimmed (`shade`) so the white page title stays readable. Each photo fills its section on every screen size and stays centered on its focal point (`focus`), so phones show the same subject as desktop.
+- It sets the hero background photos (`HEROES`, keyed by page folder; image files in `scripts/assets/`). The homepage uses the guitar photo from the CULCHA Space page, and CULCHA Space uses the storefront photo that was the homepage's CULCHA tile, dimmed (`shade`) so the white page title stays readable. Each photo fills its section on every screen size and stays centered on its focal point (`focus`), so phones show the same subject as desktop.
 - It adds the homepage design elements: `scripts/culcha-art.css` plus hand-painted SVG shapes in `scripts/art/`. Regenerate the shapes with `python3 scripts/art/generate.py`. They use the logo palette:
   - a torn-paper edge with a paint streak under the hero
-  - painted blocks behind the Music/Art/Culcha tiles
+  - red, purple and blue painted blocks behind "Shaping CULCHA", the first section after the hero. The Music/ART/CULCHA photo tiles that were there are removed (`HOME_REMOVE`), and the section's dark photo background is replaced by the paint (`HOME_PAINT`). The blocks run side by side on desktop and stack on phones.
   - face-paint dot ornaments on the intro and the footer
   - a brush swash behind each photo pair (red Music, purple Art, blue Culcha, gold Video)
   - brush underlines under the section titles

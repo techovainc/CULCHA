@@ -10,7 +10,8 @@
 5. Hero backgrounds (HEROES: homepage, CULCHA Space) -> local photos, framed on their focal point on every screen size.
 6. Homepage design elements: assets/culcha-art.css + painted SVGs in assets/art (see scripts/art).
 7. Header on every page: transparent at the top, pinned and white once scrolled (culcha-header.css/.js).
-8. Removes REMOVE_ELEMENTS (Wix-only widgets such as the member login) from the markup.
+8. Removes REMOVE_ELEMENTS (Wix-only widgets such as the member login) from every page, and
+   HOME_REMOVE (the three photo tiles) from the homepage; "Shaping CULCHA" gets painted blocks (HOME_PAINT).
 9. Removes Wix branding from the code: meta tags, comments, favicon, links, asset folder
    names, class/variable names, and the last files still loaded from Wix's servers.
 """
@@ -64,6 +65,15 @@ HEROES = {
 REMOVE_ELEMENTS = {
     '_r_comp-leyvrxw7': 'member login in the header (Wix members only; does nothing on a static site)',
 }
+
+# Homepage sections removed, by exact id: the Music / ART / CULCHA photo tiles after the hero.
+HOME_REMOVE = {
+    'comp-lsq2kstn': 'three photo tiles after the hero (their painted blocks moved to "Shaping CULCHA")',
+}
+
+# Homepage section that gets the red / purple / blue painted blocks (styled in culcha-art.css)
+# in place of its background photo: "Shaping CULCHA", now the first section after the hero.
+HOME_PAINT = 'comp-l352k1uz'
 
 # Downloaded asset folders, named after Wix's CDN hosts -> neutral names.
 HOST_DIRS = {
@@ -190,11 +200,12 @@ def set_hero(doc, page_dir):
     return doc[:img.start()] + tag + doc[img.end():]
 
 
-def remove_elements(doc):
-    """Cut out each REMOVE_ELEMENTS element, matching its closing tag by counting nested tags."""
-    for suffix in REMOVE_ELEMENTS:
+def remove_elements(doc, ids=REMOVE_ELEMENTS, exact=False):
+    """Cut out each element whose id ends with (or, exact, equals) one of ids,
+    matching its closing tag by counting nested tags."""
+    for suffix in ids:
         while True:
-            m = re.search(r'<(\w+)[^>]*\bid="[^"]*' + re.escape(suffix) + r'"[^>]*>', doc)
+            m = re.search(r'<(\w+)[^>]*\bid="' + ('' if exact else '[^"]*') + re.escape(suffix) + r'"[^>]*>', doc)
             if not m:
                 break
             tag, depth, pos = m.group(1), 1, m.end()
@@ -210,6 +221,17 @@ def remove_elements(doc):
                 pos = t.end()
             doc = doc[:m.start()] + doc[pos:]
     return doc
+
+
+def paint_home(doc, page_dir):
+    """Add the painted-block layer to HOME_PAINT's background (behind its content)."""
+    if page_dir or 'class="culcha-paint"' in doc:
+        return doc
+    m = re.search(r'<div id="bgLayers_' + re.escape(HOME_PAINT) + r'"[^>]*>', doc)
+    if not m:
+        return doc
+    layer = '<div class="culcha-paint" aria-hidden="true"><i></i><i></i><i></i></div>'
+    return doc[:m.end()] + layer + doc[m.end():]
 
 
 def case_like(word, repl):
@@ -351,6 +373,9 @@ def main():
         doc = make_placeholder(doc, page_dir)
         doc = set_hero(doc, page_dir)
         doc = remove_elements(doc)
+        if not page_dir:
+            doc = remove_elements(doc, HOME_REMOVE, exact=True)
+        doc = paint_home(doc, page_dir)
         if '<header' in doc and 'culcha-header.css' not in doc:
             css = os.path.relpath(os.path.join('assets', 'culcha-header.css'), page_dir or '.')
             js = os.path.relpath(os.path.join('assets', 'culcha-header.js'), page_dir or '.')
