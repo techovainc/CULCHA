@@ -40,14 +40,28 @@ body.culcha-scrolled header[id^="comp-"] [id$="_r_comp-l5k57ti5"] {
   filter: none;
 }
 
+/* Menu button: hidden at the top of the page, fades in once scrolling begins (culcha-header.js adds
+ * body.culcha-menu-on; also on pages too short to scroll). The menu needs JavaScript anyway. */
+header[id^="comp-"] button[id$="_r_comp-l5k57ti5"] {
+  opacity: 0; visibility: hidden;
+  transition: opacity .35s ease, visibility 0s .35s, filter .35s ease;
+}
+body.culcha-menu-on header[id^="comp-"] button[id$="_r_comp-l5k57ti5"] {
+  opacity: 1 !important; visibility: visible !important;
+  transition: opacity .35s ease, visibility 0s, filter .35s ease;
+}
+
 @media (prefers-reduced-motion: reduce) {
   header[id^="comp-"], header[id^="comp-"]::before,
-  header[id^="comp-"] [id$="_r_comp-l5k57ti5"], header[id^="comp-"] [id$="_r_comp-l5k57ti5"] svg * { transition: none; }
+  header[id^="comp-"] [id$="_r_comp-l5k57ti5"], header[id^="comp-"] [id$="_r_comp-l5k57ti5"] svg *,
+  body.culcha-menu-on header[id^="comp-"] button[id$="_r_comp-l5k57ti5"] { transition: none; }
 }
 
 /* Logo centred in the header on every screen size: taken out of its (off-centre) grid box and
  * placed at the middle of the full-width header row, at a fixed size. */
 header[id^="comp-"] [id$="_r_comp-l1gy3w0i1"] { position: static !important; }
+/* ...its (see-through) background box would then stretch over the whole row and block the menu button */
+header[id^="comp-"] [id$="_r_comp-l1gy3w0i1"] > .inner-box { display: none; }
 header[id^="comp-"] div[id$="_r_comp-lg1iunw1"] {  /* the box, not the image inside (img-...) */
   position: absolute !important;
   left: 50vw !important; top: 5px !important;  /* the header row starts at the viewport edge */
