@@ -69,9 +69,9 @@
   opacity: .92;
   -webkit-mask-image: url(art/swash-mask.svg?v=7183a22d92); mask-image: url(art/swash-mask.svg?v=7183a22d92);
 }
-#comp-l4kh7075::after { background: linear-gradient(120deg, var(--art-purple), var(--art-red)); transform: scaleX(-1); } /* Art */
-#comp-lep3b53k::after { background: linear-gradient(120deg, var(--art-blue), var(--art-purple)); }                     /* Culcha */
-#comp-lep38opl::after { background: linear-gradient(120deg, var(--art-gold), var(--art-red)); transform: scaleX(-1); }  /* Video */
+#comp-l4kh7075::after { background: linear-gradient(120deg, var(--art-purple), var(--art-red)); transform: scaleX(-1); } /* under MUSIC */
+#comp-lep3b53k::after { background: linear-gradient(120deg, var(--art-blue), var(--art-purple)); }                     /* under ART */
+#comp-lep38opl::after { background: linear-gradient(120deg, var(--art-gold), var(--art-red)); transform: scaleX(-1); }  /* under CULCHA */
 
 /* 5. Section titles: hand-painted brush underline in the theme colour */
 #comp-lsqkfv6i::after, #comp-lewgt4wd::after, #comp-lndgo347::after, #comp-lewh1mt6::after {

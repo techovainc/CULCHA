@@ -80,7 +80,6 @@ PAGE_REMOVE = {
     '': {
         'comp-lsq2kstn': 'three photo tiles after the hero (their painted blocks moved to "Shaping CULCHA")',
         'comp-l4ih0vn7': 'sound bowl + singer photos above MUSIC (the singer is now the MUSIC background)',
-        'comp-lep3b53k': 'the two photos under ART (moved under CULCHA, see PAGE_IMAGES)',
     },
     'oju': {
         'bgMedia_comp-l1gyisec': 'space video behind the Vision hero (replaced by a photo, see PAGE_LAYERS)',
@@ -95,9 +94,13 @@ PAGE_IMAGES = {
     '': {
         # MUSIC, first of the two photos under it: the DJ from the MUSIC page's "Selector/dj" section
         'comp-ldgjlcvc': ('media/music-dj-597.jpg', 'DJ in a patterned cap pressing headphones on, in blue light'),
-        # CULCHA, the two photos under it: the two that were under ART (face paint, Sistars)
+        # CULCHA, the two photos under it: the two that were first under ART (face paint, calabash)
         'comp-ldhiuk7w': ('media/Face_20Paint-7d4f5af910d8.jpg', 'Woman in an orange head wrap with white dot face paint'),
         'comp-ldhiuk90': ('media/Sistars-a08a18699e5b.jpg', 'Water poured from a calabash into cupped hands'),
+        # ART, the two photos under it: the spray painter (formerly first under MUSIC) and the carved face vase
+        'comp-ldgtc65f': ('media/10648321_757011637707999_399968584672250-f22e736f2d6b.jpg',
+                          'Hand spraying pastel paint onto a wooden wall'),
+        'comp-ldgtc65u': ('media/20180818145714_IMG_4682-a94ebb51fcba.jpg', 'Carved wooden vase shaped like a face'),
     },
 }
 
