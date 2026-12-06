@@ -391,9 +391,10 @@ def native_videos(doc, page_dir):
             poster = real_jpeg(poster.group(1), page_dir)
         title = re.search(r'<img\b[^>]*\balt="([^"]*)"', inner) or re.search(r'aria-label="([^"]*)"', inner)
         label = title.group(1) if title and 'Your Video Title' not in title.group(1) else 'Video'
-        video = (f'<video class="culcha-video" src="{src.group(1)}" controls preload="none" playsinline'
+        # the browser's controls appear once it plays; before that only our play button shows
+        video = (f'<video class="culcha-video" src="{src.group(1)}" preload="none" playsinline'
                  + (f' poster="{poster}"' if poster else '') + f' aria-label="{label}"'
-                 ' onplay="this.classList.add(\'is-playing\')"></video>'
+                 ' onplay="this.classList.add(\'is-playing\');this.controls=true"></video>'
                  '<button type="button" class="culcha-video-play" aria-label="Play video"'
                  ' onclick="this.previousElementSibling.play()"></button>')
         out.append(doc[pos:m.end()] + video + '</div>')
