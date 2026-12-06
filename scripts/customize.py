@@ -80,11 +80,24 @@ PAGE_REMOVE = {
     '': {
         'comp-lsq2kstn': 'three photo tiles after the hero (their painted blocks moved to "Shaping CULCHA")',
         'comp-l4ih0vn7': 'sound bowl + singer photos above MUSIC (the singer is now the MUSIC background)',
+        'comp-lep3b53k': 'the two photos under ART (moved under CULCHA, see PAGE_IMAGES)',
     },
     'oju': {
         'bgMedia_comp-l1gyisec': 'space video behind the Vision hero (replaced by a photo, see PAGE_LAYERS)',
         'bgMedia_comp-lf1m9vn2': 'stock photo behind EORAURA (replaced by the camera operator stroke, see PAGE_LAYERS)',
         'comp-l1gyisge1': 'gold wreath + play icon above the "Celebrating Community" tagline (decoration, no link)',
+    },
+}
+
+# Photos swapped into image elements, by page folder and element id: (file under assets/, alt text).
+# Our own photos come from scripts/assets (copied to assets/media); others are already in assets/media.
+PAGE_IMAGES = {
+    '': {
+        # MUSIC, first of the two photos under it: the DJ from the MUSIC page's "Selector/dj" section
+        'comp-ldgjlcvc': ('media/music-dj-597.jpg', 'DJ in a patterned cap pressing headphones on, in blue light'),
+        # CULCHA, the two photos under it: the two that were under ART (face paint, Sistars)
+        'comp-ldhiuk7w': ('media/Face_20Paint-7d4f5af910d8.jpg', 'Woman in an orange head wrap with white dot face paint'),
+        'comp-ldhiuk90': ('media/Sistars-a08a18699e5b.jpg', 'Water poured from a calabash into cupped hands'),
     },
 }
 
@@ -252,6 +265,20 @@ def set_hero(doc, page_dir):
                + ' data-culcha-hero="1" '
                f'style="display:block;width:100%;height:100%;object-fit:cover;object-position:{hero["focus"]};'
                + (f'filter:brightness({hero["shade"]});' if hero.get('shade') else '') + '">')
+        doc = doc[:img.start()] + tag + doc[img.end():]
+    return doc
+
+
+def set_images(doc, page_dir):
+    """Swap the photo in each PAGE_IMAGES element: its first <img> (our own, from an earlier run, too)."""
+    base = '../' * len(page_dir.split('/')) if page_dir else ''
+    for cid, (path, alt) in PAGE_IMAGES.get(page_dir, {}).items():
+        m = re.search(r'<div id="' + re.escape(cid) + r'"', doc)
+        if not m:
+            continue
+        img = re.compile(r'<img\b[^>]*>').search(doc, m.end())
+        tag = (f'<img src="{base}assets/{path}" alt="{html.escape(alt)}" loading="lazy" data-culcha-img="1" '
+               'style="object-fit: cover; object-position: 50% 50%; width: 100%; height: 100%;">')
         doc = doc[:img.start()] + tag + doc[img.end():]
     return doc
 
@@ -463,6 +490,7 @@ def main():
 
         doc = make_placeholder(doc, page_dir)
         doc = set_hero(doc, page_dir)
+        doc = set_images(doc, page_dir)
         doc = remove_elements(doc)
         doc = remove_elements(doc, PAGE_REMOVE.get(page_dir, {}), exact=True)
         doc = add_layers(doc, page_dir)
