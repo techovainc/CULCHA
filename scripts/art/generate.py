@@ -76,11 +76,12 @@ def swash(name, w, h, angle, length, thick, wave, seed):
     write(name, body, w, h)
 
 
-def bristle_bundle(rng, x0, reach, w, cy, thick, tilt=0.0, bow=0.0, density=2.6, ragged=0.0, start=0.0):
+def bristle_bundle(rng, x0, reach, w, cy, thick, tilt=0.0, bow=0.0, density=2.6, ragged=0.0, start=0.0, corner=0.0):
     """Polygons for one brush stroke made of bristle marks: they land together at x0 (rounded) and
     run out around reach, some ending early, some trailing towards w (dry brush).
     With start > 0 the landing is unfinished instead of rounded: each bristle begins somewhere in the
-    first start px, thin, so the end is a ragged comb of streaks.
+    first start px, thin, so the end is a ragged comb of streaks. corner (px) makes the outer
+    bristles start later and stop sooner than the middle ones, so neither end is a squared-off block.
     """
     polys = []
     count = int(thick / density)
@@ -91,6 +92,7 @@ def bristle_bundle(rng, x0, reach, w, cy, thick, tilt=0.0, bow=0.0, density=2.6,
         sx = x0 + edge ** 3 * thick * 0.35 + rng.uniform(0, 6)  # rounded landing
         if start:
             sx = x0 + edge ** 2 * thick * 0.04 + start * rng.random() ** 1.6
+        sx += corner * edge ** 1.5 * rng.uniform(0.4, 1.0)
         if ragged:
             # broken, uneven outer bristles: some missing, some landing late, some thinner
             if edge > 0.55 and rng.random() < ragged * edge:
@@ -105,6 +107,7 @@ def bristle_bundle(rng, x0, reach, w, cy, thick, tilt=0.0, bow=0.0, density=2.6,
         else:
             ex = reach + rng.uniform(-35, 25)
         ex -= edge ** 2 * rng.uniform(0, 60)                  # edges thin out sooner
+        ex -= corner * edge ** 1.5 * rng.uniform(0.2, 1.0)
         top, bot = [], []
         for j in range(9):
             t = j / 8
@@ -142,7 +145,7 @@ def paint_stroke(name, seed, w=640, h=480, n=5):
     write(name, rough(seed) + f'<g fill="#000" filter="url(#f)">{"".join(parts)}</g>', w, h)
 
 
-def broad_stroke(name, w, h, seed, thick, angle, core=0.7, mirror=True, start=0.08):
+def broad_stroke(name, w, h, seed, thick, angle, core=0.7, mirror=True, start=0.08, corner=0.0, reach=0.9, ragged=0.45):
     """One broad diagonal brush stroke that lands on the right and drags to the left, fraying into
     dry-brush trails at the left end (drawn left-to-right, then mirrored), rotated by angle degrees.
     With mirror=False it lands on the left and frays to the right.
@@ -151,14 +154,20 @@ def broad_stroke(name, w, h, seed, thick, angle, core=0.7, mirror=True, start=0.
     rounded end."""
     rng = random.Random(seed)
     L = w * 1.02
-    S = L * start
-    parts = bristle_bundle(rng, 0, L * 0.9, L, 0, thick, tilt=0, bow=-thick * 0.04, ragged=0.45, start=S)
-    parts += bristle_bundle(rng, L * 0.01, L * 0.86, L * 0.97, thick * 0.04, thick * 0.86, tilt=0, bow=thick * 0.03, ragged=0.4, start=S)
-    parts += bristle_bundle(rng, L * 0.005, L * 0.88, L, -thick * 0.08, thick * 0.55, tilt=0, bow=-thick * 0.03, ragged=0.3, start=S)
+    S, C = L * start, L * corner
+    kw = dict(tilt=0, start=S, corner=C)
+    parts = bristle_bundle(rng, 0, L * reach, L, 0, thick, bow=-thick * 0.04, ragged=ragged, **kw)
+    parts += bristle_bundle(rng, L * 0.01, L * (reach - 0.04), L * 0.97, thick * 0.04, thick * 0.86, bow=thick * 0.03, ragged=ragged * 0.9, **kw)
+    parts += bristle_bundle(rng, L * 0.005, L * (reach - 0.02), L, -thick * 0.08, thick * 0.55, bow=-thick * 0.03, ragged=ragged * 0.66, **kw)
     # a solid body under the bristles where the photo's subjects sit (no gaps or broken edges there),
-    # starting where the ragged landing has filled in
-    parts.append(f'<rect x="{S * 0.95:.0f}" y="{-thick * 0.4:.0f}" width="{L * core - S * 0.95:.0f}" '
-                 f'height="{thick * 0.8:.0f}" rx="{thick * 0.08:.0f}"/>')
+    # starting where the ragged landing has filled in; its ends taper like the bristles' (corner)
+    a, b, y2 = S * 0.95, L * core, thick * 0.4
+    c = C * 0.7 + thick * 0.03
+    ys = [y2 * (k / 10 - 1) for k in range(21)]      # top to bottom
+    jag = lambda y: c * abs(y / y2) ** 1.4 + rng.uniform(0, c * 0.5) + rng.uniform(0, thick * 0.02)
+    left = [(a + jag(y), y) for y in ys]
+    right = [(b - jag(y), y) for y in reversed(ys)]
+    parts.append(f'<polygon points="{pts(left[::-1][::-1] + right)}"/>')
     # centre the stroke, mirror it (lands right, frays left) and tilt it
     g = (f'<g transform="translate({w / 2} {h / 2}) rotate({angle}) {'scale(-1 1) ' if mirror else ''}translate({-L / 2} 0)">'
          f'<g fill="#000" filter="url(#f)">{"".join(parts)}</g></g>')
@@ -230,10 +239,10 @@ if __name__ == '__main__':
     bristle_texture()
     # Vision hero: one broad diagonal stroke, right to left (desktop, phone)
     broad_stroke('broad-stroke-mask.svg', 1440, 720, seed=81, thick=600, angle=6, core=0.72)
-    broad_stroke('broad-stroke-m-mask.svg', 400, 460, seed=83, thick=380, angle=-8, core=0.86)
+    broad_stroke('broad-stroke-m-mask.svg', 400, 460, seed=83, thick=380, angle=-8, core=0.84, start=0.12, corner=0.14, ragged=0.6)
     # Vision, EORAURA section: the camera operator photo in a stroke that lands left and frays right
     broad_stroke('broad-stroke-l-mask.svg', 1440, 580, seed=85, thick=520, angle=-4, core=0.7, mirror=False)
-    broad_stroke('broad-stroke-lm-mask.svg', 400, 480, seed=87, thick=420, angle=-6, core=0.9, mirror=False)
+    broad_stroke('broad-stroke-lm-mask.svg', 400, 480, seed=87, thick=420, angle=-6, core=0.86, mirror=False, start=0.08, corner=0.16, ragged=0.6, reach=0.96)
     swash('swash-mask.svg', 1440, 1024, angle=-24, length=1750, thick=300, wave=40, seed=13)
     swash('swash-v-mask.svg', 390, 1300, angle=-72, length=1500, thick=250, wave=26, seed=17)
     torn_edge()
