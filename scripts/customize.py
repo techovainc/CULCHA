@@ -35,13 +35,14 @@ MENU = [
     ('', 'Home', None),
     ('music', 'MUSIC', [('podcast', 'Podcast')]),
     ('asetan', 'ART', [('oju', 'Vision')]),
+    ('festival', 'FESTIVAL', None),
     (None, 'CULCHA', [
         ('weare', 'WHO WE ARE'),
         ('space', 'CULCHA Space'),
         ('donate', 'Contribute'),
         ('volunteer', 'Volunteer'),
+        ('forum', 'ACADEMY'),
     ]),
-    ('forum', 'ACADEMY', None),
 ]
 
 SITE_URL = 'https://culcha.org'
@@ -97,7 +98,8 @@ PAGE_IMAGES = {
         # ...and the second: the singer from the Festival page (below the timeline, left of "Significance")
         'comp-ldgjlcw2': ('media/music-performer-650.jpg', 'Singer on stage with a fist raised and a microphone, fireworks behind'),
         # CULCHA, the two photos under it: the two that were first under ART (face paint, calabash)
-        'comp-ldhiuk7w': ('media/Face_20Paint-7d4f5af910d8.jpg', 'Woman in an orange head wrap with white dot face paint'),
+        # (first under CULCHA: the festival crowd photo from the MUSIC page's FESTIVAL section)
+        'comp-ldhiuk7w': ('media/culcha-fest-359.jpg', 'Festival crowd in the street, one person holding a phone up to film'),
         'comp-ldhiuk90': ('media/Sistars-a08a18699e5b.jpg', 'Water poured from a calabash into cupped hands'),
         # ART, the two photos under it: the spray painter (formerly first under MUSIC) and the carved face vase
         'comp-ldgtc65f': ('media/10648321_757011637707999_399968584672250-f22e736f2d6b.jpg',
