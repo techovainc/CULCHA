@@ -8,7 +8,7 @@
 3. Adds assets/culcha-menu.js so the tray and dropdown work without Wix.
 4. Replaces Wix's "403 Forbidden" pages (PLACEHOLDERS) with a CULCHA "coming soon" page.
 5. Hero backgrounds (HEROES: homepage, CULCHA Space) -> local photos, framed on their focal point on every screen size.
-6. Homepage design elements: assets/culcha-art.css + painted SVGs in assets/art (see scripts/art).
+6. Design elements on ART_PAGES (homepage, CULCHA Space): assets/culcha-art.css + painted SVGs in assets/art.
 7. Header on every page: transparent at the top, pinned and white once scrolled (culcha-header.css/.js).
 8. Removes REMOVE_ELEMENTS (Wix-only widgets such as the member login) from every page, and
    HOME_REMOVE (the three photo tiles) from the homepage; "Shaping CULCHA" gets painted blocks (HOME_PAINT).
@@ -63,6 +63,10 @@ HEROES = [
      'alt': 'Silhouette of a singer with a microphone against a starry sky'},
     {'page': 'space', 'section': 'comp-l1gyjn0u', 'image': 'space-hero', 'widths': (800, 1400, 2000), 'focus': '50% 60%', 'shade': 0.55,
      'alt': 'Storefront window reading Co-working, Co-creating, Community Space, Creative Hub, above a display of beaded jewelry'},
+    # CULCHA Space, section after the hero ("where creativity is the rights of passage"): the dancer
+    # photo on black that was the homepage's ART tile.
+    {'page': 'space', 'section': 'comp-leku7vvo', 'image': 'space-art', 'widths': (800, 1400, 1805), 'focus': '50% 45%',
+     'alt': 'Black and white photo of a dancer arching backwards on a black background'},
 ]
 
 # Elements removed from every page, by the end of their id (the start differs per page).
@@ -75,6 +79,9 @@ HOME_REMOVE = {
     'comp-lsq2kstn': 'three photo tiles after the hero (their painted blocks moved to "Shaping CULCHA")',
     'comp-l4ih0vn7': 'sound bowl + singer photos above MUSIC (the singer is now the MUSIC background)',
 }
+
+# Pages that load the painted design elements (culcha-art.css): homepage and CULCHA Space.
+ART_PAGES = ('', 'space')
 
 # Homepage section that gets the red / purple / blue painted blocks (styled in culcha-art.css)
 # in place of its background photo: "Shaping CULCHA", now the first section after the hero.
@@ -414,8 +421,9 @@ def main():
             js = os.path.relpath(os.path.join('assets', 'culcha-header.js'), page_dir or '.')
             doc = doc.replace('</head>', f'<link rel="stylesheet" href="{css}"></head>', 1)
             doc = doc.replace('</body>', f'<script src="{js}" defer></script>\n</body>', 1)
-        if not page_dir and 'culcha-art.css' not in doc:
-            doc = doc.replace('</head>', '<link rel="stylesheet" href="assets/culcha-art.css"></head>', 1)
+        if page_dir in ART_PAGES and 'culcha-art.css' not in doc:
+            href = os.path.relpath(os.path.join('assets', 'culcha-art.css'), page_dir or '.')
+            doc = doc.replace('</head>', f'<link rel="stylesheet" href="{href}"></head>', 1)
         doc = re.sub(r'(© Copyright CULCHA Foundation )\d{4}', r'\g<1>' + COPYRIGHT_YEAR, doc)
         doc, menu_done = rebuild_menu(doc, page_dir)
         if 'culcha-menu.js' not in doc and re.search(r'[a-z]+ui-vertical-menu', doc):

@@ -120,3 +120,95 @@
   #comp-lewh1mt6::after { --u: 220px; }
   #comp-l1gyl3fb::after { width: 320px; height: 32px; top: -16px; }
 }
+
+/* ===== CULCHA Space page ===== */
+#comp-lis8em12::after, #comp-lis811nh::after, #comp-l1gyjpl8::after, #comp-lxn4k5792::after,
+#comp-leku7vvo::before, #comp-lxn4k55r::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+  -webkit-mask-size: 100% 100%; mask-size: 100% 100%;
+  -webkit-mask-position: center; mask-position: center;
+}
+
+/* 1. Hero -> dancer section: a gradient paint stroke across the seam, and the dot ornament above the text */
+#comp-leku7vvo { position: relative; }
+#comp-leku7vvo::before {
+  left: 0; right: 0; top: -18px;
+  height: clamp(26px, 3.4vw, 46px);
+  transform: rotate(-0.6deg);
+  background: linear-gradient(90deg, var(--art-red), var(--art-purple) 45%, var(--art-gold));
+  -webkit-mask-image: url(art/stroke-mask.svg); mask-image: url(art/stroke-mask.svg);
+  z-index: 3;
+}
+#comp-leku7vvo::after {
+  content: "";
+  position: absolute;
+  left: 50%; top: 120px;
+  width: 380px; height: 40px;
+  transform: translateX(-50%);
+  background: url(art/dots.svg) center / contain no-repeat;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* 2. "Culcha Space" intro: brush underline under the title, swash behind the photo collage */
+#comp-lxn4k5792::after {
+  left: 0; bottom: -10px;
+  width: 240px; height: 18px;
+  transform: rotate(-1.5deg);
+  background: linear-gradient(90deg, var(--art-blue), var(--art-purple));
+  -webkit-mask-image: url(art/stroke-mask.svg); mask-image: url(art/stroke-mask.svg);
+  z-index: 1;
+}
+#comp-lxn4k55r { isolation: isolate; }
+#comp-lxn4k55r > :not([id^="bgLayers"]) { position: relative; z-index: 1; }
+#comp-lxn4k55r::after {
+  left: 33%; right: 0; top: 0; bottom: 0;
+  opacity: .92;
+  background: linear-gradient(120deg, var(--art-gold), var(--art-red));
+  -webkit-mask-image: url(art/swash-mask.svg); mask-image: url(art/swash-mask.svg);
+  z-index: 0;
+}
+
+/* 3. Section titles: hand-painted brush underlines */
+#comp-lis8em12::after, #comp-lis811nh::after, #comp-l1gyjpl8::after {
+  left: 50%; bottom: -14px;
+  width: min(var(--u, 300px), 80%); height: 22px;
+  transform: translateX(-50%) rotate(-1.5deg);
+  -webkit-mask-image: url(art/stroke-mask.svg); mask-image: url(art/stroke-mask.svg);
+  z-index: 1;
+}
+#comp-lis8em12::after { --u: 380px; background: linear-gradient(90deg, var(--art-red), var(--art-gold)); }    /* 1-on-1 Coaching */
+#comp-lis811nh::after { --u: 440px; background: linear-gradient(90deg, var(--art-purple), var(--art-red)); }  /* Creative Awakening */
+#comp-l1gyjpl8::after { --u: 420px; background: linear-gradient(90deg, var(--art-gold), var(--art-red)); }    /* Book a Consultation */
+
+/* 4. Footer: beaded dot divider on its top edge */
+#comp-l1gyjryt { position: relative; }
+#comp-l1gyjryt::after {
+  content: "";
+  position: absolute;
+  left: 50%; top: -20px;
+  width: 420px; height: 40px;
+  transform: translateX(-50%);
+  background: url(art/dots.svg) center / contain no-repeat;
+  pointer-events: none;
+  z-index: 3;
+}
+
+@media (max-width: 750px) {
+  #comp-leku7vvo::after { top: 110px; width: 300px; height: 32px; }
+  /* the text sits on the dancer's body on phones: dim the photo so it stays readable */
+  #bgMedia_comp-leku7vvo img { filter: brightness(.5); }
+  #comp-lxn4k5792::after { width: 190px; height: 15px; }
+  #comp-lxn4k55r::after {
+    left: 0; right: 0; top: 44%; bottom: 0;
+    -webkit-mask-image: url(art/swash-v-mask.svg); mask-image: url(art/swash-v-mask.svg);
+  }
+  #comp-lis8em12::after, #comp-lis811nh::after, #comp-l1gyjpl8::after { height: 15px; bottom: -10px; }
+  #comp-lis8em12::after { --u: 250px; }
+  #comp-lis811nh::after { --u: 260px; }
+  #comp-l1gyjpl8::after { --u: 270px; }
+  #comp-l1gyjryt::after { width: 320px; height: 32px; top: -16px; }
+}
