@@ -44,3 +44,15 @@ body.culcha-scrolled header[id^="comp-"] [id$="_r_comp-l5k57ti5"] {
   header[id^="comp-"], header[id^="comp-"]::before,
   header[id^="comp-"] [id$="_r_comp-l5k57ti5"], header[id^="comp-"] [id$="_r_comp-l5k57ti5"] svg * { transition: none; }
 }
+
+/* Logo centred in the header on every screen size: taken out of its (off-centre) grid box and
+ * placed at the middle of the full-width header row, at a fixed size. */
+header[id^="comp-"] [id$="_r_comp-l1gy3w0i1"] { position: static !important; }
+header[id^="comp-"] div[id$="_r_comp-lg1iunw1"] {  /* the box, not the image inside (img-...) */
+  position: absolute !important;
+  left: 50vw !important; top: 5px !important;  /* the header row starts at the viewport edge */
+  width: 58px !important; height: 62px !important;
+  margin: 0 !important;
+  translate: -50% 0;
+  z-index: 1;
+}
