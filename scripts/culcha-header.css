@@ -167,6 +167,9 @@ footer [id$="_r_comp-l1gy3uxk"] > div[id*="_r_comp-"]:not([id^="bgLayers_"]) { d
 }
 /* on the dark Chris Ove section the frosted card would read grey */
 #comp-l1gyly2f .culcha-player { background: rgba(255, 255, 255, .96); }
+/* the Chris Ove block kept the old Wix widget's height (~2000px of black around the card): fit the card */
+#comp-l1gyly2f { height: auto !important; min-height: 0 !important; padding: clamp(40px, 6vw, 80px) 0 !important; }
+#comp-l1gylxoo { min-height: 0 !important; height: auto !important; }
 /* the EZNIRA block is narrower than the page: let the card use the page width (it stays centred) */
 #comp-lhjg58qk { overflow: visible !important; }
 /* track info drops under the buttons when the column is narrow */
@@ -241,7 +244,7 @@ footer [id$="_r_comp-l1gy3uxk"] > div[id*="_r_comp-"]:not([id^="bgLayers_"]) { d
 .cp-lyrics { margin-top: 18px; }
 .cp-lyrics summary { cursor: pointer; font-size: 15px; letter-spacing: .12em; text-transform: uppercase; color: #8F1FD0; }
 .cp-lyrics pre { margin: 12px 0 0; max-height: 280px; overflow: auto; white-space: pre-wrap; font: italic 16px/1.6 'playfair display', serif; color: #333; }
-.cp-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 22px 0 0; font-size: 15px; color: #555; }
+.cp-links { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; margin: 22px 0 0; font-size: 15px; color: #555; }
 .cp-lk { display: contents; }
 .cp-links a { padding: 6px 14px; border: 1px solid #141414; border-radius: 99px; color: #141414; text-decoration: none; font-size: 14px; }
 .cp-links a:hover { background: #141414; color: #fff; }
