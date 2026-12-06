@@ -172,8 +172,8 @@ footer [id$="_r_comp-l1gy3uxk"] > div[id*="_r_comp-"]:not([id^="bgLayers_"]) { d
 /* track info drops under the buttons when the column is narrow */
 .cp-main { container-type: inline-size; min-width: 0; }
 @container (max-width: 520px) {
-  .culcha-player .cp-bar { grid-template-columns: auto auto auto; justify-content: start; }
-  .culcha-player .cp-now { grid-column: 1 / -1; margin: 8px 0 0; }
+  .culcha-player .cp-bar { grid-template-columns: auto auto auto; justify-content: center; }
+  .culcha-player .cp-now { grid-column: 1 / -1; margin: 8px 0 0; text-align: center; }
 }
 @media (min-width: 751px) and (max-width: 1100px) {
   .culcha-player { grid-template-columns: 1fr; }
@@ -250,8 +250,8 @@ footer [id$="_r_comp-l1gy3uxk"] > div[id*="_r_comp-"]:not([id^="bgLayers_"]) { d
 @media (max-width: 750px) {
   .culcha-player { grid-template-columns: 1fr; gap: 28px; padding: 24px 18px 28px; }
   .cp-art { width: min(80%, 500px); margin: 0 auto; }
-  .cp-bar { grid-template-columns: auto auto auto; justify-content: start; }
-  .cp-now { grid-column: 1 / -1; margin: 8px 0 0; }
+  .cp-bar { grid-template-columns: auto auto auto; justify-content: center; }
+  .cp-now { grid-column: 1 / -1; margin: 8px 0 0; text-align: center; }
   .cp-track { font-size: 16px; padding: 12px 4px; }
   .cp-links a { display: inline-block; margin: 8px 8px 0 0; }
   .cp-soon { grid-template-columns: 1fr; }
