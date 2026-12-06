@@ -192,7 +192,7 @@ def brush_fade(name='brush-fade-mask.svg', w=1440, h=240, seed=95):
     # solid top, overdrawn past the edges so the rough filter leaves no jagged line along the top
     parts = [f'<rect x="-20" y="{-h * 0.1:.0f}" width="{w + 40}" height="{h * 0.22:.0f}"/>']
     # rows of strokes: the lower the row, the thinner and sparser the strokes
-    for k, cy in enumerate((0.17, 0.3, 0.44, 0.59, 0.75, 0.88)):
+    for k, cy in enumerate((0.17, 0.3, 0.44)):
         x = -rng.uniform(40, 160)
         while x < w:
             length = rng.uniform(0.35, 0.95) * w * (1 - k * 0.1)

@@ -370,8 +370,8 @@
 #comp-lszmcmng::after {
   height: clamp(150px, 22vw, 320px);
   background: #fff;
-  -webkit-mask: url(art/brush-fade-mask.svg?v=50d63abfa9) center / 100% 100% no-repeat;
-  mask: url(art/brush-fade-mask.svg?v=50d63abfa9) center / 100% 100% no-repeat;
+  -webkit-mask: url(art/brush-fade-mask.svg?v=8077e1d87b) center / 100% 100% no-repeat;
+  mask: url(art/brush-fade-mask.svg?v=8077e1d87b) center / 100% 100% no-repeat;
 }
 #comp-l1gymimr { grid-area: 7 / 1 / 8 / 2 !important; }
 
