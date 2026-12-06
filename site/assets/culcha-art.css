@@ -463,5 +463,5 @@
 }
 
 /* Festival promo video: its poster (canvas/image) is drawn at the desktop size; fit it to the player
- * on smaller screens so it is not cut off at the right */
+ * on smaller screens so it is not cut off at the right (no sideways scrolling) */
 #comp-lyd5qx38 canvas, #comp-lyd5qx38 img { width: 100% !important; height: 100% !important; object-fit: cover; }
