@@ -83,6 +83,9 @@ header[id^="comp-"] div[id$="_r_comp-lg1iunw1"] {  /* the box, not the image ins
   object-fit: cover; background: #000;
 }
 .culcha-video.is-playing { object-fit: contain; }
+/* hide the browser's own centre play button: ours replaces it */
+.culcha-video::-webkit-media-controls-overlay-play-button,
+.culcha-video::-webkit-media-controls-loading-panel { display: none; }  /* and its loading spinner */
 /* big play button over the poster (the browser's own one is small); gone once the video plays */
 .culcha-video-play {
   position: absolute; left: 50%; top: 50%;
@@ -97,9 +100,15 @@ header[id^="comp-"] div[id$="_r_comp-lg1iunw1"] {  /* the box, not the image ins
   border-style: solid; border-width: 14px 0 14px 22px;
   border-color: transparent transparent transparent #fff;
 }
+.culcha-video-play::after {  /* golden ring around the button */
+  content: ""; position: absolute; inset: -9px;
+  border: 3px solid #E8BE4D; border-radius: 50%;
+  box-shadow: 0 0 10px rgba(232, 190, 77, .45);
+}
 .culcha-video-play:hover, .culcha-video-play:focus-visible { transform: scale(1.08); background: rgba(0, 0, 0, .55); }
 .culcha-video.is-playing + .culcha-video-play { display: none; }
 @media (max-width: 750px) {
   .culcha-video-play { width: 56px; height: 56px; margin: -28px 0 0 -28px; }
   .culcha-video-play::before { left: 22px; top: 17px; border-width: 11px 0 11px 17px; }
+  .culcha-video-play::after { inset: -7px; border-width: 2.5px; }
 }
