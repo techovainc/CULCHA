@@ -102,6 +102,8 @@ PAGE_REMOVE = {
         'comp-l4ih0vn7': 'sound bowl + singer photos above MUSIC (the singer is now the MUSIC background)',
         'comp-l1gyl2fq3': 'arrow under "Shaping CULCHA" (the dot ornament sits there now, see culcha-art.css)',
     },
+    'ove': {'comp-l1gylzd3': 'section holding only the Wix "Bio" button (now in the hero, see ARTIST_BIOS)'},
+    'eznira': {'comp-lxlsmp8p': 'section holding only the Wix "Bio" button (now in the hero, see ARTIST_BIOS)'},
     'music': {
         'comp-lswx44eu': 'artist photo strip (EZNIRA, ASHA, Chris Ove): now vinyl records, see VINYLS',
     },
@@ -292,6 +294,30 @@ def insert_player(doc, page_dir):
         pos = t.end()
     end = pos - len('</div>')
     return doc[:m.end()] + player_html(page_dir) + doc[end:]
+
+
+# Artist bios (text from the original Wix pop-ups, in scripts/assets/bios.json): a "Bio" button under
+# the hero's social icons opens it in a dialog. page folder -> the hero's social bar id.
+ARTIST_BIOS = {'ove': 'comp-l1gylxk14', 'eznira': 'comp-lh9d1fut'}
+
+
+def bio_html(page_dir):
+    d = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'assets', 'bios.json'), encoding='utf-8'))[page_dir]
+    e = html.escape
+    paras = ''.join(f'<p>{e(t)}</p>' for t in d['paragraphs'])
+    return (f'<div class="culcha-bio"><button type="button" class="culcha-bio-btn" aria-haspopup="dialog">Bio</button>'
+            f'<dialog class="culcha-bio-dlg" aria-labelledby="culcha-bio-title">'
+            f'<button type="button" class="cb-close" aria-label="Close">&times;</button>'
+            f'<p class="cb-kicker">Biography</p><h2 id="culcha-bio-title">{e(d["name"])}</h2>{paras}</dialog></div>')
+
+
+def insert_bio(doc, page_dir):
+    """Put the Bio button + dialog inside the hero's social bar (replacing an earlier run's)."""
+    doc = re.sub(r'<div class="culcha-bio">.*?</dialog></div>', '', doc, flags=re.S)
+    if page_dir not in ARTIST_BIOS:
+        return doc
+    m = re.search(r'<div id="' + re.escape(ARTIST_BIOS[page_dir]) + r'"[^>]*>', doc)
+    return doc[:m.end()] + bio_html(page_dir) + doc[m.end():] if m else doc
 
 
 # New sections inserted into a page before an existing section: page folder -> [(section id, builder(page_dir))].
@@ -821,6 +847,7 @@ def main():
         doc = insert_sections(doc, page_dir)
         doc = native_videos(doc, page_dir)
         doc = insert_player(doc, page_dir)
+        doc = insert_bio(doc, page_dir)
         for a, b in PAGE_TEXT.get(page_dir, []):
             doc = doc.replace(a, b)
         if '<header' in doc and 'culcha-header.css' not in doc:

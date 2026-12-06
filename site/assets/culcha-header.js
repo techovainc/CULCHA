@@ -76,3 +76,18 @@
     });
   });
 })();
+
+/* Artist bio dialog: the hero's Bio button opens it; close button, Esc or a click outside closes it. */
+(function () {
+  [].forEach.call(document.querySelectorAll('.culcha-bio'), function (box) {
+    var dlg = box.querySelector('dialog'), btn = box.querySelector('.culcha-bio-btn');
+    if (!dlg || !dlg.showModal) return;
+    btn.addEventListener('click', function () { dlg.showModal(); });
+    dlg.querySelector('.cb-close').addEventListener('click', function () { dlg.close(); });
+    dlg.addEventListener('click', function (e) {
+      var r = dlg.getBoundingClientRect();
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dlg.close();
+    });
+    dlg.addEventListener('close', function () { btn.focus(); });
+  });
+})();
