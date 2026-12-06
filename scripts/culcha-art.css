@@ -462,9 +462,9 @@
 /* animation (only once culcha-art.js has marked the timeline; without it everything just shows) */
 .culcha-timeline.tl-js .tl-line { clip-path: inset(0 0 100% 0); }
 .culcha-timeline.tl-js.tl-go .tl-line { clip-path: inset(0 0 0 0); transition: clip-path 2.6s cubic-bezier(.55, .1, .35, 1); }
-.culcha-timeline.tl-js .tl > li { clip-path: inset(-12px 100% -12px -30px); opacity: 0; }
+.culcha-timeline.tl-js .tl > li { clip-path: inset(-90px 100% -12px -30px); opacity: 0; }  /* headroom for the falling dot */
 .culcha-timeline.tl-js .tl > li.tl-in {
-  clip-path: inset(-12px -30px -12px -30px); opacity: 1;
+  clip-path: inset(-90px -30px -12px -30px); opacity: 1;
   transition: clip-path .75s cubic-bezier(.6, .05, .3, 1), opacity .35s ease;
 }
 
@@ -477,7 +477,14 @@
   .tl-item, .tl-r { width: auto; margin-left: 0; padding: 0 0 28px 58px; text-align: left; }
   .tl-dot, .tl-r .tl-dot { left: 2px; right: auto; width: 38px; height: 38px; font-size: 14px; }
 }
+/* each event's dot falls in as a paint drop (keyframes culcha-drop, below) once the wipe reaches it:
+ * at once on the right-hand events, at the end of the wipe on the left-hand ones */
+.culcha-timeline.tl-js .tl-dot { opacity: 0; transform-origin: 50% 100%; }
+.culcha-timeline.tl-js .tl > li.tl-in .tl-dot { animation: culcha-drop .75s cubic-bezier(.45, 0, .55, 1) var(--dd, .08s) both; }
+.tl-l { --dd: .42s; }
+@media (max-width: 750px) { .tl-l { --dd: .08s; } }  /* dots all sit on the left line */
 @media (prefers-reduced-motion: reduce) {
+  .culcha-timeline.tl-js .tl-dot { opacity: 1 !important; animation: none !important; }
   .culcha-timeline.tl-js .tl-line, .culcha-timeline.tl-js .tl > li { clip-path: none !important; opacity: 1 !important; transition: none !important; }
 }
 
