@@ -185,6 +185,26 @@ def timeline_line(name='timeline-line-mask.svg', w=90, h=1800, seed=91, thick=46
     write(name, rough(seed, 5) + g, w, h)
 
 
+def brush_fade(name='brush-fade-mask.svg', w=1440, h=240, seed=95):
+    """Top of a section that a white one above fades into: solid at the top, breaking into
+    horizontal white brush strokes of uneven length and thickness, thinning out downwards."""
+    rng = random.Random(seed)
+    # solid top, overdrawn past the edges so the rough filter leaves no jagged line along the top
+    parts = [f'<rect x="-20" y="{-h * 0.1:.0f}" width="{w + 40}" height="{h * 0.22:.0f}"/>']
+    # rows of strokes: the lower the row, the thinner and sparser the strokes
+    for k, cy in enumerate((0.17, 0.3, 0.44, 0.59, 0.75, 0.88)):
+        x = -rng.uniform(40, 160)
+        while x < w:
+            length = rng.uniform(0.35, 0.95) * w * (1 - k * 0.1)
+            thick = h * rng.uniform(0.13, 0.22) * (1 - k * 0.12)
+            if rng.random() < 0.95 - k * 0.12:
+                y = h * (cy + rng.uniform(-0.03, 0.03))
+                parts += bristle_bundle(rng, x, x + length * 0.85, x + length, y, thick,
+                                        bow=rng.uniform(-6, 6), ragged=0.5, start=length * 0.06, density=2.2)
+            x += length * rng.uniform(0.5, 1.0)
+    write(name, rough(seed, 6) + f'<g fill="#000" filter="url(#f)">{"".join(parts)}</g>', w, h)
+
+
 def bristle_texture():
     """Tonal streaks laid over the paint colour: light and dark bristle lines, mostly horizontal."""
     w, h = 640, 480
@@ -259,4 +279,5 @@ if __name__ == '__main__':
     torn_edge()
     dots()
     timeline_line()
+    brush_fade()
     print('wrote', sorted(f for f in os.listdir(OUT) if f.endswith('.svg')))

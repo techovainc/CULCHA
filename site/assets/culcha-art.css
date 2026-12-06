@@ -354,15 +354,24 @@
 #comp-lszmd8dw { grid-area: 4 / 1 / 5 / 2 !important; }  /* Significance of M.A.C Fest */
 #comp-lyd5nxpm { grid-area: 5 / 1 / 6 / 2 !important; }  /* promo video, right before Press */
 #comp-lszmcmng { grid-area: 6 / 1 / 7 / 2 !important; }  /* Press */
-/* the white video section fades into the Press photo instead of ending on a hard edge */
+/* the white video section runs into the Press photo: first white paint brush strokes (::after),
+ * then a smooth blend (::before) that carries on below them */
 #comp-lszmcmng { position: relative; }
-#comp-lszmcmng::before {
+#comp-lszmcmng::before, #comp-lszmcmng::after {
   content: "";
   position: absolute; left: 0; right: 0; top: -1px;
-  height: clamp(140px, 22vw, 300px);
-  background: linear-gradient(180deg, #fff 0%, rgba(255, 255, 255, .85) 22%, rgba(255, 255, 255, .45) 55%, rgba(255, 255, 255, 0));
   pointer-events: none;
   z-index: 1;
+}
+#comp-lszmcmng::before {
+  height: clamp(220px, 30vw, 420px);
+  background: linear-gradient(180deg, rgba(255, 255, 255, .62), rgba(255, 255, 255, .4) 40%, rgba(255, 255, 255, .15) 72%, rgba(255, 255, 255, 0));
+}
+#comp-lszmcmng::after {
+  height: clamp(150px, 22vw, 320px);
+  background: #fff;
+  -webkit-mask: url(art/brush-fade-mask.svg?v=50d63abfa9) center / 100% 100% no-repeat;
+  mask: url(art/brush-fade-mask.svg?v=50d63abfa9) center / 100% 100% no-repeat;
 }
 #comp-l1gymimr { grid-area: 7 / 1 / 8 / 2 !important; }
 
