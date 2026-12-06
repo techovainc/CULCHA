@@ -84,7 +84,19 @@ PAGE_REMOVE = {
     'oju': {
         'bgMedia_comp-l1gyisec': 'space video behind the Vision hero (replaced by a photo, see PAGE_LAYERS)',
         'bgMedia_comp-lf1m9vn2': 'stock photo behind EORAURA (replaced by the camera operator stroke, see PAGE_LAYERS)',
+        'comp-l1gyisge1': 'gold wreath + play icon above the "Celebrating Community" tagline (decoration, no link)',
     },
+}
+
+# Exact text replacements in single pages (by page folder); a pair whose old text is gone is skipped.
+PAGE_TEXT = {
+    'oju': [
+        # tagline: drop the "EORAURA™ - " prefix, keep "Celebrating Community & Prosperity through ART!"
+        ('<span style="font-family:playfair display,serif;" class="cului-rich-text__text"><span style="font-weight:normal;" '
+         'class="cului-rich-text__text"><span style="letter-spacing:0.01em;" class="cului-rich-text__text">EORAURA™ -</span>'
+         '</span></span>', ''),
+        ('&nbsp;Celebrating Community', 'Celebrating Community'),
+    ],
 }
 
 # Pages that load the painted design elements (culcha-art.css).
@@ -454,6 +466,8 @@ def main():
         doc = remove_elements(doc)
         doc = remove_elements(doc, PAGE_REMOVE.get(page_dir, {}), exact=True)
         doc = add_layers(doc, page_dir)
+        for a, b in PAGE_TEXT.get(page_dir, []):
+            doc = doc.replace(a, b)
         if '<header' in doc and 'culcha-header.css' not in doc:
             css = os.path.relpath(os.path.join('assets', 'culcha-header.css'), page_dir or '.')
             js = os.path.relpath(os.path.join('assets', 'culcha-header.js'), page_dir or '.')

@@ -355,6 +355,7 @@
 }
 @media (max-width: 750px) {
   #comp-lf1m9vn2::after { top: 372px; width: 260px; height: 28px; }
+  #comp-lf1mpnlo p { padding: 0 9%; }  /* keep the tagline's lines on solid paint, off the frayed ends */
   #comp-lf1mpnlo::after { height: 15px; bottom: -12px; }
   #comp-l1gyitho::after { width: 320px; height: 32px; top: -16px; }
 }
