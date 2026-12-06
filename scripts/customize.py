@@ -23,6 +23,7 @@ import re
 import shutil
 import sys
 
+import json
 import bs4
 from PIL import Image
 
@@ -208,6 +209,82 @@ def vinyls_html(page_dir):
     return ('<section id="culcha-vinyls" class="culcha-vinyls" aria-labelledby="culcha-vinyl-title">'
             f'<h2 id="culcha-vinyl-title">{html.escape(VINYL_TITLE)}</h2>'
             f'<ul class="vinyl-row">{"".join(items)}</ul></section>')
+
+
+# Music players on the artist pages, in the empty block where Wix's music widget was (it ran on Wix's servers):
+# page folder -> (that block's id, album data in scripts/assets/audio/<file>, or None for a "coming soon" card).
+# The album files (audio, covers, lyrics) are copied from the original Wix player into scripts/assets/audio.
+PLAYERS = {
+    'eznira': ('comp-lhjg58qk', 'eznira.json'),
+    'ove': ('comp-l1gyly2f', None),
+}
+PLAYER_SOON = {'ove': ('Chris Ove', 'media/vinyl-ove.jpg', 'Music coming soon.')}
+
+PLAY_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5.5v13l11-6.5z"/><path class="i-pause" d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>'
+PREV_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h2.4v12H6zM9.6 12 19 18V6z"/></svg>'
+NEXT_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.6 6H18v12h-2.4zM5 6v12l9.4-6z"/></svg>'
+
+
+def player_html(page_dir):
+    base = '../' * len(page_dir.split('/')) if page_dir else ''
+    e = html.escape
+    _, data_file = PLAYERS[page_dir]
+    if not data_file:
+        name, cover, note = PLAYER_SOON[page_dir]
+        return (f'<div class="culcha-player cp-soon"><div class="cp-art"><span class="cp-disc" aria-hidden="true"><span class="cp-disc-label"></span></span>'
+                f'<img class="cp-cover" src="{base}assets/{cover}" alt="{e(name)}" loading="lazy"></div>'
+                f'<div class="cp-main"><h2 class="cp-title">{e(name)}</h2><p class="cp-artist">{e(note)}</p></div></div>')
+    d = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'assets', 'audio', data_file), encoding='utf-8'))
+    a = lambda f: f'{base}assets/audio/{f}'
+    mmss = lambda t: t.lstrip('0') if not t.startswith('00') else t[1:]
+    rows, lyrics = [], []
+    for i, t in enumerate(d['tracks']):
+        cur = ' aria-current="true"' if i == 0 else ''
+        bonus = '<em class="cp-bonus">Bonus</em>' if t['bonus'] else ''
+        rows.append(f'<li><button type="button" class="cp-track" data-src="{a(t["audio"])}" data-cover="{a(t["cover"])}"{cur}>'
+                    f'<span class="cp-n"><b>{i + 1}</b><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i></span>'
+                    f'<span class="cp-t">{e(t["title"])}{bonus}</span><span class="cp-d">{mmss(t["duration"])}</span></button></li>')
+        lyrics.append(f'<template class="cp-lyr">{e(t["lyrics"])}</template>')
+    first = d['tracks'][0]
+    links = ' '.join(f'<a href="{e(l["url"])}" target="_blank" rel="noopener">{e(l["name"])}</a>' for l in d['links'])
+    return (
+        f'<div class="culcha-player" data-culcha-player>'
+        f'<div class="cp-art"><span class="cp-disc" aria-hidden="true"><span class="cp-disc-label"></span></span>'
+        f'<img class="cp-cover" src="{a(d["cover"])}" data-album="{a(d["cover"])}" alt="{e(d["album"])} cover" loading="lazy"></div>'
+        f'<div class="cp-main">'
+        f'<p class="cp-kicker">{e(d["details"].replace(" from " + d["artist"], ""))}</p>'
+        f'<h2 class="cp-title">{e(d["album"])}</h2>'
+        f'<p class="cp-artist">{e(d["artist"])} · {" · ".join(e(g) for g in d["genre"])}</p>'
+        f'<div class="cp-bar"><button type="button" class="cp-prev" aria-label="Previous track">{PREV_SVG}</button>'
+        f'<button type="button" class="cp-play" aria-label="Play">{PLAY_SVG}</button>'
+        f'<button type="button" class="cp-next" aria-label="Next track">{NEXT_SVG}</button>'
+        f'<div class="cp-now"><span class="cp-now-title">{e(first["title"])}</span>'
+        f'<div class="cp-progress"><span class="cp-cur">0:00</span>'
+        f'<input class="cp-seek" type="range" min="0" max="1000" value="0" step="1" aria-label="Seek">'
+        f'<span class="cp-dur">{mmss(first["duration"])}</span></div></div></div>'
+        f'<ol class="cp-tracks">{"".join(rows)}</ol>'
+        f'<details class="cp-lyrics"{"" if first["lyrics"] else " hidden"}><summary>Lyrics</summary><pre></pre></details>'
+        f'{"".join(lyrics)}'
+        f'<p class="cp-links">Listen on {links}</p>'
+        f'<audio preload="none"></audio></div></div>')
+
+
+def insert_player(doc, page_dir):
+    """Fill the empty Wix music-widget block with our player (replacing an earlier run's)."""
+    if page_dir not in PLAYERS:
+        return doc
+    cid = PLAYERS[page_dir][0]
+    m = re.search(r'<div id="' + re.escape(cid) + r'"[^>]*>', doc)
+    if not m:
+        return doc
+    depth, pos = 1, m.end()
+    pat = re.compile(r'<(/?)div\b[^>]*>')
+    while depth:
+        t = pat.search(doc, pos)
+        depth += -1 if t.group(1) else 1
+        pos = t.end()
+    end = pos - len('</div>')
+    return doc[:m.end()] + player_html(page_dir) + doc[end:]
 
 
 # New sections inserted into a page before an existing section: page folder -> [(section id, builder(page_dir))].
@@ -690,6 +767,14 @@ def main():
     photos = sorted(n for n in os.listdir(photo_src) if n.endswith(('.jpg', '.png')))
     for name in photos:
         shutil.copyfile(os.path.join(photo_src, name), os.path.join(SITE, 'assets', 'media', name))
+    # Album audio and covers for the artist pages' players: scripts/assets/audio -> assets/audio.
+    audio_src = os.path.join(photo_src, 'audio')
+    os.makedirs(os.path.join(SITE, 'assets', 'audio'), exist_ok=True)
+    audio = sorted(n for n in os.listdir(audio_src) if n.endswith(('.mp3', '.jpg', '.webp')))
+    for name in audio:
+        dst = os.path.join(SITE, 'assets', 'audio', name)
+        if not os.path.exists(dst) or os.path.getsize(dst) != os.path.getsize(os.path.join(audio_src, name)):
+            shutil.copyfile(os.path.join(audio_src, name), dst)
     for root, _, files in os.walk(os.path.join(SITE, 'assets')):
         for name in files:
             if name.endswith(('.css', '.js')):
@@ -709,6 +794,7 @@ def main():
     open(css_path, 'w', encoding='utf-8').write(css)
     own = [f'assets/{n}' for n in ('culcha-art.css', 'culcha-art.js', 'culcha-header.css', 'culcha-header.js', 'culcha-menu.js')]
     own += [f'assets/media/{n}' for n in photos]
+    own += [f'assets/audio/{n}' for n in audio]
     versions = {o: file_version(os.path.join(SITE, o)) for o in own}
 
     for root, _, files in os.walk(SITE):
@@ -727,6 +813,7 @@ def main():
         doc = add_layers(doc, page_dir)
         doc = insert_sections(doc, page_dir)
         doc = native_videos(doc, page_dir)
+        doc = insert_player(doc, page_dir)
         for a, b in PAGE_TEXT.get(page_dir, []):
             doc = doc.replace(a, b)
         if '<header' in doc and 'culcha-header.css' not in doc:
