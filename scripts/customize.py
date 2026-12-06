@@ -242,7 +242,7 @@ def player_html(page_dir):
     _, data_file = PLAYERS[page_dir]
     if not data_file:
         name, cover, note = PLAYER_SOON[page_dir]
-        return (f'<div class="culcha-player cp-soon"><div class="cp-art"><span class="cp-disc" aria-hidden="true"><span class="cp-disc-label"></span></span>'
+        return (f'<div class="culcha-player cp-soon" data-artist="{page_dir}"><div class="cp-art"><span class="cp-disc" aria-hidden="true"><span class="cp-disc-label"></span></span>'
                 f'<img class="cp-cover" src="{base}assets/{cover}" alt="{e(name)}" loading="lazy"></div>'
                 f'<div class="cp-main"><h2 class="cp-title">{e(name)}</h2><p class="cp-artist">{e(note)}</p></div></div>')
     d = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'assets', 'audio', data_file), encoding='utf-8'))
@@ -261,7 +261,7 @@ def player_html(page_dir):
     first = d['tracks'][0]
     links = link_list(first.get('links') or d['links'])
     return (
-        f'<div class="culcha-player" data-culcha-player>'
+        f'<div class="culcha-player" data-culcha-player data-artist="{page_dir}">'
         f'<div class="cp-art"><span class="cp-disc" aria-hidden="true"><span class="cp-disc-label"></span></span>'
         f'<img class="cp-cover" src="{a(d["cover"])}" data-album="{a(d["cover"])}" alt="{e(d["album"])} cover" loading="lazy"></div>'
         f'<div class="cp-main">'

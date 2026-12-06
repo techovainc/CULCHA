@@ -776,3 +776,9 @@ html.cd-js .vinyl.cd-on:hover .vinyl-disc, html.cd-js .vinyl.cd-on:focus-visible
   #comp-lh9d1fv3 .culcha-paint i:nth-child(1), #comp-l1gylxoo .culcha-paint i:nth-child(1) { top: 4%; left: -6%; --c: var(--art-red); }
   #comp-lh9d1fv3 .culcha-paint i:nth-child(3), #comp-l1gylxoo .culcha-paint i:nth-child(3) { top: auto; bottom: 1%; left: auto; right: -6%; }
 }
+/* Chris Ove's player has no card: the blue stroke goes below the player, clear of the links */
+#comp-l1gylxoo .culcha-paint i:nth-child(3) { bottom: 0; height: 13%; }
+@media (max-width: 750px) {
+  #comp-l1gylxoo .culcha-paint i:nth-child(3) { bottom: 0; height: 4.5%; }
+  #comp-l1gylxoo .culcha-paint i:nth-child(1) { height: 13%; }
+}

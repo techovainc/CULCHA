@@ -319,3 +319,21 @@ footer [id$="_r_comp-l1gy3uxk"] > div[id*="_r_comp-"]:not([id^="bgLayers_"]) { d
   #comp-l1gylxjn4 img[data-culcha-img] { object-position: 88% 50% !important; }
 }
 .cp-soon .cp-artist { font-size: 22px; font-style: italic; letter-spacing: .06em; }
+
+/* Chris Ove: no card, the player sits straight on his black section; its dark text in gold */
+.culcha-player[data-artist="ove"] {
+  --gold: #c99813; color: var(--gold);
+  background: transparent !important; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+.culcha-player[data-artist="ove"] :is(.cp-title, .cp-artist, .cp-now-title, .cp-progress, .cp-n, .cp-d, .cp-lyrics pre, .cp-links) { color: var(--gold); }
+.culcha-player[data-artist="ove"] .cp-bar button:not(.cp-play) { color: var(--gold); }
+.culcha-player[data-artist="ove"] .cp-track { color: var(--gold); }
+.culcha-player[data-artist="ove"] .cp-track[aria-current], .culcha-player[data-artist="ove"].is-playing .cp-track[aria-current] .cp-n { color: #b45ee8; }
+.culcha-player[data-artist="ove"] .cp-track:hover { background: rgba(201, 152, 19, .1); }
+.culcha-player[data-artist="ove"] .cp-tracks, .culcha-player[data-artist="ove"] .cp-tracks li { border-color: rgba(201, 152, 19, .3); }
+.culcha-player[data-artist="ove"] .cp-links a { border-color: var(--gold); color: var(--gold); }
+.culcha-player[data-artist="ove"] .cp-links a:hover { background: var(--gold); color: #000; }
+.culcha-player[data-artist="ove"] .cp-play { box-shadow: 0 0 0 1px rgba(201, 152, 19, .5); }
+.culcha-player[data-artist="ove"] .cp-seek {
+  background: linear-gradient(90deg, #E8141B, #8F1FD0 calc(var(--p) * .6), #1A2EDC var(--p), rgba(201, 152, 19, .3) var(--p));
+}
