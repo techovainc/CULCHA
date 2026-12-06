@@ -291,7 +291,7 @@
 #comp-lf1mpnlo, #comp-lf1mpnlo * { color: #fff !important; }
 
 /* Vision page, below the hero */
-#comp-lf1m9vn2::before, #comp-lf1mpnlo::after {
+#comp-lf1mpnlo::after {
   content: "";
   position: absolute;
   pointer-events: none;
@@ -299,16 +299,7 @@
   -webkit-mask-size: 100% 100%; mask-size: 100% 100%;
   -webkit-mask-position: center; mask-position: center;
 }
-/* Hero -> EORAURA: gradient paint stroke across the seam */
 #comp-lf1m9vn2 { position: relative; }
-#comp-lf1m9vn2::before {
-  left: 0; right: 0; top: -18px;
-  height: clamp(26px, 3.4vw, 46px);
-  transform: rotate(0.6deg);
-  background: linear-gradient(90deg, var(--art-blue), var(--art-purple) 40%, var(--art-red) 70%, var(--art-gold));
-  -webkit-mask-image: url(art/stroke-mask.svg?v=431e7d983f); mask-image: url(art/stroke-mask.svg?v=431e7d983f);
-  z-index: 3;
-}
 /* EORAURA tagline: brush underline, dot ornament below */
 #comp-lf1mpnlo::after {
   left: 50%; bottom: -16px;
