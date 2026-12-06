@@ -340,7 +340,7 @@ PAGE_TEXT = {
 }
 
 # Pages that load the painted design elements (culcha-art.css).
-ART_PAGES = ('', 'space', 'oju', 'festival', 'music')
+ART_PAGES = ('', 'space', 'oju', 'festival', 'music', 'eznira')
 # Brush strokes paint themselves in (culcha-art.css/js). This runs first thing in <head> so the strokes start
 # unpainted instead of flashing; without culcha-art.js (or with reduced motion) they simply stay painted.
 DRAW_HEAD = ('<script data-culcha-draw>(function(d){if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;'
@@ -355,6 +355,8 @@ PAGE_LAYERS = {
     '': {'comp-l352k1uz': '<div class="culcha-paint" aria-hidden="true"><i></i><i></i><i></i></div>'},
     # Music page: the same strokes behind the ORIJIN text (white text that sat on a white paper texture)
     'music': {'comp-lpasxmfo': '<div class="culcha-paint" aria-hidden="true"><i></i><i></i><i></i></div>'},
+    # EZNIRA player section: red / purple / blue paint on the clouds, behind the player card.
+    'eznira': {'comp-lh9d1fv3': '<div class="culcha-paint" aria-hidden="true"><i></i><i></i><i></i></div>'},
     # Vision hero: the woman being filmed (one of the two photos from the homepage VIDEO section) inside
     # one broad diagonal brush stroke on white. The sharp photo sits in the solid middle of the stroke
     # (her face and the camera stay clear of the frayed ends); a blurred copy fills the stroke's ends.

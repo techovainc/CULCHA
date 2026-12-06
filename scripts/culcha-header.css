@@ -172,6 +172,10 @@ footer [id$="_r_comp-l1gy3uxk"] > div[id*="_r_comp-"]:not([id^="bgLayers_"]) { d
 #comp-l1gylxoo { min-height: 0 !important; height: auto !important; }
 /* the EZNIRA block is narrower than the page: let the card use the page width (it stays centred) */
 #comp-lhjg58qk { overflow: visible !important; }
+/* both player blocks kept the old Wix widget's height: fit the card */
+#comp-lhjg58qk { height: auto !important; min-height: 0 !important; padding: clamp(64px, 7vw, 96px) 0 clamp(40px, 6vw, 80px) !important; }
+#comp-lh9d1fv3 { min-height: 0 !important; height: auto !important; }
+#comp-lhjg58qk { position: relative; z-index: 2; }  /* over the section's paint layer */
 /* track info drops under the buttons when the column is narrow */
 .cp-main { container-type: inline-size; min-width: 0; }
 @container (max-width: 520px) {

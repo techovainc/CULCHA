@@ -620,8 +620,9 @@ html.cd-js :is(#comp-l352k1uz, #comp-l1gyl3fb, #comp-leku7vvo, #comp-l1gyjryt, #
 /* ORIJIN text: on red, purple and blue paint (same layer as "Shaping CULCHA"), with the dot ornament above */
 #comp-lpasxmfo { --bg-overlay-color: #fff; }
 #bgMedia_comp-lpasxmfo { display: none; }
+#comp-lpasxmfo .ejT4cR { display: none; }  /* Cul's black wave divider at the foot of the ORIJIN text */
 @media (min-width: 751px) {
-  #comp-lpasxmfo .culcha-paint i { top: 13%; bottom: 27%; }  /* clear of the black wave at the section's foot */
+  #comp-lpasxmfo .culcha-paint i { top: 13%; bottom: 8%; }
 }
 #comp-lpasxmfo::after, #comp-lpasxmfo > .culcha-drops {
   content: ""; position: absolute; left: 50%; top: 26px; width: 380px; height: 40px; transform: translateX(-50%);
@@ -753,4 +754,20 @@ html.cd-js .vinyl.cd-on:hover .vinyl-disc, html.cd-js .vinyl.cd-on:focus-visible
 @media (prefers-reduced-motion: reduce) {
   .vinyl-disc, .vinyl-spin, .vinyl-sleeve { transition: none !important; }
   .vinyl:hover .vinyl-spin { animation: none; }
+}
+
+/* EZNIRA player section: dot ornament over the card, paint on the clouds behind it */
+#comp-lh9d1fv3 > .culcha-drops {
+  position: absolute; left: 50%; top: 22px; width: 380px; height: 40px; transform: translateX(-50%); pointer-events: none; z-index: 3;
+}
+/* two strokes peeking out from behind opposite corners of the card: red top-left, blue bottom-right */
+#comp-lh9d1fv3 .culcha-paint i:nth-child(n) { width: 46%; height: 34%; bottom: auto; right: auto; }
+#comp-lh9d1fv3 .culcha-paint i:nth-child(1) { top: 6%; left: 1%; transform: rotate(-3deg); }
+#comp-lh9d1fv3 .culcha-paint i:nth-child(2) { display: none; }
+#comp-lh9d1fv3 .culcha-paint i:nth-child(3) { top: auto; bottom: 3%; left: auto; right: 1%; transform: rotate(-3deg); }
+@media (max-width: 750px) {
+  #comp-lh9d1fv3 > .culcha-drops { top: 10px; width: 290px; height: 32px; }
+  #comp-lh9d1fv3 .culcha-paint i:nth-child(n) { width: 80%; height: 16%; }
+  #comp-lh9d1fv3 .culcha-paint i:nth-child(1) { top: 4%; left: -6%; --c: var(--art-red); }
+  #comp-lh9d1fv3 .culcha-paint i:nth-child(3) { top: auto; bottom: 1%; left: auto; right: -6%; }
 }
