@@ -117,6 +117,8 @@ PAGE_REMOVE = {
 # Photos swapped into image elements, by page folder and element id: (file under assets/, alt text).
 # Our own photos come from scripts/assets (copied to assets/media); others are already in assets/media.
 PAGE_IMAGES = {
+    # ASHA page hero: her portrait (from the Music page's artist photo strip) on the right, teal widened to the left
+    'asha': {'comp-l1gylxjn4': ('media/asha-hero.jpg', 'ASHA in a bronze head wrap against a teal wall')},
     '': {
         # "Shaping CULCHA": the CULCHA wordmark, uncropped (Wix's copy cut off the letters' edges), shown whole
         'comp-l35354on': ('media/culcha-wordmark.png', 'CULCHA', 'contain'),
@@ -188,7 +190,7 @@ def timeline_html():
 # photo in scripts/assets, the record label's two colours). The covers are square crops of the original Wix photos.
 VINYLS = [
     ('EZNIRA', 'Nigeria', 'eznira', 'vinyl-eznira.jpg', '#E8141B', '#F2A814'),
-    ('ASHA', 'Trinidad', 'http://soASHA.com', 'vinyl-asha.jpg', '#0E9AA7', '#F2A814'),
+    ('ASHA', 'Trinidad', 'asha', 'vinyl-asha.jpg', '#0E9AA7', '#F2A814'),
     ('Chris Ove', 'Guyana', 'ove', 'vinyl-ove.jpg', '#1A2EDC', '#8F1FD0'),
 ]
 VINYL_TITLE = 'ORIJIN Artists'
@@ -220,9 +222,10 @@ def vinyls_html(page_dir):
 PLAYERS = {
     'eznira': ('comp-lhjg58qk', 'eznira.json'),
     'ove': ('comp-l1gyly2f', 'ove.json'),
+    'asha': ('comp-l1gyly2f', None),   # built from the Chris Ove page, see make_asha()
 }
 # page folder -> (name, cover, note) for a page whose album is not in yet (data file None above).
-PLAYER_SOON = {}
+PLAYER_SOON = {'asha': ('ASHA', 'media/vinyl-asha.jpg', 'Stay Tuned..')}
 
 PLAY_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5.5v13l11-6.5z"/><path class="i-pause" d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>'
 PREV_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h2.4v12H6zM9.6 12 19 18V6z"/></svg>'
@@ -299,7 +302,7 @@ def insert_player(doc, page_dir):
 
 # Artist bios (text from the original Wix pop-ups, in scripts/assets/bios.json): a "Bio" button under
 # the hero's social icons opens it in a dialog. page folder -> the hero's social bar id.
-ARTIST_BIOS = {'ove': 'comp-l1gylxk14', 'eznira': 'comp-lh9d1fut'}
+ARTIST_BIOS = {'ove': 'comp-l1gylxk14', 'eznira': 'comp-lh9d1fut', 'asha': 'comp-l1gylxk14'}
 
 
 def bio_html(page_dir):
@@ -340,7 +343,7 @@ PAGE_TEXT = {
 }
 
 # Pages that load the painted design elements (culcha-art.css).
-ART_PAGES = ('', 'space', 'oju', 'festival', 'music', 'eznira', 'ove')
+ART_PAGES = ('', 'space', 'oju', 'festival', 'music', 'eznira', 'ove', 'asha')
 # Brush strokes paint themselves in (culcha-art.css/js). This runs first thing in <head> so the strokes start
 # unpainted instead of flashing; without culcha-art.js (or with reduced motion) they simply stay painted.
 DRAW_HEAD = ('<script data-culcha-draw>(function(d){if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;'
@@ -358,6 +361,7 @@ PAGE_LAYERS = {
     # EZNIRA player section: red / purple / blue paint on the clouds, behind the player card.
     'eznira': {'comp-lh9d1fv3': '<div class="culcha-paint" aria-hidden="true"><i></i><i></i><i></i></div>'},
     'ove': {'comp-l1gylxoo': '<div class="culcha-paint" aria-hidden="true"><i></i><i></i><i></i></div>'},
+    'asha': {'comp-l1gylxoo': '<div class="culcha-paint" aria-hidden="true"><i></i><i></i><i></i></div>'},
     # Vision hero: the woman being filmed (one of the two photos from the homepage VIDEO section) inside
     # one broad diagonal brush stroke on white. The sharp photo sits in the solid middle of the stroke
     # (her face and the camera stay clear of the frayed ends); a blurred copy fills the stroke's ends.
@@ -782,6 +786,39 @@ def clean_page(doc, page_dir):
     return outside_data_uris(doc, rename_token)
 
 
+def div_inner(doc, cid, new):
+    """Replace everything inside <div id="cid">...</div>."""
+    m = re.search(r'<div id="' + re.escape(cid) + r'"[^>]*>', doc)
+    if not m:
+        return doc
+    depth, pos = 1, m.end()
+    pat = re.compile(r'<(/?)div\b[^>]*>')
+    while depth:
+        t = pat.search(doc, pos)
+        depth += -1 if t.group(1) else 1
+        pos = t.end()
+    return doc[:m.end()] + new + doc[pos - len('</div>'):]
+
+
+def make_asha(ove_doc):
+    """The ASHA page has no Wix original: it is the (processed) Chris Ove page with ASHA's name and photo in the
+    hero, no social links yet, and "Stay Tuned.." for her bio and music (PLAYER_SOON, bios.json). The rest
+    (hero photo, bio, player card, paint) is filled in by the normal page steps for 'asha'."""
+    doc = ove_doc
+    for a, b in (('<title>Chris OVE</title>', '<title>ASHA</title>'),
+                 ('content="Chris OVE"', 'content="ASHA"'),
+                 ('https://culcha.org/ove/', 'https://culcha.org/asha/')):
+        doc = doc.replace(a, b)
+    doc = re.sub(r'(<meta property="og:image" content=")[^"]*(")', r'\1https://culcha.org/assets/media/asha-hero.jpg\2', doc)
+    doc = re.sub(r'<meta property="og:image:(width|height)" content="\d+">',
+                 lambda m: f'<meta property="og:image:{m.group(1)}" content="{1920 if m.group(1) == "width" else 1120}">', doc)
+    # hero: her name as text in place of the O / V / E letter images
+    doc = div_inner(doc, 'comp-l1gylxjp1', '<h1 class="culcha-hero-name">ASHA</h1>')
+    # no social links yet: keep the bar (the Bio button hangs from it), empty
+    doc = re.sub(r'<ul class="tDHQQD" aria-label="Social Bar">.*?</ul>', '', doc, count=1, flags=re.S)
+    return doc
+
+
 def main():
     changed = 0
     os.makedirs(os.path.join(SITE, 'assets'), exist_ok=True)
@@ -834,13 +871,22 @@ def main():
     own += [f'assets/audio/{n}' for n in audio]
     versions = {o: file_version(os.path.join(SITE, o)) for o in own}
 
+    pages = []
     for root, _, files in os.walk(SITE):
         if 'index.html' not in files or '/assets' in root:
             continue
-        path = os.path.join(root, 'index.html')
         page_dir = os.path.relpath(root, SITE)
         page_dir = '' if page_dir == '.' else page_dir
-        doc = orig = open(path, encoding='utf-8').read()
+        if page_dir != 'asha':
+            pages.append((os.path.join(root, 'index.html'), page_dir))
+    pages.append((os.path.join(SITE, 'asha', 'index.html'), 'asha'))  # last: it is made from the finished Chris Ove page
+    for path, page_dir in pages:
+        if page_dir == 'asha':
+            os.makedirs(os.path.dirname(path), exist_ok=True)
+            orig = open(path, encoding='utf-8').read() if os.path.exists(path) else ''
+            doc = make_asha(open(os.path.join(SITE, 'ove', 'index.html'), encoding='utf-8').read())
+        else:
+            doc = orig = open(path, encoding='utf-8').read()
 
         doc = make_placeholder(doc, page_dir)
         doc = set_hero(doc, page_dir)

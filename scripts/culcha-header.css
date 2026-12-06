@@ -307,3 +307,15 @@ footer [id$="_r_comp-l1gy3uxk"] > div[id*="_r_comp-"]:not([id^="bgLayers_"]) { d
   .culcha-bio-dlg h2 { font-size: 34px; }
 }
 @media (prefers-reduced-motion: reduce) { .culcha-bio-dlg[open] { animation: none; } }
+
+/* ASHA page (built from the Chris Ove page): her name as text in the hero, photo kept on her face on phones */
+.culcha-hero-name {
+  margin: 0; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
+  font: 200 clamp(64px, 11vw, 150px)/1 'helvetica-w01-light', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  letter-spacing: .5em; padding-left: .5em; color: #fff; text-shadow: 0 4px 24px rgba(0, 0, 0, .35);
+}
+@media (max-width: 750px) {
+  .culcha-hero-name { font-size: 64px; letter-spacing: .35em; padding-left: .35em; }
+  #comp-l1gylxjn4 img[data-culcha-img] { object-position: 88% 50% !important; }
+}
+.cp-soon .cp-artist { font-size: 22px; font-style: italic; letter-spacing: .06em; }
