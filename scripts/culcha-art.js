@@ -26,7 +26,7 @@
   window.addEventListener('resize', request);
 })();
 
-/* Festival timeline: on load the brush line paints down the centre, then the places and events wipe
+/* Festival timeline: when it comes into view the brush line paints down the centre, then the places and events wipe
  * in left to right one after another; ones further down wait until they scroll into view. */
 (function () {
   var tl = document.getElementById('culcha-timeline');
@@ -54,5 +54,9 @@
     tl.classList.add('tl-go');
     setTimeout(function () { items.forEach(function (li) { io.observe(li); }); }, 450);
   }
-  requestAnimationFrame(function () { requestAnimationFrame(go); });
+  // start once the timeline (below the hero) comes into view
+  var start = new IntersectionObserver(function (entries) {
+    if (entries.some(function (e) { return e.isIntersecting; })) { start.disconnect(); go(); }
+  }, { rootMargin: '0px 0px -15% 0px' });
+  start.observe(tl.querySelector('.tl-wrap'));
 })();

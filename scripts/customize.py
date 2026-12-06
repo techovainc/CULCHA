@@ -104,7 +104,7 @@ PAGE_IMAGES = {
     },
 }
 
-# Festival page: artistic timeline, inserted above the hero (which moves down). Places, then their
+# Festival page: artistic timeline, shown below the hero (placed by culcha-art.css). Places, then their
 # events: (date shown, ISO date, title, note). Each event gets its own colour (culcha-art.css).
 TIMELINE_TITLE = 'Our Journey'
 TIMELINE = [

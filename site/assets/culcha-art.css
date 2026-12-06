@@ -343,12 +343,14 @@
   #comp-l1gyitho::after { width: 320px; height: 32px; top: -16px; }
 }
 
-/* ---------- Festival page: artistic timeline above the hero ----------
- * The page's sections sit in rows of one grid; the timeline takes row 2 and everything after it
- * moves down a row. On load a raw brush line paints down the centre (culcha-art.js adds .tl-go),
+/* ---------- Festival page: artistic timeline below the hero ----------
+ * The page's sections sit in rows of one grid; the timeline takes row 3, after the hero, and
+ * everything after it moves down a row. When it comes into view a raw brush line paints down the centre (culcha-art.js adds .tl-go),
  * and the events wipe in left to right, one after another, each in its own colour. */
-#culcha-timeline { grid-area: 2 / 1 / 3 / 2; }
-#comp-l1gymia0 { grid-area: 3 / 1 / 4 / 2 !important; }
+#comp-l1gymia0 { grid-area: 2 / 1 / 3 / 2 !important; }  /* hero first */
+#culcha-timeline { grid-area: 3 / 1 / 4 / 2; }         /* then the timeline */
+/* Hero photo: shift it up a little so more of the waving hands at its bottom show */
+#bgMedia_comp-l1gymia0 img { transform: translateY(-14%); }
 #comp-lyd5nxpm { grid-area: 4 / 1 / 5 / 2 !important; }
 #comp-lszmd8dw { grid-area: 5 / 1 / 6 / 2 !important; }
 #comp-lszmcmng { grid-area: 6 / 1 / 7 / 2 !important; }
@@ -358,7 +360,7 @@
   position: relative;
   pointer-events: auto;
   background: #fff;
-  padding: 130px 24px 90px;
+  padding: 80px 24px 90px;
   color: #1d1d1f;
   font-family: adobe-caslon-w01-smbd, 'playfair display', serif;
   overflow: hidden;
@@ -448,7 +450,7 @@
 }
 
 @media (max-width: 750px) {
-  .culcha-timeline { padding: 110px 18px 60px; }
+  .culcha-timeline { padding: 56px 18px 60px; }
   .culcha-timeline h2 { margin-bottom: 44px; }
   .tl-line { left: 21px; width: 26px; margin-left: -13px; }
   .tl-place { text-align: left; margin: 26px 0 20px; }
