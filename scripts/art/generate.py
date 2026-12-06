@@ -76,11 +76,53 @@ def swash(name, w, h, angle, length, thick, wave, seed):
     write(name, body, w, h)
 
 
+def bristle_bundle(rng, x0, reach, w, cy, thick, tilt=0.0, bow=0.0, density=2.6, ragged=0.0):
+    """Polygons for one brush stroke made of bristle marks: they land together at x0 (rounded) and
+    run out around reach, some ending early, some trailing towards w (dry brush)."""
+    polys = []
+    count = int(thick / density)
+    for k in range(count):
+        off = (k + rng.uniform(0.2, 0.8)) / count - 0.5      # -0.5 .. 0.5 across the brush
+        edge = abs(off) * 2                                   # 0 centre .. 1 edge
+        half = thick / count * rng.uniform(0.9, 1.7)         # overlap neighbours in the dense part
+        sx = x0 + edge ** 3 * thick * 0.35 + rng.uniform(0, 6)  # rounded landing
+        if ragged:
+            # broken, uneven outer bristles: some missing, some landing late, some thinner
+            if edge > 0.55 and rng.random() < ragged * edge:
+                continue
+            sx += rng.uniform(0, 60) * ragged * edge ** 2
+            half *= 1 - 0.5 * ragged * edge ** 2 * rng.random()
+        r = rng.random()
+        if r < 0.12:
+            ex = reach - rng.uniform(80, 220)                 # bristle ran dry early
+        elif r < 0.30:
+            ex = reach + rng.uniform(20, max(21, w - reach - 4))  # long trail
+        else:
+            ex = reach + rng.uniform(-35, 25)
+        ex -= edge ** 2 * rng.uniform(0, 60)                  # edges thin out sooner
+        top, bot = [], []
+        for j in range(9):
+            t = j / 8
+            x = sx + t * (ex - sx)
+            u = (x - x0) / max(1, w - x0)
+            y = cy + off * thick + tilt * (u - 0.5) + bow * math.sin(u * math.pi)
+            hw = half * (1 - 0.85 * t ** 3)                   # taper to the tip
+            top.append((x, y - hw))
+            bot.append((x, y + hw))
+        polys.append(f'<polygon points="{pts(top + bot[::-1])}"/>')
+    return polys
+
+
+def rough(seed, scale=4):
+    return ('<filter id="f" x="-2%" y="-5%" width="104%" height="110%">'
+            f'<feTurbulence type="fractalNoise" baseFrequency="0.05 0.2" numOctaves="2" seed="{seed}" result="n"/>'
+            f'<feDisplacementMap in="SourceGraphic" in2="n" scale="{scale}" xChannelSelector="R" yChannelSelector="G"/></filter>')
+
+
 def paint_stroke(name, seed, w=640, h=480, n=5):
-    """A patch of paint laid down with a wide brush: n overlapping horizontal strokes. Each stroke is
-    a bundle of bristle marks that land together on the left (rounded) and run out at different
-    points on the right, so the stroke frays into dry-brush trails. The middle stays solid, so
-    text on top stays readable."""
+    """A patch of paint laid down with a wide brush: n overlapping horizontal strokes, each a bundle
+    of bristle marks that frays into dry-brush trails on the right. The middle stays solid, so text
+    on top stays readable."""
     rng = random.Random(seed)
     parts = []
     gap = (h - 110) / n  # margin so the outer strokes keep their rough edges
@@ -89,37 +131,27 @@ def paint_stroke(name, seed, w=640, h=480, n=5):
         cy = 55 + gap * (i + 0.5) + rng.uniform(-5, 5)
         x0 = rng.uniform(4, 60)
         reach = w - rng.uniform(40, 150)   # where most bristles run out
-        tilt = rng.uniform(-10, 10)        # rise/fall over the stroke
-        bow = rng.uniform(-6, 6)           # slight arc
-        count = int(thick / 2.6)
-        for k in range(count):
-            off = (k + rng.uniform(0.2, 0.8)) / count - 0.5      # -0.5 .. 0.5 across the brush
-            edge = abs(off) * 2                                   # 0 centre .. 1 edge
-            half = thick / count * rng.uniform(0.9, 1.7)         # overlap neighbours in the dense part
-            sx = x0 + edge ** 3 * thick * 0.35 + rng.uniform(0, 6)  # rounded landing
-            r = rng.random()
-            if r < 0.12:
-                ex = reach - rng.uniform(80, 220)                 # bristle ran dry early
-            elif r < 0.30:
-                ex = reach + rng.uniform(20, w - reach - 4)       # long trail
-            else:
-                ex = reach + rng.uniform(-35, 25)
-            ex -= edge ** 2 * rng.uniform(0, 60)                  # edges thin out sooner
-            top, bot = [], []
-            for j in range(9):
-                t = j / 8
-                x = sx + t * (ex - sx)
-                u = (x - x0) / max(1, w - x0)
-                y = cy + off * thick + tilt * (u - 0.5) + bow * math.sin(u * math.pi)
-                hw = half * (1 - 0.85 * t ** 3)                   # taper to the tip
-                top.append((x, y - hw))
-                bot.append((x, y + hw))
-            parts.append(f'<polygon points="{pts(top + bot[::-1])}"/>')
-    body = ('<filter id="f" x="-2%" y="-5%" width="104%" height="110%">'
-            '<feTurbulence type="fractalNoise" baseFrequency="0.05 0.2" numOctaves="2" seed="' + str(seed) + '" result="n"/>'
-            '<feDisplacementMap in="SourceGraphic" in2="n" scale="4" xChannelSelector="R" yChannelSelector="G"/></filter>'
-            f'<g fill="#000" filter="url(#f)">{"".join(parts)}</g>')
-    write(name, body, w, h)
+        parts += bristle_bundle(rng, x0, reach, w, cy, thick, tilt=rng.uniform(-10, 10), bow=rng.uniform(-6, 6))
+    write(name, rough(seed) + f'<g fill="#000" filter="url(#f)">{"".join(parts)}</g>', w, h)
+
+
+def split_stroke(prefix, w, h, seed, thick, cut, gap, tilt):
+    """One big brush stroke cut diagonally into two pieces (prefix-a / prefix-b masks, same frame),
+    so two photos can fill it side by side and still read as a single stroke.
+    cut = (x at the top, x at the bottom) of the diagonal; gap = width of the cut."""
+    rng = random.Random(seed)
+    # two passes of the brush on top of each other make the stroke fuller and less regular
+    parts = bristle_bundle(rng, w * 0.02, w * 0.88, w * 0.995, h / 2, thick, tilt=tilt, bow=-h * 0.03, ragged=0.55)
+    parts += bristle_bundle(rng, w * 0.05, w * 0.84, w * 0.97, h / 2 + thick * 0.05, thick * 0.82, tilt=tilt * 1.1, bow=h * 0.02, ragged=0.5)
+    parts += bristle_bundle(rng, w * 0.03, w * 0.9, w * 0.99, h / 2 - thick * 0.08, thick * 0.55, tilt=tilt * 0.9, bow=-h * 0.02, ragged=0.3)
+    stroke = f'<g fill="#000" filter="url(#f)">{"".join(parts)}</g>'
+    (t, b), g = cut, gap / 2
+    sides = {'a': [(-10, -10), (t - g, -10), (b - g, h + 10), (-10, h + 10)],
+             'b': [(t + g, -10), (w + 10, -10), (w + 10, h + 10), (b + g, h + 10)]}
+    for side, poly in sides.items():
+        body = (rough(seed, 7) + f'<clipPath id="c"><polygon points="{pts(poly)}"/></clipPath>'
+                f'<g clip-path="url(#c)">{stroke}</g>')
+        write(f'{prefix}-{side}-mask.svg', body, w, h)
 
 
 def bristle_texture():
@@ -185,6 +217,9 @@ if __name__ == '__main__':
     for i, seed in enumerate((31, 47, 63), 1):
         paint_stroke(f'paint-stroke-{i}-mask.svg', seed)
     bristle_texture()
+    # Vision hero: two photos in one stroke, cut on a diagonal (desktop landscape, phone portrait-ish)
+    split_stroke('split', 1440, 700, seed=71, thick=500, cut=(790, 630), gap=26, tilt=-110)
+    split_stroke('split-m', 400, 440, seed=73, thick=320, cut=(236, 164), gap=14, tilt=-40)
     swash('swash-mask.svg', 1440, 1024, angle=-24, length=1750, thick=300, wave=40, seed=13)
     swash('swash-v-mask.svg', 390, 1300, angle=-72, length=1500, thick=250, wave=26, seed=17)
     torn_edge()

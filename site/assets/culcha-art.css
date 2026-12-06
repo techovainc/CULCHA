@@ -212,3 +212,34 @@
   #comp-l1gyjpl8::after { --u: 270px; }
   #comp-l1gyjryt::after { width: 320px; height: 32px; top: -16px; }
 }
+
+/* ===== Vision page ===== */
+/* Hero: one big brush stroke cut on a diagonal; each piece holds one photo (layer added by customize.py).
+ * Both pieces share one frame and their masks are cut from the same stroke, so they line up as one. */
+#comp-l1gyisec { --bg-overlay-color: #0c0a10; }
+.culcha-split { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.culcha-split > div {
+  position: absolute;
+  inset: 11% 1% 5% 1%;
+  -webkit-mask: var(--m) center / 100% 100% no-repeat; mask: var(--m) center / 100% 100% no-repeat;
+}
+.culcha-split > div::after {  /* bristle streaks over the photos, so they read as paint */
+  content: "";
+  position: absolute; inset: 0;
+  background: url(art/bristle-texture.svg?v=4366ca9dba) center / 100% 100%;
+  mix-blend-mode: soft-light;
+  opacity: .6;
+}
+.culcha-split img { position: absolute; top: 0; height: 100%; object-fit: cover; }
+.culcha-split-a { --m: url(art/split-a-mask.svg?v=2fc42101be); }
+.culcha-split-b { --m: url(art/split-b-mask.svg?v=5ef4d01e4f); }
+.culcha-split-a img { left: 0; width: 58%; object-position: 50% 42%; }
+.culcha-split-b img { right: 0; width: 60%; object-position: 70% 35%; }
+
+@media (max-width: 750px) {
+  .culcha-split > div { inset: 15% 0 3% 0; }
+  .culcha-split-a { --m: url(art/split-m-a-mask.svg?v=8a14dada6e); }
+  .culcha-split-b { --m: url(art/split-m-b-mask.svg?v=e4ec7d1cf4); }
+  .culcha-split-a img { width: 64%; object-position: 50% 45%; }
+  .culcha-split-b img { right: 0; width: 66%; object-position: 72% 40%; }
+}

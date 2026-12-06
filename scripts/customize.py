@@ -11,7 +11,8 @@
 6. Design elements on ART_PAGES (homepage, CULCHA Space): assets/culcha-art.css + painted SVGs in assets/art.
 7. Header on every page: transparent at the top, pinned and white once scrolled (culcha-header.css/.js).
 8. Removes REMOVE_ELEMENTS (Wix-only widgets such as the member login) from every page, and
-   HOME_REMOVE (the three photo tiles) from the homepage; "Shaping CULCHA" gets painted blocks (HOME_PAINT).
+   PAGE_REMOVE from single pages; PAGE_LAYERS adds painted layers (homepage "Shaping CULCHA",
+   Vision hero's split brush stroke).
 9. Removes Wix branding from the code: meta tags, comments, favicon, links, asset folder
    names, class/variable names, and the last files still loaded from Wix's servers.
 """
@@ -74,18 +75,37 @@ REMOVE_ELEMENTS = {
     '_r_comp-leyvrxw7': 'member login in the header (Wix members only; does nothing on a static site)',
 }
 
-# Homepage sections removed, by exact id: the Music / ART / CULCHA photo tiles after the hero.
-HOME_REMOVE = {
-    'comp-lsq2kstn': 'three photo tiles after the hero (their painted blocks moved to "Shaping CULCHA")',
-    'comp-l4ih0vn7': 'sound bowl + singer photos above MUSIC (the singer is now the MUSIC background)',
+# Elements removed from single pages, by page folder ('' = homepage) and exact id.
+PAGE_REMOVE = {
+    '': {
+        'comp-lsq2kstn': 'three photo tiles after the hero (their painted blocks moved to "Shaping CULCHA")',
+        'comp-l4ih0vn7': 'sound bowl + singer photos above MUSIC (the singer is now the MUSIC background)',
+    },
+    'oju': {
+        'bgMedia_comp-l1gyisec': 'space video behind the Vision hero (replaced by the split brush stroke)',
+    },
 }
 
-# Pages that load the painted design elements (culcha-art.css): homepage and CULCHA Space.
-ART_PAGES = ('', 'space')
+# Pages that load the painted design elements (culcha-art.css).
+ART_PAGES = ('', 'space', 'oju')
 
-# Homepage section that gets the red / purple / blue painted blocks (styled in culcha-art.css)
-# in place of its background photo: "Shaping CULCHA", now the first section after the hero.
-HOME_PAINT = 'comp-l352k1uz'
+# Layers added at the back of a section (inside its bgLayers), by page folder and section id;
+# styled in culcha-art.css. {base} is the path from the page to the site root.
+PAGE_LAYERS = {
+    # "Shaping CULCHA", the first section after the homepage hero: red / purple / blue brush strokes
+    # in place of its background photo.
+    '': {'comp-l352k1uz': '<div class="culcha-paint" aria-hidden="true"><i></i><i></i><i></i></div>'},
+    # Vision hero: one big brush stroke cut on a diagonal, filled with the two photos that were in the
+    # homepage CULCHA section (face paint, and women pouring water).
+    'oju': {'comp-l1gyisec': (
+        '<div class="culcha-split">'
+        '<div class="culcha-split-a"><img src="{base}assets/media/vision-face-640.jpg" '
+        'alt="Woman in a gold head wrap with white face paint" fetchpriority="high"></div>'
+        '<div class="culcha-split-b"><img src="{base}assets/media/vision-sistars-1400.jpg" '
+        'srcset="{base}assets/media/vision-sistars-800.jpg 800w, {base}assets/media/vision-sistars-1400.jpg 1400w" '
+        'sizes="60vw" alt="Two women pouring water from a bamboo cup into cupped hands"></div>'
+        '</div>')},
+}
 
 # Downloaded asset folders, named after Wix's CDN hosts -> neutral names.
 HOST_DIRS = {
@@ -238,15 +258,15 @@ def remove_elements(doc, ids=REMOVE_ELEMENTS, exact=False):
     return doc
 
 
-def paint_home(doc, page_dir):
-    """Add the painted-block layer to HOME_PAINT's background (behind its content)."""
-    if page_dir or 'class="culcha-paint"' in doc:
-        return doc
-    m = re.search(r'<div id="bgLayers_' + re.escape(HOME_PAINT) + r'"[^>]*>', doc)
-    if not m:
-        return doc
-    layer = '<div class="culcha-paint" aria-hidden="true"><i></i><i></i><i></i></div>'
-    return doc[:m.end()] + layer + doc[m.end():]
+def add_layers(doc, page_dir):
+    """Insert PAGE_LAYERS at the back of their sections (first thing inside bgLayers)."""
+    base = '../' * len(page_dir.split('/')) if page_dir else ''
+    for section, layer in PAGE_LAYERS.get(page_dir, {}).items():
+        m = re.search(r'<div id="bgLayers_' + re.escape(section) + r'"[^>]*>', doc)
+        if not m or doc.startswith('<div class="culcha-', m.end()):
+            continue
+        doc = doc[:m.end()] + layer.replace('{base}', base) + doc[m.end():]
+    return doc
 
 
 def file_version(path):
@@ -376,11 +396,11 @@ def main():
     for name in os.listdir(os.path.join(here, 'art')):
         if name.endswith('.svg'):
             shutil.copyfile(os.path.join(here, 'art', name), os.path.join(SITE, 'assets', 'art', name))
-    hero_src = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'assets')
-    for hero in HEROES:
-        for w in hero['widths']:
-            name = f"{hero['image']}-{w}.jpg"
-            shutil.copyfile(os.path.join(hero_src, name), os.path.join(SITE, 'assets', 'media', name))
+    # Our own photos (hero backgrounds, Vision split stroke): scripts/assets -> assets/media.
+    photo_src = os.path.join(here, 'assets')
+    photos = sorted(n for n in os.listdir(photo_src) if n.endswith('.jpg'))
+    for name in photos:
+        shutil.copyfile(os.path.join(photo_src, name), os.path.join(SITE, 'assets', 'media', name))
     for root, _, files in os.walk(os.path.join(SITE, 'assets')):
         for name in files:
             if name.endswith(('.css', '.js')):
@@ -399,7 +419,7 @@ def main():
     css = re.sub(r'url\((art/[\w.-]+\.svg)(?:\?v=[0-9a-f]+)?\)', lambda m: f'url({m.group(1)}?v={art[m.group(1)]})', css)
     open(css_path, 'w', encoding='utf-8').write(css)
     own = [f'assets/{n}' for n in ('culcha-art.css', 'culcha-header.css', 'culcha-header.js', 'culcha-menu.js')]
-    own += [f"assets/media/{h['image']}-{w}.jpg" for h in HEROES for w in h['widths']]
+    own += [f'assets/media/{n}' for n in photos]
     versions = {o: file_version(os.path.join(SITE, o)) for o in own}
 
     for root, _, files in os.walk(SITE):
@@ -413,9 +433,8 @@ def main():
         doc = make_placeholder(doc, page_dir)
         doc = set_hero(doc, page_dir)
         doc = remove_elements(doc)
-        if not page_dir:
-            doc = remove_elements(doc, HOME_REMOVE, exact=True)
-        doc = paint_home(doc, page_dir)
+        doc = remove_elements(doc, PAGE_REMOVE.get(page_dir, {}), exact=True)
+        doc = add_layers(doc, page_dir)
         if '<header' in doc and 'culcha-header.css' not in doc:
             css = os.path.relpath(os.path.join('assets', 'culcha-header.css'), page_dir or '.')
             js = os.path.relpath(os.path.join('assets', 'culcha-header.js'), page_dir or '.')
