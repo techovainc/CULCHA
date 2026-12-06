@@ -98,11 +98,15 @@ PAGE_LAYERS = {
     # "Shaping CULCHA", the first section after the homepage hero: red / purple / blue brush strokes
     # in place of its background photo.
     '': {'comp-l352k1uz': '<div class="culcha-paint" aria-hidden="true"><i></i><i></i><i></i></div>'},
-    # Vision hero: the woman being filmed (one of the two photos from the homepage VIDEO section).
+    # Vision hero: the woman being filmed (one of the two photos from the homepage VIDEO section) inside
+    # one broad diagonal brush stroke on white. The sharp photo sits in the solid middle of the stroke
+    # (her face and the camera stay clear of the frayed ends); a blurred copy fills the stroke's ends.
     'oju': {'comp-l1gyisec': (
-        '<div class="culcha-photo"><img src="{base}assets/media/vision-a-1400.jpg" '
+        '<div class="culcha-brush">'
+        '<img class="culcha-brush-fill" src="{base}assets/media/vision-a-800.jpg" alt="" aria-hidden="true">'
+        '<img class="culcha-brush-photo" src="{base}assets/media/vision-a-1400.jpg" '
         'srcset="{base}assets/media/vision-a-800.jpg 800w, {base}assets/media/vision-a-1400.jpg 1400w, '
-        '{base}assets/media/vision-a-2000.jpg 2000w" sizes="(max-width: 750px) 150vw, 100vw" '
+        '{base}assets/media/vision-a-2000.jpg 2000w" sizes="(max-width: 750px) 100vw, 80vw" '
         'alt="Smiling woman being filmed outdoors, a camera in the foreground" fetchpriority="high"></div>')},
 }
 

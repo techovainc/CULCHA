@@ -214,11 +214,47 @@
 }
 
 /* ===== Vision page ===== */
-/* Hero: full-width photo of the woman being filmed (layer added by customize.py, in place of the video) */
-.culcha-photo { position: absolute; inset: 0; z-index: 1; }
-.culcha-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 66% 42%; }
+/* Hero: on white, the woman being filmed inside one broad diagonal brush stroke that lands on the
+ * right and frays out to the left (layer added by customize.py, in place of the video). The sharp
+ * photo sits in the stroke's solid middle, feathered into a blurred copy that fills the stroke's ends,
+ * so her face and the camera are never under the frayed or broken edges. */
+#bgLayers_comp-l1gyisec { background: #fff; }
+.culcha-brush {
+  position: absolute;
+  inset: 9% 0 2% 0;
+  z-index: 1;
+  overflow: hidden;
+  -webkit-mask: url(art/broad-stroke-mask.svg) center / 100% 100% no-repeat; mask: url(art/broad-stroke-mask.svg) center / 100% 100% no-repeat;
+}
+.culcha-brush img { position: absolute; display: block; }
+.culcha-brush-fill { inset: 0; width: 100%; height: 100%; object-fit: cover; filter: blur(18px) saturate(1.1); transform: scale(1.12); }
+.culcha-brush-photo {
+  left: 30%; width: 64%; top: 8%; height: 84%;
+  object-fit: cover; object-position: 50% 50%;
+  -webkit-mask: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent), linear-gradient(transparent, #000 8%, #000 92%, transparent);
+  -webkit-mask-composite: source-in;
+  mask: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent), linear-gradient(transparent, #000 8%, #000 92%, transparent);
+  mask-composite: intersect;
+}
+.culcha-brush::after {  /* bristle streaks over the paint */
+  content: "";
+  position: absolute; inset: 0;
+  background: url(art/bristle-texture.svg) center / 100% 100%;
+  mix-blend-mode: soft-light;
+  opacity: .35;
+  /* keep the streaks on the dry left end, off her face and the camera */
+  -webkit-mask-image: linear-gradient(90deg, #000, transparent 30%);
+  mask-image: linear-gradient(90deg, #000, transparent 30%);
+}
 @media (max-width: 750px) {
-  .culcha-photo img { object-position: 74% 50%; }  /* her face, not the camera */
+  .culcha-brush { inset: 15% 0 2% 0; -webkit-mask-image: url(art/broad-stroke-m-mask.svg); mask-image: url(art/broad-stroke-m-mask.svg); }
+  .culcha-brush-photo {
+    left: 15%; width: 82%; top: 50%; height: auto; transform: translateY(-50%);
+    -webkit-mask: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent), linear-gradient(transparent, #000 10%, #000 90%, transparent);
+    -webkit-mask-composite: source-in;
+    mask: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent), linear-gradient(transparent, #000 10%, #000 90%, transparent);
+    mask-composite: intersect;
+  }
 }
 
 /* EORAURA section, now on the camera operator photo (dimmed): its text turns white */

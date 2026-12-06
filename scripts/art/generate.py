@@ -135,6 +135,24 @@ def paint_stroke(name, seed, w=640, h=480, n=5):
     write(name, rough(seed) + f'<g fill="#000" filter="url(#f)">{"".join(parts)}</g>', w, h)
 
 
+def broad_stroke(name, w, h, seed, thick, angle, core=0.7):
+    """One broad diagonal brush stroke that lands on the right and drags to the left, fraying into
+    dry-brush trails at the left end (drawn left-to-right, then mirrored), rotated by angle degrees.
+    Several overlapping passes make it full; the outer bristles are broken and uneven."""
+    rng = random.Random(seed)
+    L = w * 1.02
+    parts = bristle_bundle(rng, 0, L * 0.9, L, 0, thick, tilt=0, bow=-thick * 0.04, ragged=0.45)
+    parts += bristle_bundle(rng, L * 0.02, L * 0.86, L * 0.97, thick * 0.04, thick * 0.86, tilt=0, bow=thick * 0.03, ragged=0.4)
+    parts += bristle_bundle(rng, L * 0.01, L * 0.88, L, -thick * 0.08, thick * 0.55, tilt=0, bow=-thick * 0.03, ragged=0.3)
+    # a solid body under the bristles where the photo's subjects sit: no gaps or broken edges there
+    parts.append(f'<rect x="{thick * 0.04:.0f}" y="{-thick * 0.4:.0f}" width="{L * core:.0f}" '
+                 f'height="{thick * 0.8:.0f}" rx="{thick * 0.32:.0f}"/>')
+    # centre the stroke, mirror it (lands right, frays left) and tilt it
+    g = (f'<g transform="translate({w / 2} {h / 2}) rotate({angle}) scale(-1 1) translate({-L / 2} 0)">'
+         f'<g fill="#000" filter="url(#f)">{"".join(parts)}</g></g>')
+    write(name, rough(seed, 7) + g, w, h)
+
+
 def bristle_texture():
     """Tonal streaks laid over the paint colour: light and dark bristle lines, mostly horizontal."""
     w, h = 640, 480
@@ -198,6 +216,9 @@ if __name__ == '__main__':
     for i, seed in enumerate((31, 47, 63), 1):
         paint_stroke(f'paint-stroke-{i}-mask.svg', seed)
     bristle_texture()
+    # Vision hero: one broad diagonal stroke, right to left (desktop, phone)
+    broad_stroke('broad-stroke-mask.svg', 1440, 720, seed=81, thick=600, angle=6, core=0.72)
+    broad_stroke('broad-stroke-m-mask.svg', 400, 460, seed=83, thick=380, angle=-8, core=0.86)
     swash('swash-mask.svg', 1440, 1024, angle=-24, length=1750, thick=300, wave=40, seed=13)
     swash('swash-v-mask.svg', 390, 1300, angle=-72, length=1500, thick=250, wave=26, seed=17)
     torn_edge()
