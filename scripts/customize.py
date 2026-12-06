@@ -68,9 +68,6 @@ HEROES = [
     # photo on black that was the homepage's ART tile.
     {'page': 'space', 'section': 'comp-leku7vvo', 'image': 'space-art', 'widths': (800, 1400, 1805), 'focus': '50% 45%',
      'alt': 'Black and white photo of a dancer arching backwards on a black background'},
-    # Vision, section after the hero (EORAURA): the camera operator, the other VIDEO section photo.
-    {'page': 'oju', 'section': 'comp-lf1m9vn2', 'image': 'vision-b', 'widths': (800, 1400, 2000), 'focus': '42% 45%',
-     'shade': 0.78, 'lazy': True, 'alt': 'Camera operator filming a performer in a studio'},
 ]
 
 # Elements removed from every page, by the end of their id (the start differs per page).
@@ -86,6 +83,7 @@ PAGE_REMOVE = {
     },
     'oju': {
         'bgMedia_comp-l1gyisec': 'space video behind the Vision hero (replaced by a photo, see PAGE_LAYERS)',
+        'bgMedia_comp-lf1m9vn2': 'stock photo behind EORAURA (replaced by the camera operator stroke, see PAGE_LAYERS)',
     },
 }
 
@@ -107,7 +105,15 @@ PAGE_LAYERS = {
         '<img class="culcha-brush-photo" src="{base}assets/media/vision-a-1400.jpg" '
         'srcset="{base}assets/media/vision-a-800.jpg 800w, {base}assets/media/vision-a-1400.jpg 1400w, '
         '{base}assets/media/vision-a-2000.jpg 2000w" sizes="(max-width: 750px) 100vw, 80vw" '
-        'alt="Smiling woman being filmed outdoors, a camera in the foreground" fetchpriority="high"></div>')},
+        'alt="Smiling woman being filmed outdoors, a camera in the foreground" fetchpriority="high"></div>'),
+        # EORAURA, the section after it: the camera operator (the other VIDEO photo), dimmed under the
+        # white text, in a broad stroke going the other way: it lands on the left and frays to the right.
+        'comp-lf1m9vn2': (
+            '<div class="culcha-brush-left">'
+            '<img src="{base}assets/media/vision-b-1400.jpg" '
+            'srcset="{base}assets/media/vision-b-800.jpg 800w, {base}assets/media/vision-b-1400.jpg 1400w, '
+            '{base}assets/media/vision-b-2000.jpg 2000w" sizes="100vw" '
+            'alt="Camera operator filming a performer in a studio" loading="lazy"></div>')},
 }
 
 # Downloaded asset folders, named after Wix's CDN hosts -> neutral names.

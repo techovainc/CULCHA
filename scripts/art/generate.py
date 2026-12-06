@@ -135,9 +135,10 @@ def paint_stroke(name, seed, w=640, h=480, n=5):
     write(name, rough(seed) + f'<g fill="#000" filter="url(#f)">{"".join(parts)}</g>', w, h)
 
 
-def broad_stroke(name, w, h, seed, thick, angle, core=0.7):
+def broad_stroke(name, w, h, seed, thick, angle, core=0.7, mirror=True):
     """One broad diagonal brush stroke that lands on the right and drags to the left, fraying into
     dry-brush trails at the left end (drawn left-to-right, then mirrored), rotated by angle degrees.
+    With mirror=False it lands on the left and frays to the right.
     Several overlapping passes make it full; the outer bristles are broken and uneven."""
     rng = random.Random(seed)
     L = w * 1.02
@@ -148,7 +149,7 @@ def broad_stroke(name, w, h, seed, thick, angle, core=0.7):
     parts.append(f'<rect x="{thick * 0.04:.0f}" y="{-thick * 0.4:.0f}" width="{L * core:.0f}" '
                  f'height="{thick * 0.8:.0f}" rx="{thick * 0.32:.0f}"/>')
     # centre the stroke, mirror it (lands right, frays left) and tilt it
-    g = (f'<g transform="translate({w / 2} {h / 2}) rotate({angle}) scale(-1 1) translate({-L / 2} 0)">'
+    g = (f'<g transform="translate({w / 2} {h / 2}) rotate({angle}) {'scale(-1 1) ' if mirror else ''}translate({-L / 2} 0)">'
          f'<g fill="#000" filter="url(#f)">{"".join(parts)}</g></g>')
     write(name, rough(seed, 7) + g, w, h)
 
@@ -219,6 +220,9 @@ if __name__ == '__main__':
     # Vision hero: one broad diagonal stroke, right to left (desktop, phone)
     broad_stroke('broad-stroke-mask.svg', 1440, 720, seed=81, thick=600, angle=6, core=0.72)
     broad_stroke('broad-stroke-m-mask.svg', 400, 460, seed=83, thick=380, angle=-8, core=0.86)
+    # Vision, EORAURA section: the camera operator photo in a stroke that lands left and frays right
+    broad_stroke('broad-stroke-l-mask.svg', 1440, 580, seed=85, thick=520, angle=-4, core=0.7, mirror=False)
+    broad_stroke('broad-stroke-lm-mask.svg', 400, 480, seed=87, thick=420, angle=-6, core=0.9, mirror=False)
     swash('swash-mask.svg', 1440, 1024, angle=-24, length=1750, thick=300, wave=40, seed=13)
     swash('swash-v-mask.svg', 390, 1300, angle=-72, length=1500, thick=250, wave=26, seed=17)
     torn_edge()

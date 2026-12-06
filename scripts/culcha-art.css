@@ -257,7 +257,37 @@
   }
 }
 
-/* EORAURA section, now on the camera operator photo (dimmed): its text turns white */
+/* EORAURA section: the camera operator photo (dimmed) in a broad brush stroke on white that lands
+ * on the left and frays to the right; the text on it turns white */
+#bgLayers_comp-lf1m9vn2 { background: #fff; }
+.culcha-brush-left {
+  position: absolute;
+  inset: 3% 0 2% 0;
+  z-index: 1;
+  overflow: hidden;
+  -webkit-mask: url(art/broad-stroke-l-mask.svg) center / 100% 100% no-repeat;
+  mask: url(art/broad-stroke-l-mask.svg) center / 100% 100% no-repeat;
+}
+.culcha-brush-left img {
+  display: block; width: 100%; height: 100%;
+  object-fit: cover; object-position: 42% 45%;
+  filter: brightness(.62);
+}
+.culcha-brush-left::after {  /* bristle streaks on the dry right end */
+  content: "";
+  position: absolute; inset: 0;
+  background: url(art/bristle-texture.svg) center / 100% 100%;
+  mix-blend-mode: soft-light;
+  opacity: .4;
+  -webkit-mask-image: linear-gradient(270deg, #000, transparent 30%);
+  mask-image: linear-gradient(270deg, #000, transparent 30%);
+}
+@media (max-width: 750px) {
+  .culcha-brush-left {
+    inset: 2% 0 2% 0;
+    -webkit-mask-image: url(art/broad-stroke-lm-mask.svg); mask-image: url(art/broad-stroke-lm-mask.svg);
+  }
+}
 #comp-lf1mpnlo, #comp-lf1mpnlo * { color: #fff !important; }
 
 /* Vision page, below the hero */
