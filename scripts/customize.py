@@ -263,7 +263,7 @@ def player_html(page_dir):
         f'<div class="cp-main">'
         f'<p class="cp-kicker">{e(d["details"].replace(" from " + d["artist"], ""))}</p>'
         f'<h2 class="cp-title">{e(d["album"])}</h2>'
-        f'<p class="cp-artist">{e(d["artist"])} · {" · ".join(e(g) for g in d["genre"])}</p>'
+        f'<p class="cp-artist">{e(d["artist"])}</p>'
         f'<div class="cp-bar"><button type="button" class="cp-prev" aria-label="Previous track">{PREV_SVG}</button>'
         f'<button type="button" class="cp-play" aria-label="Play">{PLAY_SVG}</button>'
         f'<button type="button" class="cp-next" aria-label="Next track">{NEXT_SVG}</button>'
