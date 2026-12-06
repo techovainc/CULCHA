@@ -620,7 +620,9 @@ html.cd-js :is(#comp-l352k1uz, #comp-l1gyl3fb, #comp-leku7vvo, #comp-l1gyjryt, #
 /* ORIJIN text: on red, purple and blue paint (same layer as "Shaping CULCHA"), with the dot ornament above */
 #comp-lpasxmfo { --bg-overlay-color: #fff; }
 #bgMedia_comp-lpasxmfo { display: none; }
-#comp-lpasxmfo .culcha-paint i { top: 13%; bottom: 27%; }  /* clear of the black wave at the section's foot */
+@media (min-width: 751px) {
+  #comp-lpasxmfo .culcha-paint i { top: 13%; bottom: 27%; }  /* clear of the black wave at the section's foot */
+}
 #comp-lpasxmfo::after, #comp-lpasxmfo > .culcha-drops {
   content: ""; position: absolute; left: 50%; top: 26px; width: 380px; height: 40px; transform: translateX(-50%);
   background: url(art/dots.svg?v=1c53a13703) center / contain no-repeat; pointer-events: none; z-index: 1;
@@ -722,7 +724,6 @@ html.cd-js .vinyl.cd-on:hover .vinyl-disc, html.cd-js .vinyl.cd-on:focus-visible
   #comp-lyd5nxpm::after { inset: 10% -20% 20% -20%; }
   #comp-l1gymimr::after, #comp-l1gymimr > .culcha-drops, #comp-l1gyk4u0::after, #comp-l1gyk4u0 > .culcha-drops { width: 320px; height: 32px; top: -16px; }
   #comp-lpasxmfo::after, #comp-lpasxmfo > .culcha-drops { top: 14px; width: 290px; height: 32px; }
-  #comp-lpasxmfo .culcha-paint i:nth-child(n) { bottom: auto; }
   .culcha-vinyls { --w: 58vw; padding: 64px 16px 80px; }
   .culcha-vinyls h2 { margin-bottom: 48px; }
   .vinyl-row { gap: 44px; }
