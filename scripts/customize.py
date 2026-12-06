@@ -104,6 +104,61 @@ PAGE_IMAGES = {
     },
 }
 
+# Festival page: artistic timeline, inserted above the hero (which moves down). Places, then their
+# events: (date shown, ISO date, title, note). Each event gets its own colour (culcha-art.css).
+TIMELINE_TITLE = 'Our Journey'
+TIMELINE = [
+    ('Brooklyn, NY, USA', [
+        ('August 16th, 2014', '2014-08-16', '1st Annual BRF', 'Founding Organizer'),
+        ('August 15th, 2015', '2015-08-15', '2nd Annual BRF', ''),
+        ('December 2015', '2015-12', 'Music Art & Culture Foundation established', ''),
+    ]),
+    ('Georgetown, Guyana, South America', [
+        ('April 26th, 2018', '2018-04-26', 'Established M.A.C Foundation in Guyana', ''),
+        ('August 11, 2018', '2018-08-11', 'M.A.C Fest Press Conference', ''),
+        ('August 18th, 2018', '2018-08-18', 'M.A.C Fest', ''),
+        ('August 24th, 2018', '2018-08-24', 'M.A.C Fest Re-Camp(us)',
+         'Sponsored by the University of Guyana and hosted on campus.'),
+        ('October 13th, 2018', '2018-10-13', 'P.O.E.T.S fundraiser for University of Guyana student complex building', ''),
+    ]),
+    ('Brooklyn, NY', [
+        ('October 5, 2019', '2019-10-05', 'CULCHA DAY', ''),
+        ('January 31st, 2020', '2020-01-31', 'Underground Spiritual II', 'Sound Production'),
+    ]),
+    ('Atlanta, GA', [
+        ('November 11th, 2020', '2020-11-11', 'Grand Opening of CULCHA SPACE', ''),
+    ]),
+    ('Brooklyn, NY', [
+        ('November 3rd, 2024', '2024-11-03', 'Kréol Fest', 'Fashion Curator'),
+    ]),
+]
+
+
+def timeline_html():
+    e = html.escape
+    rows, n = [], 0
+    for place, events in TIMELINE:
+        rows.append(f'<li class="tl-place"><span>{e(place)}</span></li>')
+        for shown, iso, title, note in events:
+            n += 1
+            rows.append(
+                f'<li class="tl-item tl-{"lr"[(n - 1) % 2]} tl-c{n}"><span class="tl-dot" aria-hidden="true">{n}</span>'
+                f'<div class="tl-card"><time datetime="{iso}">{e(shown)}</time><h3>{e(title)}</h3>'
+                + (f'<p>{e(note)}</p>' if note else '') + '</div></li>')
+    return ('<section id="culcha-timeline" class="culcha-timeline" aria-labelledby="culcha-tl-title">'
+            # mark it for the load animation before it is first painted (culcha-art.js runs it)
+            '<script>document.getElementById("culcha-timeline").classList.add("tl-js")</script>'
+            f'<h2 id="culcha-tl-title">{e(TIMELINE_TITLE)}</h2>'
+            '<div class="tl-wrap"><div class="tl-line" aria-hidden="true"></div>'
+            f'<ol class="tl">{"".join(rows)}</ol></div></section>')
+
+
+# New sections inserted into a page before an existing section: page folder -> (section id, builder).
+# A section added by an earlier run (same id) is replaced.
+PAGE_INSERT = {
+    'festival': ('comp-l1gymia0', timeline_html),
+}
+
 # Exact text replacements in single pages (by page folder); a pair whose old text is gone is skipped.
 PAGE_TEXT = {
     'oju': [
@@ -116,7 +171,7 @@ PAGE_TEXT = {
 }
 
 # Pages that load the painted design elements (culcha-art.css).
-ART_PAGES = ('', 'space', 'oju')
+ART_PAGES = ('', 'space', 'oju', 'festival')
 
 # Layers added at the back of a section (inside its bgLayers), by page folder and section id;
 # styled in culcha-art.css. {base} is the path from the page to the site root.
@@ -284,6 +339,17 @@ def set_images(doc, page_dir):
                'style="object-fit: cover; object-position: 50% 50%; width: 100%; height: 100%;">')
         doc = doc[:img.start()] + tag + doc[img.end():]
     return doc
+
+
+def insert_sections(doc, page_dir):
+    if page_dir not in PAGE_INSERT:
+        return doc
+    before, build = PAGE_INSERT[page_dir]
+    section = build()
+    sid = re.search(r'id="([^"]+)"', section).group(1)
+    doc = remove_elements(doc, {sid: ''}, exact=True)
+    m = re.search(r'<section id="' + re.escape(before) + r'"', doc)
+    return doc[:m.start()] + section + doc[m.start():] if m else doc
 
 
 def remove_elements(doc, ids=REMOVE_ELEMENTS, exact=False):
@@ -500,6 +566,7 @@ def main():
         doc = remove_elements(doc)
         doc = remove_elements(doc, PAGE_REMOVE.get(page_dir, {}), exact=True)
         doc = add_layers(doc, page_dir)
+        doc = insert_sections(doc, page_dir)
         for a, b in PAGE_TEXT.get(page_dir, []):
             doc = doc.replace(a, b)
         if '<header' in doc and 'culcha-header.css' not in doc:
@@ -510,7 +577,7 @@ def main():
         if page_dir in ART_PAGES and 'culcha-art.css' not in doc:
             href = os.path.relpath(os.path.join('assets', 'culcha-art.css'), page_dir or '.')
             doc = doc.replace('</head>', f'<link rel="stylesheet" href="{href}"></head>', 1)
-        if 'data-culcha-parallax' in doc and 'culcha-art.js' not in doc:
+        if ('data-culcha-parallax' in doc or 'culcha-timeline' in doc) and 'culcha-art.js' not in doc:
             src = os.path.relpath(os.path.join('assets', 'culcha-art.js'), page_dir or '.')
             doc = doc.replace('</body>', f'<script src="{src}" defer></script>\n</body>', 1)
         doc = re.sub(r'(© Copyright CULCHA Foundation )\d{4}', r'\g<1>' + COPYRIGHT_YEAR, doc)

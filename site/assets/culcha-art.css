@@ -342,3 +342,120 @@
   #comp-lf1mpnlo::after { height: 15px; bottom: -12px; }
   #comp-l1gyitho::after { width: 320px; height: 32px; top: -16px; }
 }
+
+/* ---------- Festival page: artistic timeline above the hero ----------
+ * The page's sections sit in rows of one grid; the timeline takes row 2 and everything after it
+ * moves down a row. On load a raw brush line paints down the centre (culcha-art.js adds .tl-go),
+ * and the events wipe in left to right, one after another, each in its own colour. */
+#culcha-timeline { grid-area: 2 / 1 / 3 / 2; }
+#comp-l1gymia0 { grid-area: 3 / 1 / 4 / 2 !important; }
+#comp-lyd5nxpm { grid-area: 4 / 1 / 5 / 2 !important; }
+#comp-lszmd8dw { grid-area: 5 / 1 / 6 / 2 !important; }
+#comp-lszmcmng { grid-area: 6 / 1 / 7 / 2 !important; }
+#comp-l1gymimr { grid-area: 7 / 1 / 8 / 2 !important; }
+
+.culcha-timeline {
+  position: relative;
+  pointer-events: auto;
+  background: #fff;
+  padding: 130px 24px 90px;
+  color: #1d1d1f;
+  font-family: adobe-caslon-w01-smbd, 'playfair display', serif;
+  overflow: hidden;
+}
+.culcha-timeline h2 {
+  position: relative;
+  margin: 0 auto 56px;
+  width: max-content; max-width: 100%;
+  font: 400 clamp(34px, 5vw, 58px)/1.1 'playfair display', serif;
+  letter-spacing: .02em;
+  text-align: center;
+}
+.culcha-timeline h2::after {  /* brush underline in the logo colours */
+  content: "";
+  position: absolute; left: -4%; right: -4%; bottom: -14px; height: 16px;
+  background: linear-gradient(90deg, var(--art-blue), var(--art-purple) 35%, var(--art-red) 70%, var(--art-gold));
+  -webkit-mask: url(art/stroke-mask.svg?v=431e7d983f) center / 100% 100% no-repeat; mask: url(art/stroke-mask.svg?v=431e7d983f) center / 100% 100% no-repeat;
+}
+.tl-wrap { position: relative; max-width: 1060px; margin: 0 auto; }
+/* the spine: a raw, unfinished brush line down the centre, painted from the top on load */
+.tl-line {
+  position: absolute; top: -18px; bottom: -40px; left: 50%;
+  width: 42px; margin-left: -21px;
+  background: linear-gradient(180deg, var(--art-blue), var(--art-purple) 25%, var(--art-red) 50%, var(--art-gold) 75%, #1f9d55);
+  -webkit-mask: url(art/timeline-line-mask.svg?v=84d389bbef) center / 100% 100% no-repeat; mask: url(art/timeline-line-mask.svg?v=84d389bbef) center / 100% 100% no-repeat;
+}
+.tl { list-style: none; margin: 0; padding: 0; position: relative; }
+.tl > li { position: relative; }
+
+/* place names: painted tags sitting on the line */
+.tl-place { text-align: center; margin: 34px 0 26px; }
+.tl-place:first-child { margin-top: 0; }
+.tl-place span {
+  position: relative; display: inline-block;
+  padding: 8px 22px 9px;
+  font: 400 15px/1.2 'playfair display', serif; letter-spacing: .18em; text-transform: uppercase;
+  color: #fff;
+}
+.tl-place span::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  inset: -6px -56px -6px -14px;  /* the paint frays out past the end of the name */
+  background: #1d1d1f;
+  -webkit-mask: url(art/paint-stroke-2-mask.svg?v=f00849b873) center / 100% 100% no-repeat; mask: url(art/paint-stroke-2-mask.svg?v=f00849b873) center / 100% 100% no-repeat;
+}
+.tl-place span { isolation: isolate; }
+
+/* events: alternate sides of the line, a numbered paint dot on the line */
+.tl-item { width: 50%; padding: 0 56px 34px 0; box-sizing: border-box; text-align: right; }
+.tl-r { margin-left: 50%; padding: 0 0 34px 56px; text-align: left; }
+.tl-dot {
+  position: absolute; top: -4px; right: -21px;
+  width: 42px; height: 42px;
+  display: grid; place-items: center;
+  font: 700 15px/1 'playfair display', serif; color: #fff;
+  background: var(--c);
+  border-radius: 53% 47% 58% 42% / 46% 57% 43% 54%;
+  box-shadow: 0 0 0 5px #fff, 9px -7px 0 -15px var(--c), -11px 9px 0 -16px var(--c);  /* white ring + paint flecks */
+  z-index: 1;
+}
+.tl-r .tl-dot { right: auto; left: -21px; border-radius: 45% 55% 43% 57% / 56% 44% 58% 42%; }
+.tl-card time {
+  position: relative; display: inline-block;
+  font: 400 14px/1.3 'playfair display', serif; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--c);
+  padding-bottom: 8px; margin-bottom: 6px;
+}
+.tl-card time::after {  /* short brush swash in the event's colour */
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 7px;
+  background: var(--c);
+  -webkit-mask: url(art/stroke-mask.svg?v=431e7d983f) center / 100% 100% no-repeat; mask: url(art/stroke-mask.svg?v=431e7d983f) center / 100% 100% no-repeat;
+}
+.tl-card h3 { margin: 4px 0 0; font: 400 clamp(19px, 2vw, 24px)/1.3 adobe-caslon-w01-smbd, 'playfair display', serif; }
+.tl-card p { margin: 6px 0 0; font: italic 400 16px/1.5 'playfair display', serif; color: #555; }
+
+/* a different colour for every event */
+.tl-c1  { --c: #1A2EDC; } .tl-c2  { --c: #8F1FD0; } .tl-c3  { --c: #E8141B; } .tl-c4  { --c: #F2A814; }
+.tl-c5  { --c: #1F9D55; } .tl-c6  { --c: #0E9AA7; } .tl-c7  { --c: #F2620F; } .tl-c8  { --c: #D61F7E; }
+.tl-c9  { --c: #4B2BA8; } .tl-c10 { --c: #7FB21E; } .tl-c11 { --c: #B3122E; } .tl-c12 { --c: #2588E0; }
+
+/* animation (only once culcha-art.js has marked the timeline; without it everything just shows) */
+.culcha-timeline.tl-js .tl-line { clip-path: inset(0 0 100% 0); }
+.culcha-timeline.tl-js.tl-go .tl-line { clip-path: inset(0 0 0 0); transition: clip-path 2.6s cubic-bezier(.55, .1, .35, 1); }
+.culcha-timeline.tl-js .tl > li { clip-path: inset(-12px 100% -12px -30px); opacity: 0; }
+.culcha-timeline.tl-js .tl > li.tl-in {
+  clip-path: inset(-12px -30px -12px -30px); opacity: 1;
+  transition: clip-path .75s cubic-bezier(.6, .05, .3, 1), opacity .35s ease;
+}
+
+@media (max-width: 750px) {
+  .culcha-timeline { padding: 110px 18px 60px; }
+  .culcha-timeline h2 { margin-bottom: 44px; }
+  .tl-line { left: 21px; width: 26px; margin-left: -13px; }
+  .tl-place { text-align: left; margin: 26px 0 20px; }
+  .tl-place span { font-size: 13px; letter-spacing: .14em; padding: 7px 16px 8px; }
+  .tl-item, .tl-r { width: auto; margin-left: 0; padding: 0 0 28px 58px; text-align: left; }
+  .tl-dot, .tl-r .tl-dot { left: 2px; right: auto; width: 38px; height: 38px; font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .culcha-timeline.tl-js .tl-line, .culcha-timeline.tl-js .tl > li { clip-path: none !important; opacity: 1 !important; transition: none !important; }
+}

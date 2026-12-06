@@ -174,6 +174,17 @@ def broad_stroke(name, w, h, seed, thick, angle, core=0.7, mirror=True, start=0.
     write(name, rough(seed, 7) + g, w, h)
 
 
+def timeline_line(name='timeline-line-mask.svg', w=90, h=1800, seed=91, thick=46):
+    """The festival timeline's spine: one raw, unfinished vertical brush line. It lands ragged at the
+    top and runs dry at the bottom, with broken bristles along both edges."""
+    rng = random.Random(seed)
+    parts = bristle_bundle(rng, 0, h * 0.86, h, 0, thick, bow=thick * 0.25, ragged=0.7, start=h * 0.03, density=1.6)
+    parts += bristle_bundle(rng, h * 0.01, h * 0.8, h * 0.97, thick * 0.08, thick * 0.6, bow=-thick * 0.2, ragged=0.5, density=1.6)
+    g = (f'<g transform="translate({w / 2} 0) rotate(90)">'
+         f'<g fill="#000" filter="url(#f)">{"".join(parts)}</g></g>')
+    write(name, rough(seed, 5) + g, w, h)
+
+
 def bristle_texture():
     """Tonal streaks laid over the paint colour: light and dark bristle lines, mostly horizontal."""
     w, h = 640, 480
@@ -247,4 +258,5 @@ if __name__ == '__main__':
     swash('swash-v-mask.svg', 390, 1300, angle=-72, length=1500, thick=250, wave=26, seed=17)
     torn_edge()
     dots()
+    timeline_line()
     print('wrote', sorted(f for f in os.listdir(OUT) if f.endswith('.svg')))
