@@ -47,12 +47,14 @@
 .culcha-paint i:nth-child(2) { --c: var(--art-purple); --m: url(art/paint-stroke-2-mask.svg?v=f00849b873); left: 30%; transform: translateY(6px) rotate(1deg); }
 .culcha-paint i:nth-child(3) { --c: var(--art-blue);   --m: url(art/paint-stroke-3-mask.svg?v=a327628192); left: 57%; transform: rotate(-0.8deg); }
 
-/* 3. "Shaping CULCHA": face-paint dot ornament above the heading */
+/* 3. "Shaping CULCHA": face-paint dot ornament under the heading (where Cul had an arrow), on the purple paint,
+ *    so each dot gets a thin white rim */
 #comp-l352k1uz::after, #comp-l352k1uz > .culcha-drops {
   content: "";
   position: absolute;
-  left: 50%; top: 44px;
-  width: 380px; height: 40px;
+  left: 50%; top: 170px;
+  width: 340px; height: 37px;
+  filter: drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff);
   transform: translateX(-50%);
   background: url(art/dots.svg?v=1c53a13703) center / contain no-repeat;
   pointer-events: none;
@@ -109,7 +111,7 @@
   .culcha-paint i:nth-child(1) { top: 7%;  height: 37%; --c: var(--art-purple); transform: rotate(-1.2deg); }
   .culcha-paint i:nth-child(2) { top: 35%; height: 37%; --c: var(--art-red);    transform: scaleX(-1) rotate(-1deg); }
   .culcha-paint i:nth-child(3) { top: 63%; height: 37%; --c: var(--art-blue);   transform: rotate(-0.8deg); }
-  #comp-l352k1uz::after, #comp-l352k1uz > .culcha-drops { top: 18px; width: 300px; height: 32px; }
+  #comp-l352k1uz::after, #comp-l352k1uz > .culcha-drops { top: 117px; width: 290px; height: 32px; }
   #comp-l4kh7075::after, #comp-lep3b53k::after, #comp-lep38opl::after {
     -webkit-mask-image: url(art/swash-v-mask.svg?v=ab593af7eb); mask-image: url(art/swash-v-mask.svg?v=ab593af7eb);
   }

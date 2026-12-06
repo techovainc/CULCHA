@@ -72,12 +72,21 @@
     '#comp-l4kh7075, #comp-lep3b53k, #comp-lep38opl, #comp-lsqkfv6i, #comp-lewgt4wd, #comp-lndgo347, #comp-lewh1mt6,' +
     '#comp-lxn4k5792, #comp-lxn4k55r, #comp-lis8em12, #comp-lis811nh, #comp-l1gyjpl8, #comp-lf1mpnlo, #comp-lszmcmng,' +
     '.culcha-timeline h2, #comp-leku7vvo, #comp-lgtw6txl .r72D1C, .culcha-paint i, .culcha-brush, .culcha-brush-left'));
+  // A stroke that is itself clipped (.culcha-paint i, .culcha-brush...) starts with no visible area, which some browsers
+  // never report as in view, so those are watched through their parent element.
+  var own = function (el) { return el.matches('.culcha-paint i, .culcha-brush, .culcha-brush-left'); };
   var io = new IntersectionObserver(function (entries) {
     entries.forEach(function (e) {
-      if (e.isIntersecting) { e.target.classList.add('cd-on'); io.unobserve(e.target); }
+      if (!e.isIntersecting) return;
+      io.unobserve(e.target);
+      (e.target._cdKids || [e.target]).forEach(function (el) { el.classList.add('cd-on'); });
     });
   }, { rootMargin: '0px 0px -12% 0px' });
-  els.forEach(function (el) { io.observe(el); });
+  els.forEach(function (el) {
+    var t = own(el) ? el.parentNode : el;
+    if (t !== el) { if (!t._cdKids) { t._cdKids = []; io.observe(t); } t._cdKids.push(el); }
+    else io.observe(t);
+  });
 
   // Dot ornaments as paint drops: the same shapes as dots.svg (scripts/art/generate.py, dots()), one element per dot.
   var NS = 'http://www.w3.org/2000/svg', COLORS = ['#E8141B', '#8F1FD0', '#1A2EDC', '#F2A814'];

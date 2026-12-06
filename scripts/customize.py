@@ -99,6 +99,7 @@ PAGE_REMOVE = {
     '': {
         'comp-lsq2kstn': 'three photo tiles after the hero (their painted blocks moved to "Shaping CULCHA")',
         'comp-l4ih0vn7': 'sound bowl + singer photos above MUSIC (the singer is now the MUSIC background)',
+        'comp-l1gyl2fq3': 'arrow under "Shaping CULCHA" (the dot ornament sits there now, see culcha-art.css)',
     },
     'oju': {
         'bgMedia_comp-l1gyisec': 'space video behind the Vision hero (replaced by a photo, see PAGE_LAYERS)',
@@ -111,6 +112,8 @@ PAGE_REMOVE = {
 # Our own photos come from scripts/assets (copied to assets/media); others are already in assets/media.
 PAGE_IMAGES = {
     '': {
+        # "Shaping CULCHA": the CULCHA wordmark, uncropped (Wix's copy cut off the letters' edges), shown whole
+        'comp-l35354on': ('media/culcha-wordmark.png', 'CULCHA', 'contain'),
         # MUSIC, first of the two photos under it: the DJ from the MUSIC page's "Selector/dj" section
         'comp-ldgjlcvc': ('media/music-dj-597.jpg', 'DJ in a patterned cap pressing headphones on, in blue light'),
         # ...and the second: the singer from the Festival page (below the timeline, left of "Significance")
@@ -401,13 +404,13 @@ def set_hero(doc, page_dir):
 def set_images(doc, page_dir):
     """Swap the photo in each PAGE_IMAGES element: its first <img> (our own, from an earlier run, too)."""
     base = '../' * len(page_dir.split('/')) if page_dir else ''
-    for cid, (path, alt) in PAGE_IMAGES.get(page_dir, {}).items():
+    for cid, (path, alt, *fit) in PAGE_IMAGES.get(page_dir, {}).items():
         m = re.search(r'<div id="' + re.escape(cid) + r'"', doc)
         if not m:
             continue
         img = re.compile(r'<img\b[^>]*>').search(doc, m.end())
         tag = (f'<img src="{base}assets/{path}" alt="{html.escape(alt)}" loading="lazy" data-culcha-img="1" '
-               'style="object-fit: cover; object-position: 50% 50%; width: 100%; height: 100%;">')
+               f'style="object-fit: {fit[0] if fit else "cover"}; object-position: 50% 50%; width: 100%; height: 100%;">')
         doc = doc[:img.start()] + tag + doc[img.end():]
     return doc
 
@@ -649,7 +652,7 @@ def main():
             shutil.copyfile(os.path.join(here, 'art', name), os.path.join(SITE, 'assets', 'art', name))
     # Our own photos (section backgrounds, Vision hero): scripts/assets -> assets/media.
     photo_src = os.path.join(here, 'assets')
-    photos = sorted(n for n in os.listdir(photo_src) if n.endswith('.jpg'))
+    photos = sorted(n for n in os.listdir(photo_src) if n.endswith(('.jpg', '.png')))
     for name in photos:
         shutil.copyfile(os.path.join(photo_src, name), os.path.join(SITE, 'assets', 'media', name))
     for root, _, files in os.walk(os.path.join(SITE, 'assets')):
