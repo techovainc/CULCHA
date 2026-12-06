@@ -96,14 +96,15 @@ PAGE_LAYERS = {
     # in place of its background photo.
     '': {'comp-l352k1uz': '<div class="culcha-paint" aria-hidden="true"><i></i><i></i><i></i></div>'},
     # Vision hero: one big brush stroke cut on a diagonal, filled with the two photos that were in the
-    # homepage CULCHA section (face paint, and women pouring water).
+    # homepage VIDEO section (woman being filmed, camera operator filming).
     'oju': {'comp-l1gyisec': (
         '<div class="culcha-split">'
-        '<div class="culcha-split-a"><img src="{base}assets/media/vision-face-640.jpg" '
-        'alt="Woman in a gold head wrap with white face paint" fetchpriority="high"></div>'
-        '<div class="culcha-split-b"><img src="{base}assets/media/vision-sistars-1400.jpg" '
-        'srcset="{base}assets/media/vision-sistars-800.jpg 800w, {base}assets/media/vision-sistars-1400.jpg 1400w" '
-        'sizes="60vw" alt="Two women pouring water from a bamboo cup into cupped hands"></div>'
+        '<div class="culcha-split-a"><img src="{base}assets/media/vision-a-1400.jpg" '
+        'srcset="{base}assets/media/vision-a-800.jpg 800w, {base}assets/media/vision-a-1400.jpg 1400w" sizes="60vw" '
+        'alt="Smiling woman being filmed outdoors, a camera and a hand in the foreground" fetchpriority="high"></div>'
+        '<div class="culcha-split-b"><img src="{base}assets/media/vision-b-1400.jpg" '
+        'srcset="{base}assets/media/vision-b-800.jpg 800w, {base}assets/media/vision-b-1400.jpg 1400w" sizes="60vw" '
+        'alt="Camera operator filming a performer in a studio"></div>'
         '</div>')},
 }
 
@@ -263,7 +264,12 @@ def add_layers(doc, page_dir):
     base = '../' * len(page_dir.split('/')) if page_dir else ''
     for section, layer in PAGE_LAYERS.get(page_dir, {}).items():
         m = re.search(r'<div id="bgLayers_' + re.escape(section) + r'"[^>]*>', doc)
-        if not m or doc.startswith('<div class="culcha-', m.end()):
+        if not m:
+            continue
+        old = re.match(r'<div class="culcha-split">(?:<div class="culcha-split-[ab]"><img[^>]*></div>){2}</div>', doc[m.end():])
+        if old:  # replace an earlier version of the split layer
+            doc = doc[:m.end()] + doc[m.end() + old.end():]
+        elif doc.startswith('<div class="culcha-', m.end()):
             continue
         doc = doc[:m.end()] + layer.replace('{base}', base) + doc[m.end():]
     return doc
