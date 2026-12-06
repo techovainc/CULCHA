@@ -101,6 +101,9 @@ PAGE_REMOVE = {
         'comp-l4ih0vn7': 'sound bowl + singer photos above MUSIC (the singer is now the MUSIC background)',
         'comp-l1gyl2fq3': 'arrow under "Shaping CULCHA" (the dot ornament sits there now, see culcha-art.css)',
     },
+    'music': {
+        'comp-lswx44eu': 'artist photo strip (EZNIRA, ASHA, Chris Ove): now vinyl records, see VINYLS',
+    },
     'oju': {
         'bgMedia_comp-l1gyisec': 'space video behind the Vision hero (replaced by a photo, see PAGE_LAYERS)',
         'bgMedia_comp-lf1m9vn2': 'stock photo behind EORAURA (replaced by the camera operator stroke, see PAGE_LAYERS)',
@@ -178,10 +181,40 @@ def timeline_html():
             f'<ol class="tl">{"".join(rows)}</ol></div></section>')
 
 
-# New sections inserted into a page before an existing section: page folder -> (section id, builder).
+# ORIJIN artists on the Music page, as vinyl records: (name, home country, link: page folder or URL, square cover
+# photo in scripts/assets, the record label's two colours). The covers are square crops of the original Wix photos.
+VINYLS = [
+    ('EZNIRA', 'Nigeria', 'eznira', 'vinyl-eznira.jpg', '#E8141B', '#F2A814'),
+    ('ASHA', 'Trinidad', 'http://soASHA.com', 'vinyl-asha.jpg', '#0E9AA7', '#F2A814'),
+    ('Chris Ove', 'Guyana', 'ove', 'vinyl-ove.jpg', '#1A2EDC', '#8F1FD0'),
+]
+VINYL_TITLE = 'ORIJIN Artists'
+
+
+def vinyls_html(page_dir):
+    base = '../' * len(page_dir.split('/')) if page_dir else ''
+    items = []
+    for name, home, link, cover, c1, c2 in VINYLS:
+        ext = bool(re.match(r'https?:', link))
+        href = link if ext else page_href(page_dir, link)
+        target = ' target="_blank" rel="noopener"' if ext else ''
+        e = html.escape
+        items.append(
+            f'<li><a class="vinyl" href="{e(href)}"{target} style="--v1:{c1};--v2:{c2}">'
+            f'<span class="vinyl-disc" aria-hidden="true"><span class="vinyl-spin"><span class="vinyl-label">'
+            f'<b>{e(name)}</b><small>ORIJIN</small></span></span></span>'
+            f'<span class="vinyl-sleeve"><img src="{base}assets/media/{cover}" alt="" loading="lazy" width="900" height="900">'
+            f'<span class="vinyl-name">{e(name)}</span><span class="vinyl-from">{e(home)}</span></span></a></li>')
+    return ('<section id="culcha-vinyls" class="culcha-vinyls" aria-labelledby="culcha-vinyl-title">'
+            f'<h2 id="culcha-vinyl-title">{html.escape(VINYL_TITLE)}</h2>'
+            f'<ul class="vinyl-row">{"".join(items)}</ul></section>')
+
+
+# New sections inserted into a page before an existing section: page folder -> [(section id, builder(page_dir))].
 # A section added by an earlier run (same id) is replaced.
 PAGE_INSERT = {
-    'festival': ('comp-l1gymia0', timeline_html),
+    'festival': [('comp-l1gymia0', lambda page_dir: timeline_html())],
+    'music': [('comp-lsy8efrc', vinyls_html)],   # where the artist photo strip was (see PAGE_REMOVE)
 }
 
 # Exact text replacements in single pages (by page folder); a pair whose old text is gone is skipped.
@@ -196,7 +229,7 @@ PAGE_TEXT = {
 }
 
 # Pages that load the painted design elements (culcha-art.css).
-ART_PAGES = ('', 'space', 'oju', 'festival')
+ART_PAGES = ('', 'space', 'oju', 'festival', 'music')
 # Brush strokes paint themselves in (culcha-art.css/js). This runs first thing in <head> so the strokes start
 # unpainted instead of flashing; without culcha-art.js (or with reduced motion) they simply stay painted.
 DRAW_HEAD = ('<script data-culcha-draw>(function(d){if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;'
@@ -209,6 +242,8 @@ PAGE_LAYERS = {
     # "Shaping CULCHA", the first section after the homepage hero: red / purple / blue brush strokes
     # in place of its background photo.
     '': {'comp-l352k1uz': '<div class="culcha-paint" aria-hidden="true"><i></i><i></i><i></i></div>'},
+    # Music page: the same strokes behind the ORIJIN text (white text that sat on a white paper texture)
+    'music': {'comp-lpasxmfo': '<div class="culcha-paint" aria-hidden="true"><i></i><i></i><i></i></div>'},
     # Vision hero: the woman being filmed (one of the two photos from the homepage VIDEO section) inside
     # one broad diagonal brush stroke on white. The sharp photo sits in the solid middle of the stroke
     # (her face and the camera stay clear of the frayed ends); a blurred copy fills the stroke's ends.
@@ -416,14 +451,14 @@ def set_images(doc, page_dir):
 
 
 def insert_sections(doc, page_dir):
-    if page_dir not in PAGE_INSERT:
-        return doc
-    before, build = PAGE_INSERT[page_dir]
-    section = build()
-    sid = re.search(r'id="([^"]+)"', section).group(1)
-    doc = remove_elements(doc, {sid: ''}, exact=True)
-    m = re.search(r'<section id="' + re.escape(before) + r'"', doc)
-    return doc[:m.start()] + section + doc[m.start():] if m else doc
+    for before, build in PAGE_INSERT.get(page_dir, []):
+        section = build(page_dir)
+        sid = re.search(r'id="([^"]+)"', section).group(1)
+        doc = remove_elements(doc, {sid: ''}, exact=True)
+        m = re.search(r'<section id="' + re.escape(before) + r'"', doc)
+        if m:
+            doc = doc[:m.start()] + section + doc[m.start():]
+    return doc
 
 
 def real_jpeg(src, page_dir):

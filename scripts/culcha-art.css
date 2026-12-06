@@ -491,36 +491,33 @@
   .tl-dot, .tl-r .tl-dot { left: 2px; right: auto; width: 38px; height: 38px; font-size: 14px; }
 }
 /* each event's dot falls in as a paint drop once the wipe reaches it (at once on the right-hand events, at the end
- * of the wipe on the left-hand ones): a teardrop speeding up as it falls, a splat that throws droplets out, a wobble
- * back into the round dot, and then the number appears */
+ * of the wipe on the left-hand ones): a short, gentle fall, a soft splat with a few faint droplets, a small settle
+ * into the round dot, and then the number fades in */
 .culcha-timeline.tl-js .tl-dot::before, .culcha-timeline.tl-js .tl-num { opacity: 0; }
-.culcha-timeline.tl-js .tl > li.tl-in .tl-dot::before { animation: tl-drop 1.1s var(--dd, .08s) both; }
-.culcha-timeline.tl-js .tl > li.tl-in .tl-dot::after { animation: tl-splash .6s ease-out calc(var(--dd, .08s) + .47s) both; }
-.culcha-timeline.tl-js .tl > li.tl-in .tl-num { animation: tl-num .4s cubic-bezier(.3, 1.4, .5, 1) calc(var(--dd, .08s) + .95s) both; }
+.culcha-timeline.tl-js .tl > li.tl-in .tl-dot::before { animation: tl-drop 1.3s var(--dd, .08s) both; }
+.culcha-timeline.tl-js .tl > li.tl-in .tl-dot::after { animation: tl-splash .7s ease-out calc(var(--dd, .08s) + .62s) both; }
+.culcha-timeline.tl-js .tl > li.tl-in .tl-num { animation: tl-num .5s ease-out calc(var(--dd, .08s) + 1.1s) both; }
 .tl-l { --dd: .42s; }
 @media (max-width: 750px) { .tl-l { --dd: .08s; } }  /* dots all sit on the left line */
-@keyframes tl-drop {
-  0%   { opacity: 0; transform: translateY(-120px) scale(.36, .66); border-radius: 50% / 72% 72% 28% 28%;
+@keyframes tl-drop {  /* gentle: a short fall, a soft splat, one small settle */
+  0%   { opacity: 0; transform: translateY(-56px) scale(.5, .78); border-radius: 50% / 66% 66% 34% 34%;
          box-shadow: 0 0 0 0 #fff, 0 0 0 -30px var(--c), 0 0 0 -30px var(--c);
-         animation-timing-function: cubic-bezier(.55, 0, .95, .55); }  /* gravity: slow start, fast finish */
-  10%  { opacity: 1; }
-  43%  { transform: translateY(0) scale(.38, .8); border-radius: 50% / 72% 72% 28% 28%;
+         animation-timing-function: cubic-bezier(.45, 0, .8, .6); }
+  30%  { opacity: 1; }
+  48%  { transform: translateY(0) scale(.62, .9); border-radius: 50% / 62% 62% 38% 38%;
          box-shadow: 0 0 0 0 #fff, 0 0 0 -30px var(--c), 0 0 0 -30px var(--c);
-         animation-timing-function: cubic-bezier(.2, .7, .4, 1); }
-  53%  { transform: scale(1.6, .4); border-radius: 50% 50% 46% 54% / 64% 60% 40% 36%; }  /* splat */
-  65%  { transform: scale(.84, 1.15); border-radius: 50%; }
-  77%  { transform: scale(1.08, .93); }
-  89%  { transform: scale(.97, 1.03); }
+         animation-timing-function: cubic-bezier(.25, .6, .4, 1); }
+  62%  { transform: scale(1.18, .8); border-radius: 50%; }   /* soft splat */
+  80%  { transform: scale(.97, 1.03); }
   100% { opacity: 1; transform: none; border-radius: var(--br); box-shadow: var(--ring); }
 }
 @keyframes tl-splash {
-  0%   { opacity: 0; transform: scale(.25); }
-  12%  { opacity: 1; }
-  65%  { opacity: 1; transform: translateY(-5px) scale(1.25); }
-  100% { opacity: 0; transform: translateY(10px) scale(1.4); }
+  0%   { opacity: 0; transform: scale(.3); }
+  20%  { opacity: .7; }
+  100% { opacity: 0; transform: translateY(4px) scale(.85); }
 }
 @keyframes tl-num {
-  from { opacity: 0; transform: scale(.4); }
+  from { opacity: 0; transform: scale(.7); }
   to   { opacity: 1; transform: none; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -536,21 +533,23 @@
  * --cd-from: where the paint starts (default left to right); --cd-t: how long; --cd-d: delay. */
 html.cd-js :is(#comp-l4kh7075, #comp-lep3b53k, #comp-lep38opl, #comp-lsqkfv6i, #comp-lewgt4wd, #comp-lndgo347, #comp-lewh1mt6,
   #comp-lxn4k5792, #comp-lxn4k55r, #comp-lis8em12, #comp-lis811nh, #comp-l1gyjpl8, #comp-lf1mpnlo, #comp-lszmcmng,
-  .culcha-timeline h2)::after,
+  .culcha-timeline h2, #comp-lszmyppq, #comp-l1gymiaq3, #comp-lxnb7sr6, #comp-lyd5nxpm, #comp-ltnfgcui, #comp-lxkxpft1,
+  #comp-lsyair3s, #comp-lsyaxf2q3, #comp-lsy8eftt, .culcha-vinyls h2)::after,
 html.cd-js :is(#comp-leku7vvo, #comp-lgtw6txl .r72D1C)::before,
 html.cd-js :is(.culcha-paint i, .culcha-brush, .culcha-brush-left) {
   clip-path: var(--cd-from, inset(-50% 100% -50% -50%));
 }
 html.cd-js :is(#comp-l4kh7075, #comp-lep3b53k, #comp-lep38opl, #comp-lsqkfv6i, #comp-lewgt4wd, #comp-lndgo347, #comp-lewh1mt6,
   #comp-lxn4k5792, #comp-lxn4k55r, #comp-lis8em12, #comp-lis811nh, #comp-l1gyjpl8, #comp-lf1mpnlo, #comp-lszmcmng,
-  .culcha-timeline h2).cd-on::after,
+  .culcha-timeline h2, #comp-lszmyppq, #comp-l1gymiaq3, #comp-lxnb7sr6, #comp-lyd5nxpm, #comp-ltnfgcui, #comp-lxkxpft1,
+  #comp-lsyair3s, #comp-lsyaxf2q3, #comp-lsy8eftt, .culcha-vinyls h2).cd-on::after,
 html.cd-js :is(#comp-leku7vvo, #comp-lgtw6txl .r72D1C).cd-on::before,
 html.cd-js :is(.culcha-paint i, .culcha-brush, .culcha-brush-left).cd-on {
   clip-path: inset(-50%);
   transition: clip-path var(--cd-t, .9s) cubic-bezier(.6, .04, .3, 1) var(--cd-d, .1s);
 }
 /* big swashes and blocks take longer; the three painted blocks follow one another */
-#comp-l4kh7075, #comp-lep3b53k, #comp-lep38opl, #comp-lxn4k55r, #comp-lgtw6txl .r72D1C, #comp-leku7vvo { --cd-t: 1.3s; }
+#comp-l4kh7075, #comp-lep3b53k, #comp-lep38opl, #comp-lxn4k55r, #comp-lgtw6txl .r72D1C, #comp-leku7vvo, #comp-lyd5nxpm { --cd-t: 1.3s; }
 #comp-lszmcmng { --cd-t: 1.6s; }
 .culcha-paint i { --cd-t: 1.1s; }
 .culcha-paint i:nth-child(2) { --cd-d: .45s; }
@@ -567,7 +566,7 @@ html.cd-js :is(.culcha-paint i, .culcha-brush, .culcha-brush-left).cd-on {
  * With .cd-js, culcha-art.js puts a live copy of the dot ornament (.culcha-drops, same box as the ::after above) in each
  * spot and hides the ::after; when it comes into view the dots fade in as they fall, splat and settle, in a random
  * order. Without the script (or with reduced motion) the plain ::after ornament shows. */
-html.cd-js :is(#comp-l352k1uz, #comp-l1gyl3fb, #comp-leku7vvo, #comp-l1gyjryt, #comp-l1gyitho)::after { background: none; }
+html.cd-js :is(#comp-l352k1uz, #comp-l1gyl3fb, #comp-leku7vvo, #comp-l1gyjryt, #comp-l1gyitho, #comp-l1gymimr, #comp-l1gyk4u0, #comp-lpasxmfo)::after { background: none; }
 .culcha-drops { background: none !important; display: block; }
 .culcha-drops svg { display: block; width: 100%; height: 100%; overflow: visible; }
 .culcha-drops .d { transform-box: fill-box; transform-origin: 50% 100%; opacity: 0; }
@@ -579,4 +578,158 @@ html.cd-js :is(#comp-l352k1uz, #comp-l1gyl3fb, #comp-leku7vvo, #comp-l1gyjryt, #
   66%  { transform: translateY(0) scale(1.5, .55); }   /* splat */
   82%  { transform: translateY(0) scale(.9, 1.12); }
   100% { opacity: 1; transform: none; }
+}
+
+/* ===== Festival and Music pages: site theme ===== */
+/* brush underlines under the titles, in the logo colours (Festival: M.A.C FEST, Significance, PRESS; Music: ORIJIN,
+ * Selector/DJ, FESTIVAL, PLAYLIST, PODCASTS, ORIJIN Artists) */
+#comp-lszmyppq::after, #comp-l1gymiaq3::after, #comp-lxnb7sr6::after,
+#comp-ltnfgcui::after, #comp-lxkxpft1::after, #comp-lsyair3s::after, #comp-lsyaxf2q3::after, #comp-lsy8eftt::after,
+.culcha-vinyls h2::after {
+  content: ""; position: absolute; pointer-events: none; z-index: 1;
+  left: 50%; bottom: -14px; width: min(var(--u, 300px), 80%); height: 20px;
+  transform: translateX(-50%) rotate(-1.5deg);
+  -webkit-mask: url(art/stroke-mask.svg) center / 100% 100% no-repeat; mask: url(art/stroke-mask.svg) center / 100% 100% no-repeat;
+  background: linear-gradient(90deg, var(--art-red), var(--art-gold));
+}
+#comp-lszmyppq::after { --u: 520px; height: 26px; bottom: -2px; background: linear-gradient(90deg, var(--art-red), var(--art-purple) 50%, var(--art-gold)); }
+#comp-l1gymiaq3::after { --u: 340px; height: 14px; bottom: -14px; background: linear-gradient(90deg, var(--art-blue), var(--art-purple)); }
+#comp-lxnb7sr6::after { --u: 420px; height: 24px; bottom: -4px; background: linear-gradient(90deg, var(--art-gold), var(--art-red)); }
+/* the promo video sits on a dry-brush swash */
+#comp-lyd5nxpm { isolation: isolate; }
+#comp-lyd5nxpm > :not([id^="bgLayers"]) { position: relative; z-index: 1; }
+#comp-lyd5nxpm::after {
+  content: ""; position: absolute; inset: -2% -3% 4% -3%; z-index: 0; pointer-events: none; opacity: .9;
+  background: linear-gradient(120deg, var(--art-purple), var(--art-red) 55%, var(--art-gold));
+  -webkit-mask: url(art/swash-mask.svg) center / 100% 100% no-repeat; mask: url(art/swash-mask.svg) center / 100% 100% no-repeat;
+}
+/* footer: beaded dot divider (Festival and Music) */
+#comp-l1gymimr, #comp-l1gyk4u0 { position: relative; }
+#comp-l1gymimr::after, #comp-l1gymimr > .culcha-drops, #comp-l1gyk4u0::after, #comp-l1gyk4u0 > .culcha-drops {
+  content: ""; position: absolute; left: 50%; top: -20px; width: 420px; height: 40px;
+  transform: translateX(-50%); background: url(art/dots.svg) center / contain no-repeat; pointer-events: none; z-index: 3;
+}
+
+/* ===== Music page: site theme ===== */
+#comp-ltnfgcui::after { --u: 300px; height: 24px; bottom: -6px; background: linear-gradient(90deg, var(--art-red), var(--art-gold)); }
+#comp-lxkxpft1::after { --u: 380px; height: 24px; bottom: -6px; background: linear-gradient(90deg, var(--art-blue), var(--art-purple)); }
+/* FESTIVAL / PLAYLIST / PODCASTS: short strokes under the left-aligned titles */
+#comp-lsyair3s::after, #comp-lsyaxf2q3::after, #comp-lsy8eftt::after { left: 0; width: 140px; height: 12px; bottom: -10px; transform: rotate(-1.5deg); }
+#comp-lsyaxf2q3::after { background: linear-gradient(90deg, var(--art-purple), var(--art-red)); }
+#comp-lsy8eftt::after { background: linear-gradient(90deg, var(--art-blue), var(--art-purple)); }
+/* ORIJIN text: on red, purple and blue paint (same layer as "Shaping CULCHA"), with the dot ornament above */
+#comp-lpasxmfo { --bg-overlay-color: #fff; }
+#bgMedia_comp-lpasxmfo { display: none; }
+#comp-lpasxmfo .culcha-paint i { top: 13%; bottom: 27%; }  /* clear of the black wave at the section's foot */
+#comp-lpasxmfo::after, #comp-lpasxmfo > .culcha-drops {
+  content: ""; position: absolute; left: 50%; top: 26px; width: 380px; height: 40px; transform: translateX(-50%);
+  background: url(art/dots.svg) center / contain no-repeat; pointer-events: none; z-index: 1;
+}
+
+/* ORIJIN artists as vinyl records: the photo is the sleeve, the record slides out of it when it comes into view
+ * (further, and spinning, on hover). Each links to the artist's page. */
+.culcha-vinyls {
+  grid-area: 4 / 1 / 5 / 2; position: relative; box-sizing: border-box; width: 100%;
+  pointer-events: auto;  /* Wix turns pointer events off on the page wrapper */
+  padding: 84px 24px 110px; background: #fff; text-align: center; overflow: hidden;
+  --w: clamp(220px, 19vw, 300px);
+}
+.culcha-vinyls h2 {
+  position: relative; display: inline-block; margin: 0 0 70px;
+  font: 700 clamp(28px, 3vw, 44px)/1.15 wfont_03c09f_8d2c0bd37bbe487c8e850c4c90b0af44, wf_8d2c0bd37bbe487c8e850c4c9, orig_cinzel_decorative_bold, serif;
+  color: #111; text-shadow: rgba(0, 0, 0, .25) 0 4px 5px;
+}
+.culcha-vinyls h2::after { --u: 380px; background: linear-gradient(90deg, var(--art-red), var(--art-purple) 50%, var(--art-blue)); }
+.vinyl-row { list-style: none; margin: 0 auto; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 56px 22px; }
+.vinyl-row li { width: calc(var(--w) * 1.42); text-align: left; }
+.vinyl { position: relative; display: block; width: var(--w); aspect-ratio: 1; color: #fff; text-decoration: none; }
+.vinyl-sleeve {
+  position: absolute; inset: 0; z-index: 1; overflow: hidden; border-radius: 3px;
+  box-shadow: 0 22px 40px -12px rgba(0, 0, 0, .45), 0 2px 6px rgba(0, 0, 0, .18);
+  transition: transform .5s cubic-bezier(.3, .7, .3, 1);
+}
+.vinyl-sleeve img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.vinyl-sleeve::before {  /* shade under the name, and the faint ring a record wears into its sleeve */
+  content: ""; position: absolute; inset: 0; z-index: 1;
+  background: radial-gradient(circle at 50% 50%, transparent 43%, rgba(255, 255, 255, .13) 44.5%, transparent 46.5%),
+    linear-gradient(transparent 52%, rgba(0, 0, 0, .72));
+}
+.vinyl-sleeve::after {  /* card edge and a little wear */
+  content: ""; position: absolute; inset: 0; z-index: 2; border-radius: inherit; pointer-events: none;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .22), inset 0 0 26px rgba(0, 0, 0, .35);
+  background: url(art/bristle-texture.svg) center / 100% 100%; mix-blend-mode: soft-light; opacity: .35;
+}
+.vinyl-name, .vinyl-from { position: absolute; left: 9%; z-index: 3; }
+.vinyl-name {
+  bottom: 15%; padding: 2px 12px 4px;
+  font: 700 clamp(22px, 2.2vw, 32px)/1.1 wfont_03c09f_8d2c0bd37bbe487c8e850c4c90b0af44, wf_8d2c0bd37bbe487c8e850c4c9, orig_cinzel_decorative_bold, serif;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, .5); isolation: isolate;
+}
+.vinyl-name::before {  /* a stroke of paint behind the name, in the record's colours */
+  content: ""; position: absolute; inset: 8% -10% 0 -6%; z-index: -1; opacity: .92;
+  background: linear-gradient(90deg, var(--v1), var(--v2));
+  -webkit-mask: url(art/paint-stroke-2-mask.svg) center / 100% 100% no-repeat; mask: url(art/paint-stroke-2-mask.svg) center / 100% 100% no-repeat;
+}
+.vinyl-from {
+  bottom: 7.5%; padding-left: 12px;
+  font: italic 400 15px/1.2 'playfair display', serif; letter-spacing: .14em; text-transform: uppercase; opacity: .92;
+}
+.vinyl-disc {
+  position: absolute; left: 4%; top: 4%; width: 92%; height: 92%; z-index: 0;
+  transform: translateX(34%); transition: transform 1.2s cubic-bezier(.3, .7, .25, 1);
+}
+.vinyl-spin {
+  position: absolute; inset: 0; border-radius: 50%;
+  background: radial-gradient(circle, transparent 0 31%, #0d0d0d 31.5% 33.5%, transparent 34%),
+    repeating-radial-gradient(circle, #121212 0 1.2px, #232323 1.6px 2.8px);
+  box-shadow: 0 14px 28px -8px rgba(0, 0, 0, .55);
+  transition: transform 1.2s cubic-bezier(.3, .7, .25, 1);
+}
+.vinyl-disc::after {  /* light catching the grooves (stays put while the record turns) */
+  content: ""; position: absolute; inset: 0; border-radius: 50%; pointer-events: none;
+  background: conic-gradient(from 20deg, transparent, rgba(255, 255, 255, .16) 7%, transparent 15%, transparent 50%,
+    rgba(255, 255, 255, .12) 57%, transparent 65%);
+}
+.vinyl-label {
+  position: absolute; inset: 33.5%; border-radius: 50%;
+  display: grid; place-content: center; gap: 2px; text-align: center; color: #fff;
+  background: radial-gradient(circle, #0d0d0d 0 5%, rgba(255, 255, 255, .25) 5.5% 7%, transparent 7.5%),
+    linear-gradient(140deg, var(--v1), var(--v2));
+}
+.vinyl-label b { font: 700 clamp(8px, .8vw, 12px)/1 'playfair display', serif; letter-spacing: .12em; text-transform: uppercase; transform: translateY(-140%); }
+.vinyl-label small { font: 400 clamp(6px, .55vw, 8px)/1 'playfair display', serif; letter-spacing: .3em; transform: translateY(160%); }
+.vinyl:hover .vinyl-disc, .vinyl:focus-visible .vinyl-disc { transform: translateX(48%); }
+.vinyl:hover .vinyl-spin, .vinyl:focus-visible .vinyl-spin { animation: vinyl-spin 2.2s linear infinite; }
+.vinyl:hover .vinyl-sleeve, .vinyl:focus-visible .vinyl-sleeve { transform: rotate(-1.5deg) translateY(-4px); }
+.vinyl:focus-visible { outline: 3px solid var(--v2); outline-offset: 6px; border-radius: 3px; }
+@keyframes vinyl-spin { to { transform: rotate(360deg); } }
+/* slide out (and turn) when the record comes into view; culcha-art.js adds .cd-on */
+html.cd-js .vinyl .vinyl-disc { transform: translateX(0); }
+html.cd-js .vinyl .vinyl-spin { transform: rotate(-200deg); }
+html.cd-js .vinyl.cd-on .vinyl-disc { transform: translateX(34%); }
+html.cd-js .vinyl.cd-on .vinyl-spin { transform: none; }
+html.cd-js .vinyl.cd-on:hover .vinyl-disc, html.cd-js .vinyl.cd-on:focus-visible .vinyl-disc { transform: translateX(48%); }
+.vinyl-row li:nth-child(2) .vinyl-disc, .vinyl-row li:nth-child(2) .vinyl-spin { transition-delay: .2s; }
+.vinyl-row li:nth-child(3) .vinyl-disc, .vinyl-row li:nth-child(3) .vinyl-spin { transition-delay: .4s; }
+.vinyl:hover .vinyl-disc, .vinyl:hover .vinyl-spin { transition-delay: 0s; }
+
+@media (max-width: 750px) {
+  #comp-lszmyppq::after { --u: 260px; height: 16px; bottom: -14px; }
+  #comp-lxnb7sr6::after { --u: 220px; height: 16px; bottom: -14px; }
+  #comp-l1gymiaq3::after { --u: 240px; height: 11px; }
+  #comp-ltnfgcui::after { --u: 200px; height: 16px; }
+  #comp-lxkxpft1::after { --u: 240px; height: 16px; }
+  #comp-lyd5nxpm::after { inset: 10% -20% 20% -20%; }
+  #comp-l1gymimr::after, #comp-l1gymimr > .culcha-drops, #comp-l1gyk4u0::after, #comp-l1gyk4u0 > .culcha-drops { width: 320px; height: 32px; top: -16px; }
+  #comp-lpasxmfo::after, #comp-lpasxmfo > .culcha-drops { top: 14px; width: 290px; height: 32px; }
+  #comp-lpasxmfo .culcha-paint i:nth-child(n) { bottom: auto; }
+  .culcha-vinyls { --w: 58vw; padding: 64px 16px 80px; }
+  .culcha-vinyls h2 { margin-bottom: 48px; }
+  .vinyl-row { gap: 44px; }
+  .vinyl-label b { font-size: 10px; }
+  .vinyl-label small { font-size: 6px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vinyl-disc, .vinyl-spin, .vinyl-sleeve { transition: none !important; }
+  .vinyl:hover .vinyl-spin { animation: none; }
 }
