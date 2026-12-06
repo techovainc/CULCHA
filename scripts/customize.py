@@ -94,6 +94,8 @@ PAGE_IMAGES = {
     '': {
         # MUSIC, first of the two photos under it: the DJ from the MUSIC page's "Selector/dj" section
         'comp-ldgjlcvc': ('media/music-dj-597.jpg', 'DJ in a patterned cap pressing headphones on, in blue light'),
+        # ...and the second: the singer from the Festival page (below the timeline, left of "Significance")
+        'comp-ldgjlcw2': ('media/music-performer-650.jpg', 'Singer on stage with a fist raised and a microphone, fireworks behind'),
         # CULCHA, the two photos under it: the two that were first under ART (face paint, calabash)
         'comp-ldhiuk7w': ('media/Face_20Paint-7d4f5af910d8.jpg', 'Woman in an orange head wrap with white dot face paint'),
         'comp-ldhiuk90': ('media/Sistars-a08a18699e5b.jpg', 'Water poured from a calabash into cupped hands'),
