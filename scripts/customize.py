@@ -50,17 +50,20 @@ PLACEHOLDER_TEMPLATE = 'space'  # page whose header, menu and footer the placeho
 PLACEHOLDER_TEXT = 'This page is coming soon. Please check back later.'
 FAVICON_SOURCE = 'M_A_C_20Logo'  # start of the logo image's file name in assets/
 
-# Hero backgrounds, by page folder ('' = homepage): the photo behind each page's first section.
+# Section background photos, by page folder ('' = homepage): each page's hero, plus the homepage MUSIC section.
 # Sized copies live in scripts/assets/<image>-<width>.jpg. focus is the point kept in view on every
 # screen size (x% y%). The guitar photo's focal point in Wix was 57% 41%. CULCHA Space uses the
 # storefront photo from the homepage's third tile (CULCHA). shade (optional) dims the photo so the
 # white page title stays readable over busy or light backgrounds (1 = unchanged).
-HEROES = {
-    '': {'section': 'comp-l4ihbx4f', 'image': 'home-hero', 'widths': (800, 1400, 2000), 'focus': '57% 41%',
-         'alt': 'Hands with silver rings resting on an acoustic guitar'},
-    'space': {'section': 'comp-l1gyjn0u', 'image': 'space-hero', 'widths': (800, 1400, 2000), 'focus': '50% 60%', 'shade': 0.55,
-              'alt': 'Storefront window reading Co-working, Co-creating, Community Space, Creative Hub, above a display of beaded jewelry'},
-}
+HEROES = [
+    {'page': '', 'section': 'comp-l4ihbx4f', 'image': 'home-hero', 'widths': (800, 1400, 2000), 'focus': '57% 41%',
+     'alt': 'Hands with silver rings resting on an acoustic guitar'},
+    # MUSIC section background: the singer silhouette from the (removed) photo pair above it.
+    {'page': '', 'section': 'comp-ldiopi02', 'image': 'music-bg', 'widths': (720, 1080), 'focus': '50% 15%',
+     'alt': 'Silhouette of a singer with a microphone against a starry sky'},
+    {'page': 'space', 'section': 'comp-l1gyjn0u', 'image': 'space-hero', 'widths': (800, 1400, 2000), 'focus': '50% 60%', 'shade': 0.55,
+     'alt': 'Storefront window reading Co-working, Co-creating, Community Space, Creative Hub, above a display of beaded jewelry'},
+]
 
 # Elements removed from every page, by the end of their id (the start differs per page).
 REMOVE_ELEMENTS = {
@@ -70,6 +73,7 @@ REMOVE_ELEMENTS = {
 # Homepage sections removed, by exact id: the Music / ART / CULCHA photo tiles after the hero.
 HOME_REMOVE = {
     'comp-lsq2kstn': 'three photo tiles after the hero (their painted blocks moved to "Shaping CULCHA")',
+    'comp-l4ih0vn7': 'sound bowl + singer photos above MUSIC (the singer is now the MUSIC background)',
 }
 
 # Homepage section that gets the red / purple / blue painted blocks (styled in culcha-art.css)
@@ -184,21 +188,24 @@ def make_placeholder(doc, page_dir):
 
 
 def set_hero(doc, page_dir):
-    hero = HEROES.get(page_dir)
-    if not hero:
-        return doc
-    m = re.search(r'<div[^>]*id="bgMedia_' + re.escape(hero['section']) + r'"', doc)
-    if not m:
-        return doc
-    img = re.compile(r'<img\b[^>]*>').search(doc, m.end())
-    name, widths = hero['image'], hero['widths']
-    base = '../' * len(page_dir.split('/')) if page_dir else ''
-    srcset = ', '.join(f'{base}assets/media/{name}-{w}.jpg {w}w' for w in widths)
-    tag = (f'<img src="{base}assets/media/{name}-{widths[len(widths) // 2]}.jpg" srcset="{srcset}" sizes="100vw" '
-           f'alt="{html.escape(hero["alt"])}" fetchpriority="high" data-culcha-hero="1" '
-           f'style="display:block;width:100%;height:100%;object-fit:cover;object-position:{hero["focus"]};'
-           + (f'filter:brightness({hero["shade"]});' if hero.get('shade') else '') + '">')
-    return doc[:img.start()] + tag + doc[img.end():]
+    for hero in HEROES:
+        if hero['page'] != page_dir:
+            continue
+        m = re.search(r'<div[^>]*id="bgMedia_' + re.escape(hero['section']) + r'"', doc)
+        if not m:
+            continue
+        img = re.compile(r'<img\b[^>]*>').search(doc, m.end())
+        name, widths = hero['image'], hero['widths']
+        base = '../' * len(page_dir.split('/')) if page_dir else ''
+        srcset = ', '.join(f'{base}assets/media/{name}-{w}.jpg {w}w' for w in widths)
+        first = hero is next(h for h in HEROES if h['page'] == page_dir)
+        tag = (f'<img src="{base}assets/media/{name}-{widths[len(widths) // 2]}.jpg" srcset="{srcset}" sizes="100vw" '
+               f'alt="{html.escape(hero["alt"])}"' + (' fetchpriority="high"' if first else ' loading="lazy"')
+               + ' data-culcha-hero="1" '
+               f'style="display:block;width:100%;height:100%;object-fit:cover;object-position:{hero["focus"]};'
+               + (f'filter:brightness({hero["shade"]});' if hero.get('shade') else '') + '">')
+        doc = doc[:img.start()] + tag + doc[img.end():]
+    return doc
 
 
 def remove_elements(doc, ids=REMOVE_ELEMENTS, exact=False):
@@ -363,7 +370,7 @@ def main():
         if name.endswith('.svg'):
             shutil.copyfile(os.path.join(here, 'art', name), os.path.join(SITE, 'assets', 'art', name))
     hero_src = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'assets')
-    for hero in HEROES.values():
+    for hero in HEROES:
         for w in hero['widths']:
             name = f"{hero['image']}-{w}.jpg"
             shutil.copyfile(os.path.join(hero_src, name), os.path.join(SITE, 'assets', 'media', name))
@@ -385,7 +392,7 @@ def main():
     css = re.sub(r'url\((art/[\w.-]+\.svg)(?:\?v=[0-9a-f]+)?\)', lambda m: f'url({m.group(1)}?v={art[m.group(1)]})', css)
     open(css_path, 'w', encoding='utf-8').write(css)
     own = [f'assets/{n}' for n in ('culcha-art.css', 'culcha-header.css', 'culcha-header.js', 'culcha-menu.js')]
-    own += [f"assets/media/{h['image']}-{w}.jpg" for h in HEROES.values() for w in h['widths']]
+    own += [f"assets/media/{h['image']}-{w}.jpg" for h in HEROES for w in h['widths']]
     versions = {o: file_version(os.path.join(SITE, o)) for o in own}
 
     for root, _, files in os.walk(SITE):

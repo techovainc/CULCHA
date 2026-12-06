@@ -10,7 +10,7 @@
 
 /* Shared mask behaviour for painted shapes */
 .culcha-paint i,
-#comp-l4ih0vn7::after, #comp-l4kh7075::after, #comp-lep3b53k::after, #comp-lep38opl::after,
+#comp-l4kh7075::after, #comp-lep3b53k::after, #comp-lep38opl::after,
 #comp-lsqkfv6i::after, #comp-lewgt4wd::after, #comp-lndgo347::after, #comp-lewh1mt6::after {
   content: "";
   position: absolute;
@@ -60,16 +60,15 @@
 }
 
 /* 4. Photo pairs: a dry-brush swash sweeping behind the photos, one colour per theme */
-#comp-l4ih0vn7, #comp-l4kh7075, #comp-lep3b53k, #comp-lep38opl { isolation: isolate; }
-#comp-l4ih0vn7 > :not([id^="bgLayers"]), #comp-l4kh7075 > :not([id^="bgLayers"]),
+#comp-l4kh7075, #comp-lep3b53k, #comp-lep38opl { isolation: isolate; }
+#comp-l4kh7075 > :not([id^="bgLayers"]),
 #comp-lep3b53k > :not([id^="bgLayers"]), #comp-lep38opl > :not([id^="bgLayers"]) { position: relative; z-index: 1; }
-#comp-l4ih0vn7::after, #comp-l4kh7075::after, #comp-lep3b53k::after, #comp-lep38opl::after {
+#comp-l4kh7075::after, #comp-lep3b53k::after, #comp-lep38opl::after {
   inset: 0;
   z-index: 0;
   opacity: .92;
   -webkit-mask-image: url(art/swash-mask.svg?v=7183a22d92); mask-image: url(art/swash-mask.svg?v=7183a22d92);
 }
-#comp-l4ih0vn7::after { background: linear-gradient(120deg, var(--art-red), var(--art-gold)); }                       /* Music */
 #comp-l4kh7075::after { background: linear-gradient(120deg, var(--art-purple), var(--art-red)); transform: scaleX(-1); } /* Art */
 #comp-lep3b53k::after { background: linear-gradient(120deg, var(--art-blue), var(--art-purple)); }                     /* Culcha */
 #comp-lep38opl::after { background: linear-gradient(120deg, var(--art-gold), var(--art-red)); transform: scaleX(-1); }  /* Video */
@@ -111,7 +110,7 @@
   .culcha-paint i:nth-child(2) { top: 35%; height: 37%; --c: var(--art-red);    transform: scaleX(-1) rotate(-1deg); }
   .culcha-paint i:nth-child(3) { top: 63%; height: 37%; --c: var(--art-blue);   transform: rotate(-0.8deg); }
   #comp-l352k1uz::after { top: 18px; width: 300px; height: 32px; }
-  #comp-l4ih0vn7::after, #comp-l4kh7075::after, #comp-lep3b53k::after, #comp-lep38opl::after {
+  #comp-l4kh7075::after, #comp-lep3b53k::after, #comp-lep38opl::after {
     -webkit-mask-image: url(art/swash-v-mask.svg?v=ab593af7eb); mask-image: url(art/swash-v-mask.svg?v=ab593af7eb);
   }
   #comp-lsqkfv6i::after, #comp-lewgt4wd::after, #comp-lndgo347::after, #comp-lewh1mt6::after { height: 16px; bottom: -12px; }
