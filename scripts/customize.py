@@ -216,13 +216,18 @@ def vinyls_html(page_dir):
 # The album files (audio, covers, lyrics) are copied from the original Wix player into scripts/assets/audio.
 PLAYERS = {
     'eznira': ('comp-lhjg58qk', 'eznira.json'),
-    'ove': ('comp-l1gyly2f', None),
+    'ove': ('comp-l1gyly2f', 'ove.json'),
 }
-PLAYER_SOON = {'ove': ('Chris Ove', 'media/vinyl-ove.jpg', 'Music coming soon.')}
+# page folder -> (name, cover, note) for a page whose album is not in yet (data file None above).
+PLAYER_SOON = {}
 
 PLAY_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5.5v13l11-6.5z"/><path class="i-pause" d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>'
 PREV_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h2.4v12H6zM9.6 12 19 18V6z"/></svg>'
 NEXT_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.6 6H18v12h-2.4zM5 6v12l9.4-6z"/></svg>'
+
+
+def link_list(links):
+    return ' '.join(f'<a href="{html.escape(l["url"])}" target="_blank" rel="noopener">{html.escape(l["name"])}</a>' for l in links)
 
 
 def player_html(page_dir):
@@ -245,8 +250,10 @@ def player_html(page_dir):
                     f'<span class="cp-n"><b>{i + 1}</b><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i></span>'
                     f'<span class="cp-t">{e(t["title"])}{bonus}</span><span class="cp-d">{mmss(t["duration"])}</span></button></li>')
         lyrics.append(f'<template class="cp-lyr">{e(t["lyrics"])}</template>')
+        # per-track streaming links (a playlist of singles) override the album's
+        lyrics.append(f'<template class="cp-lnk">{link_list(t.get("links") or d["links"])}</template>')
     first = d['tracks'][0]
-    links = ' '.join(f'<a href="{e(l["url"])}" target="_blank" rel="noopener">{e(l["name"])}</a>' for l in d['links'])
+    links = link_list(first.get('links') or d['links'])
     return (
         f'<div class="culcha-player" data-culcha-player>'
         f'<div class="cp-art"><span class="cp-disc" aria-hidden="true"><span class="cp-disc-label"></span></span>'
@@ -263,9 +270,9 @@ def player_html(page_dir):
         f'<input class="cp-seek" type="range" min="0" max="1000" value="0" step="1" aria-label="Seek">'
         f'<span class="cp-dur">{mmss(first["duration"])}</span></div></div></div>'
         f'<ol class="cp-tracks">{"".join(rows)}</ol>'
-        f'<details class="cp-lyrics"{"" if first["lyrics"] else " hidden"}><summary>Lyrics</summary><pre></pre></details>'
+        f'<details class="cp-lyrics"{"" if first["lyrics"] else " hidden"}><summary>Lyrics</summary><pre>{e(first["lyrics"])}</pre></details>'
         f'{"".join(lyrics)}'
-        f'<p class="cp-links">Listen on {links}</p>'
+        f'<p class="cp-links"{"" if links else " hidden"}>Listen on <span class="cp-lk">{links}</span></p>'
         f'<audio preload="none"></audio></div></div>')
 
 

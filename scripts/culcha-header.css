@@ -165,6 +165,8 @@ footer [id$="_r_comp-l1gy3uxk"] > div[id*="_r_comp-"]:not([id^="bgLayers_"]) { d
   border-radius: 6px; box-shadow: 0 30px 70px -30px rgba(10, 30, 60, .45);
   font-family: adobe-caslon-w01-smbd, 'playfair display', serif;
 }
+/* on the dark Chris Ove section the frosted card would read grey */
+#comp-l1gyly2f .culcha-player { background: rgba(255, 255, 255, .96); }
 .cp-art { position: relative; aspect-ratio: 1; }
 .cp-cover { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; object-fit: cover; border-radius: 3px;
   box-shadow: 0 22px 40px -14px rgba(0, 0, 0, .5); }
