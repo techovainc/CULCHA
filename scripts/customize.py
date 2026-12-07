@@ -514,8 +514,10 @@ def about_html(page_dir):
 # heading; the sound bowl as a small round accent. Replaces the Wix collage inside the section (the section itself
 # keeps its place and its gold-red swash, culcha-art.css). The collage's arch-framed SA-RA photo is now the Founder
 # photo on Who We Are (scripts/assets/about-founder.jpg).
-SPACE_INTRO = ('comp-lxn4k55r', '<em>Culcha Space</em> is a sanctuary for artists and creatives to immerse themselves in a '
-               'transformative experience, reconnecting with their artistic essence and exploring new dimensions of creativity.')
+# Written like the quote above it (lower case, no full stop, the key phrases in italics: culcha-art.css)
+SPACE_INTRO = ('comp-lxn4k55r', 'a sanctuary for artists and creatives to <em>immerse themselves</em> in a transformative '
+               'experience, <em>reconnecting with their artistic essence</em> and <em>exploring new dimensions of '
+               'creativity</em>')
 
 
 def space_intro(doc, page_dir):

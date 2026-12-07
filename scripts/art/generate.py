@@ -76,6 +76,19 @@ def swash(name, w, h, angle, length, thick, wave, seed):
     write(name, body, w, h)
 
 
+def swash_off(name, w, h, angle, thick, wave, seed, start=(0.06, 0.86)):
+    """One sweeping stroke that lands with a tapered brush start inside the box and runs out through its right edge
+    (meant to sit flush with, or past, the page edge, so the stroke runs off the page instead of ending in a cut)."""
+    rng = random.Random(seed)
+    sx, sy = start[0] * w, start[1] * h
+    a = math.radians(angle)
+    length = (w - sx) / math.cos(a) * 1.6  # long enough that its far (tapered) end lies well outside the box
+    shape = stroke_shape(rng, length, thick, y0=0, wave=wave, waves=0.6, taper=0.14, steps=160)
+    body = brush_filter('f', streak_freq='0.0015 0.08', edge=18, dry=0.2, seed=seed) + \
+        f'<g transform="translate({sx:.1f} {sy:.1f}) rotate({angle})"><polygon points="{pts(shape)}" fill="#000" filter="url(#f)"/></g>'
+    write(name, body, w, h)
+
+
 def bristle_bundle(rng, x0, reach, w, cy, thick, tilt=0.0, bow=0.0, density=2.6, ragged=0.0, start=0.0, corner=0.0):
     """Polygons for one brush stroke made of bristle marks: they land together at x0 (rounded) and
     run out around reach, some ending early, some trailing towards w (dry brush).
@@ -276,6 +289,9 @@ if __name__ == '__main__':
     broad_stroke('broad-stroke-lm-mask.svg', 400, 480, seed=87, thick=420, angle=-6, core=0.86, mirror=False, start=0.08, corner=0.16, ragged=0.6, reach=0.96)
     swash('swash-mask.svg', 1440, 1024, angle=-24, length=1750, thick=300, wave=40, seed=13)
     swash('swash-v-mask.svg', 390, 1300, angle=-72, length=1500, thick=250, wave=26, seed=17)
+    # CULCHA Space, the sanctuary section: the swash behind the photos, landing lower left and running off the page
+    swash_off('swash-off-mask.svg', 1000, 700, angle=-24, thick=230, wave=22, seed=13)
+    swash_off('swash-v-off-mask.svg', 390, 1000, angle=-62, thick=190, wave=14, seed=17, start=(0.08, 0.9))
     torn_edge()
     dots()
     timeline_line()
