@@ -117,6 +117,10 @@ PAGE_REMOVE = {
         'comp-lpasp2bd': 'Selector/DJ section',
         'comp-lswx44eu': 'artist photo strip (EZNIRA, ASHA, Chris Ove): now vinyl records, see VINYLS',
     },
+    'space': {
+        'comp-linn2gjs': 'Creative Awakening section',
+        'comp-linms1ac': '1-on-1 Coaching section',
+    },
     'about': {
         'comp-l1gymvff': 'hero ("Where It All Started" on the market video): rebuilt in ABOUT, see about_html',
         'comp-lya5yyhx': 'intro (Music Art & Culture Foundation...): rebuilt in ABOUT',

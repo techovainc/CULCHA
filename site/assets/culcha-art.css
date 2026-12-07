@@ -96,7 +96,7 @@
 }
 
 /* ===== CULCHA Space page ===== */
-#comp-lis8em12::after, #comp-lis811nh::after, #comp-l1gyjpl8::after, #comp-lxn4k5792::after,
+#comp-l1gyjpl8::after, #comp-lxn4k5792::after,
 #comp-leku7vvo::before, #comp-lxn4k55r::after {
   content: "";
   position: absolute;
@@ -156,15 +156,13 @@
 }
 
 /* 3. Section titles: hand-painted brush underlines */
-#comp-lis8em12::after, #comp-lis811nh::after, #comp-l1gyjpl8::after {
+#comp-l1gyjpl8::after {
   left: 50%; bottom: -14px;
   width: min(var(--u, 300px), 80%); height: 22px;
   transform: translateX(-50%) rotate(-1.5deg);
   -webkit-mask-image: url(art/stroke-mask.svg?v=431e7d983f); mask-image: url(art/stroke-mask.svg?v=431e7d983f);
   z-index: 1;
 }
-#comp-lis8em12::after { --u: 380px; background: linear-gradient(90deg, var(--art-red), var(--art-gold)); }    /* 1-on-1 Coaching */
-#comp-lis811nh::after { --u: 440px; background: linear-gradient(90deg, var(--art-purple), var(--art-red)); }  /* Creative Awakening */
 #comp-l1gyjpl8::after { --u: 420px; background: linear-gradient(90deg, var(--art-gold), var(--art-red)); }    /* Book a Consultation */
 
 
@@ -176,9 +174,7 @@
     left: 0; right: 0; top: 44%; bottom: 0;
     -webkit-mask-image: url(art/swash-v-mask.svg?v=ab593af7eb); mask-image: url(art/swash-v-mask.svg?v=ab593af7eb);
   }
-  #comp-lis8em12::after, #comp-lis811nh::after, #comp-l1gyjpl8::after { height: 15px; bottom: -10px; }
-  #comp-lis8em12::after { --u: 250px; }
-  #comp-lis811nh::after { --u: 260px; }
+  #comp-l1gyjpl8::after { height: 15px; bottom: -10px; }
   #comp-l1gyjpl8::after { --u: 270px; }
 }
 
@@ -661,7 +657,7 @@
  * (not with reduced motion); culcha-art.js adds .cd-on to the stroke, or to the element that carries it.
  * --cd-from: where the paint starts (default left to right); --cd-t: how long; --cd-d: delay. */
 html.cd-js :is(#comp-l4kh7075, #comp-lep3b53k, #comp-lep38opl, #comp-lsqkfv6i, #comp-lewgt4wd, #comp-lndgo347, #comp-lewh1mt6,
-  #comp-lxn4k5792, #comp-lxn4k55r, #comp-lis8em12, #comp-lis811nh, #comp-l1gyjpl8, #comp-lf1mpnlo, #comp-lszmcmng,
+  #comp-lxn4k5792, #comp-lxn4k55r, #comp-l1gyjpl8, #comp-lf1mpnlo, #comp-lszmcmng,
   .culcha-timeline h2, #comp-lszmyppq, #comp-l1gymiaq3, #comp-lxnb7sr6, #comp-lyd5nxpm, #comp-ltnfgcui, #comp-lxkxpft1,
   #comp-lsyair3s, #comp-lsyaxf2q3, #comp-lsy8eftt, .culcha-vinyls h2, .culcha-podcast h1, .culcha-vpage h1, .vp-list-title, .culcha-about h1, .ab-text h2, .ab-programs h2)::after,
 html.cd-js :is(#comp-leku7vvo, #comp-lgtw6txl .r72D1C)::before,
@@ -669,7 +665,7 @@ html.cd-js :is(.culcha-paint i, .culcha-brush, .culcha-brush-left) {
   clip-path: var(--cd-from, inset(-50% 100% -50% -50%));
 }
 html.cd-js :is(#comp-l4kh7075, #comp-lep3b53k, #comp-lep38opl, #comp-lsqkfv6i, #comp-lewgt4wd, #comp-lndgo347, #comp-lewh1mt6,
-  #comp-lxn4k5792, #comp-lxn4k55r, #comp-lis8em12, #comp-lis811nh, #comp-l1gyjpl8, #comp-lf1mpnlo, #comp-lszmcmng,
+  #comp-lxn4k5792, #comp-lxn4k55r, #comp-l1gyjpl8, #comp-lf1mpnlo, #comp-lszmcmng,
   .culcha-timeline h2, #comp-lszmyppq, #comp-l1gymiaq3, #comp-lxnb7sr6, #comp-lyd5nxpm, #comp-ltnfgcui, #comp-lxkxpft1,
   #comp-lsyair3s, #comp-lsyaxf2q3, #comp-lsy8eftt, .culcha-vinyls h2, .culcha-podcast h1, .culcha-vpage h1, .vp-list-title, .culcha-about h1, .ab-text h2, .ab-programs h2).cd-on::after,
 html.cd-js :is(#comp-leku7vvo, #comp-lgtw6txl .r72D1C).cd-on::before,
