@@ -128,6 +128,12 @@ PAGE_REMOVE = {
         'comp-linms1ac': '1-on-1 Coaching section',
         'comp-l6fhms7x': 'Consult button (last section)',
     },
+    'donate': {   # rebuilt in GIVE_*, see give_html
+        'comp-l6bdrdsw': 'CULCHA Compassion / Planned Gifts / Charitable Bequests',
+        'comp-l6beve5f': 'Donate Auto & Goods / Employer Matching Gift / Life Insurance',
+        'comp-l6bfg2kx': 'For Our Community / Retirement Plan / Other Ways to Give',
+        'comp-lgzdieap': 'Cash App QR code',
+    },
     'about': {
         'comp-l1gymvff': 'hero ("Where It All Started" on the market video): rebuilt in ABOUT, see about_html',
         'comp-lya5yyhx': 'intro (Music Art & Culture Foundation...): rebuilt in ABOUT',
@@ -364,6 +370,7 @@ PAGE_INSERT = {
     'podcast': [(':start', lambda page_dir: podcast_html(page_dir))],   # ':start' = first section of the page
     'video': [(':start', lambda page_dir: video_html(page_dir))],
     'about': [(':start', lambda page_dir: about_html(page_dir))],
+    'donate': [(':start', lambda page_dir: give_html(page_dir))],
 }
 
 
@@ -520,6 +527,105 @@ def about_html(page_dir):
         f'<div class="ab-programs-text"><h2>{ph}</h2><p>{ptext}</p></div></div></section>')
 
 
+# Contribute page (/donate): rebuilt in the Who We Are style (.culcha-about / .ab-* in culcha-art.css, plus .gv-*) from
+# the page's own words and photos (sharper copies of the Wix originals in scripts/assets/give-*.jpg). Light grammar fixes.
+GIVE_MAIL = 'mailto:Support@Culcha.org?subject=A%20Gift%20of%20Giving'
+GIVE_LIST = 'https://d72a4ea2-b888-4adb-b2a9-f8b9878f7f87.filesusr.com/ugd/118bc9_d68972d289eb4441b5fb994245e2cf2e.pdf'
+GIVE_HERO = ('give-hero.jpg', 'Three girls walking together, one carrying a bundle of wood on her shoulder')
+GIVE_INTRO = ('Whether it is through monetary contributions or donations in kind, time or expertise, <strong>CULCHA '
+              'Foundation</strong> offers a variety of opportunities for you to extend your support. Contributions can be '
+              'made directly to specific CULCHA projects of your choice or to the general fund of the Foundation that '
+              'supports a host of activities.')
+GIVE_INTRO2 = ('<em>As we receive, we share. Compassion guides our spirit.</em> Annually, through our giving initiative, '
+               '<strong>CULCHA Compassion</strong>, individuals commencing projects that are impactful to the community and '
+               'transcend the human experience of others receive a grant from donations or proceeds raised by CULCHA '
+               'Foundation for that fiscal year.')
+GIVE_ROWS = [
+    ('planned', 'Planned Gifts', None, [
+        'Often contributors don’t realize all the benefits that planned giving can bring to an individual and the foundation '
+        'they support. You can leave a legacy by ensuring that CULCHA’s mission to transcend human experience through our '
+        'rites of passage continues beyond your lifetime.',
+        'Planned giving involves providing for a future gift to foundations through your financial and estate plans, while '
+        'gaining several tax benefits. Options include contributing through your will, a charitable trust, an insurance '
+        'policy or a retirement plan. You should always consult your financial, tax and legal professionals for guidance '
+        'on your individual financial situation before making such a contribution.'],
+     'give-planned.jpg', 'A woman in a long purple dress walking hand in hand with a girl in white down a street'),
+    ('bequests', 'Charitable Bequests', None, [
+        'A charitable bequest is a gift of property or a sum of money given through your will. Charitable gifts made '
+        'through your will are 100 percent deductible for estate tax purposes. Bequests may be written as a percentage, '
+        'residual, or specific monetary amount.'],
+     'give-bequests.jpg', 'A woman in red smiling beside a carved clay vase with a face on it'),
+    ('insurance', 'Life Insurance', 'Top Choice', [
+        'Gifts of life insurance are an excellent way to support CULCHA. You may name CULCHA as the owner and beneficiary '
+        'of an existing life insurance policy that may no longer be needed for its intended purpose.',
+        'You can take an immediate federal tax deduction for the approximate cash value of the donated policy. CULCHA will '
+        'immediately begin to receive the dividends from the policy, and will ultimately receive the insurance proceeds '
+        'as well.'],
+     'give-insurance.jpg', 'Carved wooden figures in warm light'),
+    ('retirement', 'Retirement Plan', None, [
+        'You may name CULCHA Foundation as beneficiary of all, or a portion, of your retirement account assets, such as '
+        'your IRA, 401(k), 403(b), Keogh, or other qualified plan.'],
+     'give-retirement.jpg', 'A small carved figure resting on rows of colourful beadwork'),
+    ('auto', 'Donate Auto &amp; Goods', None, [
+        'You can donate an automobile, gadgets or any refurbished goods in good condition that you no longer need. They '
+        'gain a new life and are of great benefit to CULCHA Foundation, and you can enjoy the tax benefits.'],
+     'give-auto.jpg', 'A silver SUV plugged into a wall charger'),
+    ('other', 'Other Ways to Give', None, [
+        'Your continued support is the pathway to realize harmony through individual transformation. We would like to make '
+        'it easy for you to contribute in whatever way is most convenient for you.',
+        'Email: send us a detailed email with your desired donation, being sure to include check or credit card '
+        'information. Our system is secured and authorized to manage all donation processes.',
+        f'For all donation related questions, please email <a href="{GIVE_MAIL}">Support@Culcha.org</a>.'],
+     'give-other.jpg', 'Cowrie shells woven together on black cord'),
+]
+GIVE_MATCH = ('Employer Matching Gift', 'Many companies offer matching gift programs that will double, even triple, a '
+              'donation’s value. Check with your company to see if they will match your donation to CULCHA Foundation.')
+GIVE_COMMUNITY = ('For Our Community',
+                  'Music Art &amp; Culture Foundation<br>16192 Coastal Highway<br>Lewes, DE 19975<br>USA',
+                  'CULCHA Foundation is a 501(c)(3) tax-exempt (not-for-profit), volunteer-based organization. CULCHA '
+                  'Foundation’s tax identification number is 47-5468779. If you are interested in making a planned gift or '
+                  f'would like to discuss it further, please contact <a href="{GIVE_MAIL}">Support@Culcha.org</a>.')
+
+
+def give_html(page_dir):
+    base = '../' * len(page_dir.split('/')) if page_dir else ''
+    media = lambda n: f'{base}assets/media/{n}'
+    sizes = lambda n: Image.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'assets', n)).size
+    rows = ''
+    for i, (key, head, tag, paras, photo, alt) in enumerate(GIVE_ROWS):
+        w, h = sizes(photo)
+        links = ''
+        if key in ('auto', 'other'):
+            links = f'<a class="ab-btn" href="{GIVE_LIST}" target="_blank" rel="noopener">View Donation List</a>'
+        rows += (f'<article class="ab-row gv-{key}' + (' ab-flip' if i % 2 == 0 else '') + f'" aria-labelledby="gv-{key}">'
+                 f'<figure class="ab-photo"><div class="culcha-paint" aria-hidden="true"><i></i></div>'
+                 f'<img src="{media(photo)}" alt="{html.escape(alt)}" width="{w}" height="{h}" loading="lazy">'
+                 + (f'<figcaption class="gv-tag">{tag}</figcaption>' if tag else '') + '</figure>'
+                 f'<div class="ab-text"><p class="ab-num">{i + 1:02d}</p><h2 id="gv-{key}">{head}</h2>'
+                 + ''.join(f'<p>{p}</p>' for p in paras) + links + '</div></article>')
+    hero, halt = GIVE_HERO
+    mh, mtext = GIVE_MATCH
+    ch, caddr, ctext = GIVE_COMMUNITY
+    qw, qh = sizes('give-cashapp.jpg')
+    return (
+        '<section id="culcha-give" class="culcha-about culcha-give" aria-labelledby="culcha-give-title">'
+        f'<div class="ab-hero"><img class="ab-hero-bg" src="{media(hero)}" alt="{html.escape(halt)}" fetchpriority="high">'
+        '<div class="ab-hero-text"><p class="ab-kicker">Contribute</p><h1 id="culcha-give-title">CULCHA Compassion</h1></div>'
+        '<span class="ab-edge" aria-hidden="true"></span></div>'
+        '<div class="ab-intro"><div class="culcha-paint" aria-hidden="true"><i></i><i></i><i></i></div>'
+        f'<img class="ab-mark" src="{base}{FOOTER_LOGO}" alt="" width="200" height="200">'
+        f'<p class="ab-kicker2">Ways to Give</p><p class="ab-lead">{GIVE_INTRO}</p><p class="gv-lead2">{GIVE_INTRO2}</p></div>'
+        f'<div class="ab-rows">{rows}</div>'
+        '<div class="gv-give"><div class="culcha-paint" aria-hidden="true"><i></i><i></i><i></i></div>'
+        '<div class="gv-give-in">'
+        f'<figure class="gv-cash"><img src="{media("give-cashapp.jpg")}" alt="Cash App QR code: scan to pay $CulchaCash, '
+        f'CULCHA Foundation" width="{qw}" height="{qh}" loading="lazy"></figure>'
+        f'<div class="gv-give-text"><h2>{ch}</h2><p class="gv-addr">{caddr}</p><p>{ctext}</p>'
+        f'<a class="ab-btn" href="{GIVE_MAIL}">Contribute</a>'
+        f'<div class="gv-match"><h3>{mh}</h3><p>{mtext}</p></div></div>'
+        '</div></div></section>')
+
+
 # CULCHA Space, third section: the gathering (the group around the guitarist) beside the space's description, no
 # heading; the sound bowl as a small round accent. Replaces the Wix collage inside the section (the section itself
 # keeps its place and its gold-red swash, culcha-art.css). The collage's arch-framed SA-RA photo is now the Founder
@@ -595,7 +701,7 @@ PAGE_TEXT = {
 }
 
 # Pages that load the painted design elements (culcha-art.css).
-ART_PAGES = ('', 'space', 'video', 'about', 'festival', 'music', 'eznira', 'ove', 'asha', 'podcast', 'volunteer')
+ART_PAGES = ('', 'space', 'video', 'about', 'festival', 'music', 'eznira', 'ove', 'asha', 'podcast', 'volunteer', 'donate')
 # Brush strokes paint themselves in (culcha-art.css/js). This runs first thing in <head> so the strokes start
 # unpainted instead of flashing; without culcha-art.js (or with reduced motion) they simply stay painted.
 # Every page: words and headlines fade in as they come into view (culcha-header.css/js). This runs first thing in

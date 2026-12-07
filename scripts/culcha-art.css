@@ -182,6 +182,78 @@
   #comp-l1gyjpl8::after { --u: 210px; }
 }
 
+/* ===== Contribute page (/donate) =====
+ * One section built by give_html() in customize.py, in the Who We Are style (.culcha-about / .ab-* above): a photo
+ * hero, the introduction on soft paint, the ways to give as numbered photo + text rows on strokes of paint, then the
+ * Give panel (Cash App code, the foundation's details, Contribute, Employer Matching Gift) on paint. */
+.culcha-give .ab-hero-bg { object-position: 50% 35%; }
+.gv-lead2 {
+  position: relative; z-index: 2; max-width: 820px; margin: 34px auto 0;
+  font-size: clamp(18px, 1.5vw, 21px); line-height: 1.75; color: #333;
+}
+.gv-lead2 em { font-family: 'playfair display', serif; font-style: italic; color: #8F1FD0; }
+.culcha-give .ab-text a:not(.ab-btn), .gv-give-text a:not(.ab-btn) { color: #8F1FD0; text-decoration: underline; text-underline-offset: 3px; }
+.culcha-give .ab-btn { margin-right: 12px; }
+.gv-tag {
+  position: absolute; z-index: 2; top: -14px; right: 6%; margin: 0; padding: 8px 18px; border-radius: 30px;
+  background: #E8BE4D; color: #111; font: 700 13px/1 'playfair display', serif; letter-spacing: .2em; text-transform: uppercase;
+  box-shadow: 0 8px 18px -8px rgba(0, 0, 0, .5);
+}
+/* each row's paint and underline in its own colour */
+.gv-planned .culcha-paint i    { --c: var(--art-gold); --m: url(art/paint-stroke-2-mask.svg); }
+.gv-bequests .culcha-paint i   { --c: var(--art-red); }
+.gv-insurance .culcha-paint i  { --c: var(--art-purple); --m: url(art/paint-stroke-2-mask.svg); }
+.gv-retirement .culcha-paint i { --c: var(--art-blue); --m: url(art/paint-stroke-3-mask.svg); }
+.gv-auto .culcha-paint i       { --c: var(--art-gold); }
+.gv-other .culcha-paint i      { --c: var(--art-red); --m: url(art/paint-stroke-2-mask.svg); }
+.gv-planned h2::after    { background: linear-gradient(90deg, var(--art-gold), var(--art-red)); }
+.gv-bequests h2::after   { background: linear-gradient(90deg, var(--art-red), var(--art-purple)); }
+.gv-insurance h2::after  { background: linear-gradient(90deg, var(--art-purple), var(--art-blue)); }
+.gv-retirement h2::after { background: linear-gradient(90deg, var(--art-blue), var(--art-purple)); }
+.gv-auto h2::after       { background: linear-gradient(90deg, var(--art-gold), var(--art-red)); }
+.gv-other h2::after      { background: linear-gradient(90deg, var(--art-red), var(--art-gold)); }
+/* the Give panel */
+.gv-give { position: relative; padding: 90px 32px 120px; overflow: hidden; }
+.gv-give .culcha-paint { z-index: 0; opacity: .16; }
+.gv-give .culcha-paint i { top: 8%; bottom: 8%; width: 42%; }
+.gv-give .culcha-paint i:nth-child(1) { left: 2%; }
+.gv-give .culcha-paint i:nth-child(2) { left: 29%; }
+.gv-give .culcha-paint i:nth-child(3) { left: 56%; }
+.gv-give-in {
+  position: relative; z-index: 1; max-width: 1100px; margin: 0 auto;
+  display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(40px, 6vw, 90px); align-items: center;
+}
+.gv-cash { margin: 0; }
+.gv-cash img {
+  display: block; width: 100%; max-width: 380px; height: auto; margin: 0 auto; border-radius: 22px; background: #fff;
+  box-shadow: 0 30px 50px -22px rgba(0, 0, 0, .45), 0 2px 8px rgba(0, 0, 0, .12);
+}
+.gv-give-text h2 {
+  position: relative; display: inline-block; margin: 0 0 40px; font-size: clamp(34px, 3.6vw, 54px); line-height: 1.1;
+  color: #111; text-shadow: rgba(0, 0, 0, .22) 0 4px 5px;
+}
+.gv-give-text h2::after {
+  content: ""; position: absolute; left: -3%; width: 106%; bottom: -18px; height: 18px; pointer-events: none; transform: rotate(-1.5deg);
+  background: linear-gradient(90deg, var(--art-red), var(--art-purple) 50%, var(--art-blue));
+  -webkit-mask: url(art/stroke-mask.svg) center / 100% 100% no-repeat; mask: url(art/stroke-mask.svg) center / 100% 100% no-repeat;
+}
+.gv-give-text p { margin: 0 0 18px; font-size: 19px; line-height: 1.7; color: #262626; }
+.gv-give-text .gv-addr { font: italic 400 20px/1.6 'playfair display', serif; color: #111; }
+.gv-match { margin-top: 42px; padding: 26px 30px; border-left: 4px solid #E8BE4D; background: rgba(255, 255, 255, .8); border-radius: 0 10px 10px 0; }
+.gv-match h3 { margin: 0 0 10px; font: italic 700 24px/1.3 'playfair display', serif; color: #8F1FD0; }
+.gv-match p { margin: 0; font-size: 18px; }
+@media (max-width: 900px) {
+  .gv-give-in { grid-template-columns: 1fr; }
+}
+@media (max-width: 750px) {
+  .gv-lead2 { font-size: 17px; }
+  .gv-give { padding: 64px 20px 80px; }
+  .gv-give-text p { font-size: 17px; }
+  .gv-cash img { max-width: 300px; }
+  .gv-match { padding: 22px 20px; }
+  .culcha-give .ab-photo img { width: 86%; margin: 0 auto; }
+}
+
 /* ===== Volunteer page =====
  * The hero gets the torn-paper paint edge; the section under it is rebuilt by volunteer_section() in customize.py in
  * the Who We Are style (.culcha-about / .ab-* below): the title on soft paint, then Skill-based Volunteers as a photo +
@@ -699,7 +771,7 @@
 html.cd-js :is(#comp-l4kh7075, #comp-lep3b53k, #comp-lep38opl, #comp-lsqkfv6i, #comp-lewgt4wd, #comp-lndgo347, #comp-lewh1mt6,
   #comp-l1gyjn2k, #comp-lxn4k55r, #comp-l1gyjpl8, #comp-lf1mpnlo, #comp-lszmcmng,
   .culcha-timeline h2, #comp-lszmyppq, #comp-l1gymiaq3, #comp-lxnb7sr6, #comp-lyd5nxpm, #comp-ltnfgcui, #comp-lxkxpft1,
-  #comp-lsyair3s, #comp-lsyaxf2q3, #comp-lsy8eftt, .culcha-vinyls h2, .culcha-podcast h1, .culcha-vpage h1, .vp-list-title, .culcha-about h1, .ab-text h2, .ab-programs h2, .vo-head h2)::after,
+  #comp-lsyair3s, #comp-lsyaxf2q3, #comp-lsy8eftt, .culcha-vinyls h2, .culcha-podcast h1, .culcha-vpage h1, .vp-list-title, .culcha-about h1, .ab-text h2, .ab-programs h2, .vo-head h2, .gv-give-text h2)::after,
 html.cd-js :is(#comp-lgtw6txl .r72D1C)::before,
 html.cd-js :is(.culcha-paint i, .culcha-brush, .culcha-brush-left) {
   clip-path: var(--cd-from, inset(-50% 100% -50% -50%));
@@ -707,7 +779,7 @@ html.cd-js :is(.culcha-paint i, .culcha-brush, .culcha-brush-left) {
 html.cd-js :is(#comp-l4kh7075, #comp-lep3b53k, #comp-lep38opl, #comp-lsqkfv6i, #comp-lewgt4wd, #comp-lndgo347, #comp-lewh1mt6,
   #comp-l1gyjn2k, #comp-lxn4k55r, #comp-l1gyjpl8, #comp-lf1mpnlo, #comp-lszmcmng,
   .culcha-timeline h2, #comp-lszmyppq, #comp-l1gymiaq3, #comp-lxnb7sr6, #comp-lyd5nxpm, #comp-ltnfgcui, #comp-lxkxpft1,
-  #comp-lsyair3s, #comp-lsyaxf2q3, #comp-lsy8eftt, .culcha-vinyls h2, .culcha-podcast h1, .culcha-vpage h1, .vp-list-title, .culcha-about h1, .ab-text h2, .ab-programs h2, .vo-head h2).cd-on::after,
+  #comp-lsyair3s, #comp-lsyaxf2q3, #comp-lsy8eftt, .culcha-vinyls h2, .culcha-podcast h1, .culcha-vpage h1, .vp-list-title, .culcha-about h1, .ab-text h2, .ab-programs h2, .vo-head h2, .gv-give-text h2).cd-on::after,
 html.cd-js :is(#comp-lgtw6txl .r72D1C).cd-on::before,
 html.cd-js :is(.culcha-paint i, .culcha-brush, .culcha-brush-left).cd-on {
   clip-path: inset(-50%);
