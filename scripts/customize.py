@@ -442,7 +442,7 @@ ABOUT_ROWS = [
         'became more than just a celebration for me; they became an opportunity to share joy by giving gifts and providing '
         'meals for the children in the community and at the local orphanage.',
         'Rather than shying away from or stigmatizing integral practices of my <em>culcha</em>*, I embrace and enrich them.'],
-     'about-founder.jpg', 'SA-RA seated in meditation in white robes and a violet head wrap; as seen on FOX, CBS and NBC',
+     'about-founder.jpg', 'SA-RA in white robes, a white head wrap and a beaded necklace, standing on a sunlit road',
      ('sa-ra', 'Read More')),
     ('mission', 'Mission', [
         "Inspired to create a culture of giving within the community, CULCHA Foundation's mission is to harness the power "
@@ -500,6 +500,34 @@ def about_html(page_dir):
         f'<div class="ab-rows">{rows}</div>'
         f'<div class="ab-programs"><img src="{media(pphoto)}" alt="{html.escape(palt)}" width="1920" height="1080" loading="lazy">'
         f'<div class="ab-programs-text"><h2>{ph}</h2><p>{ptext}</p></div></div></section>')
+
+
+# CULCHA Space, third section: the gathering (the group around the guitarist) beside the space's description, no
+# heading; the sound bowl as a small round accent. Replaces the Wix collage inside the section (the section itself
+# keeps its place and its gold-red swash, culcha-art.css). The collage's arch-framed SA-RA photo is now the Founder
+# photo on Who We Are (scripts/assets/about-founder.jpg).
+SPACE_INTRO = ('comp-lxn4k55r', '<em>Culcha Space</em> is a sanctuary for artists and creatives to immerse themselves in a '
+               'transformative experience, reconnecting with their artistic essence and exploring new dimensions of creativity.')
+
+
+def space_intro(doc, page_dir):
+    if page_dir != 'space':
+        return doc
+    sid, text = SPACE_INTRO
+    k = doc.find(f'<section id="{sid}"')
+    if k < 0:
+        return doc
+    end = doc.find('</section>', k)
+    a = min(i for i in (doc.find('<div data-testid="responsive-container-content"', k, end),
+                        doc.find('<div class="sp-gather"', k, end)) if i >= 0)
+    w, h = Image.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'assets', 'space-gathering.jpg')).size
+    new = ('<div class="sp-gather"><div class="sp-text"><p>' + text + '</p></div>'
+           '<figure class="sp-photos"><img class="sp-main" src="../assets/media/space-gathering.jpg" '
+           f'alt="Seen from above: a musician in white playing guitar for two men in suits, among plants and a painted canvas" '
+           f'width="{w}" height="{h}" loading="lazy">'
+           '<img class="sp-bowl" src="../assets/media/Sound_20Bowl_JPG-33d9b8f7cfa6.jpg" alt="A singing bowl on a garden bench" '
+           'width="446" height="262" loading="lazy"></figure></div>')
+    return doc[:a] + new + doc[end:]
 
 
 # Exact text replacements in single pages (by page folder); a pair whose old text is gone is skipped.
@@ -1079,6 +1107,7 @@ def main():
         doc = native_videos(doc, page_dir)
         doc = insert_player(doc, page_dir)
         doc = insert_bio(doc, page_dir)
+        doc = space_intro(doc, page_dir)
         for a, b in PAGE_TEXT.get(page_dir, []):
             doc = doc.replace(a, b)
         if '<header' in doc and 'culcha-header.css' not in doc:

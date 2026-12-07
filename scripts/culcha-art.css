@@ -117,15 +117,7 @@
   z-index: 3;
 }
 
-/* 2. "Culcha Space" intro: brush underline under the title, swash behind the photo collage */
-#comp-lxn4k5792::after {
-  left: 0; bottom: -10px;
-  width: 240px; height: 18px;
-  transform: rotate(-1.5deg);
-  background: linear-gradient(90deg, var(--art-blue), var(--art-purple));
-  -webkit-mask-image: url(art/stroke-mask.svg); mask-image: url(art/stroke-mask.svg);
-  z-index: 1;
-}
+/* 2. "Culcha Space" intro: a swash behind the gathering photo */
 #comp-lxn4k55r { isolation: isolate; }
 #comp-lxn4k55r > :not([id^="bgLayers"]) { position: relative; z-index: 1; }
 #comp-lxn4k55r::after {
@@ -134,6 +126,33 @@
   background: linear-gradient(120deg, var(--art-gold), var(--art-red));
   -webkit-mask-image: url(art/swash-mask.svg); mask-image: url(art/swash-mask.svg);
   z-index: 0;
+}
+
+/* the section's own content (customize.py space_intro): the description beside the gathering photo, the sound bowl
+ * as a round accent over the photo's corner, all on the swash */
+.sp-gather {
+  position: relative; z-index: 1; box-sizing: border-box; width: 100%; max-width: 1240px; margin: 0 auto;
+  display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(40px, 6vw, 90px); align-items: center;
+  padding: 110px 32px 120px; pointer-events: auto;
+}
+.sp-text p {
+  margin: 0; font: 400 clamp(22px, 2vw, 30px)/1.6 'playfair display', serif; color: #1a1a1a;
+}
+.sp-text em { color: #8F1FD0; }
+.sp-photos { position: relative; margin: 0; }
+.sp-main {
+  display: block; width: 100%; height: auto; border-radius: 6px;
+  box-shadow: 0 30px 50px -22px rgba(0, 0, 0, .55), 0 2px 8px rgba(0, 0, 0, .15);
+}
+.sp-bowl {
+  position: absolute; left: -9%; bottom: -12%; width: 34%; aspect-ratio: 1; height: auto; object-fit: cover; border-radius: 50%;
+  border: 6px solid #fff; box-shadow: 0 18px 34px -12px rgba(0, 0, 0, .5);
+}
+@media (max-width: 900px) {
+  .sp-gather { grid-template-columns: 1fr; gap: 44px; padding: 72px 22px 96px; }
+  .sp-text p { font-size: 21px; text-align: center; }
+  .sp-photos { width: 92%; margin: 0 auto 0 8%; }
+  .sp-bowl { left: -8%; width: 36%; }
 }
 
 /* 3. Section titles: hand-painted brush underlines */
@@ -391,7 +410,7 @@
   box-shadow: 0 30px 50px -22px rgba(0, 0, 0, .5), 0 2px 8px rgba(0, 0, 0, .15);
 }
 .ab-activities .ab-photo img { width: 78%; margin: 0 auto; }
-.ab-founder .ab-photo img { width: 88%; margin: 0 auto; }
+.ab-founder .ab-photo img { width: 72%; margin: 0 auto; }
 /* a stroke of paint behind each photo, in the row's colour, sweeping out past one side */
 .ab-photo .culcha-paint { z-index: 0; inset: 0; }
 .ab-photo .culcha-paint i { position: absolute; top: 12%; bottom: 6%; left: -14%; width: 128%; transform: rotate(-3deg); }
@@ -452,7 +471,7 @@
   .ab-programs h2 { font-size: 34px; }
   /* photos a little narrower, so the paint behind them shows at the sides */
   .ab-photo img, .ab-founder .ab-photo img { width: 86%; margin: 0 auto; }
-  .ab-activities .ab-photo img { width: 72%; }
+  .ab-activities .ab-photo img, .ab-founder .ab-photo img { width: 72%; }
 }
 
 /* ---------- Festival page: artistic timeline below the hero ----------
