@@ -357,7 +357,7 @@ def podcast_html(page_dir):
 # Source 'yt:<id>' is a YouTube video (its player loads only when played); anything else is a file in assets/video
 # (scripts/assets/video: Wix's own copies, downloaded from its video player).
 VIDEO_TITLE = 'Video'
-VIDEO_CHANNEL = 'Oju-iTan'
+VIDEO_CHANNEL = 'FOR THE CULCHA'
 VIDEO_LIST_TITLE = 'FOR THE CULCHA™'
 VIDEO_ABOUT = 'A Media Production Project telling stories of the PAST, PRESENT &amp; FUTURE.'  # the page's own description
 VIDEO_TAGLINE = 'Celebrating Community &amp; Prosperity through <span>ART!</span>'
@@ -395,7 +395,7 @@ def video_html(page_dir):
         f'<div class="vp-hero-text"><p class="vp-kicker">CULCHA</p><h1 id="culcha-video-title">{VIDEO_TITLE}</h1>'
         f'<p class="vp-tag">{VIDEO_TAGLINE}</p></div><span class="vp-edge" aria-hidden="true"></span></div>'
         f'<div class="vp-channel"><img class="vp-logo" src="{base}{FOOTER_LOGO}" alt="" width="92" height="92">'
-        f'<div><h2>{VIDEO_CHANNEL}</h2><p>{VIDEO_LIST_TITLE}</p></div></div>'
+        f'<div><h2>{VIDEO_CHANNEL}</h2><p>{len(VIDEOS)} videos</p></div></div>'
         '<div class="vp-main"><div class="vp-stage" data-vp-stage>'
         f'<img src="{base}assets/media/{first[3]}" alt="" width="1280" height="720">'
         f'<button type="button" class="culcha-video-play" aria-label="Play {esc(first[0])}"></button></div>'
