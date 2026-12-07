@@ -107,9 +107,10 @@
 }
 
 /* 1. Hero -> dancer section: a gradient paint stroke across the seam, and the dot ornament above the text */
-#comp-leku7vvo { position: relative; }
+#comp-leku7vvo { position: relative; overflow-x: clip; }
+/* wider than the page, so its tapered ends run off both edges instead of stopping short of them */
 #comp-leku7vvo::before {
-  left: 0; right: 0; top: -18px;
+  left: -8%; right: -8%; top: -18px;
   height: clamp(26px, 3.4vw, 46px);
   transform: rotate(-0.6deg);
   background: linear-gradient(90deg, var(--art-red), var(--art-purple) 45%, var(--art-gold));
