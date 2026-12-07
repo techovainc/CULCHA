@@ -112,8 +112,7 @@
     }
     return svg + '</g></svg>';
   }
-  ['#comp-l352k1uz', '#comp-l1gyl3fb', '#comp-leku7vvo', '#comp-l1gyjryt', '#comp-l1gyitho', '#comp-l1gymimr', '#comp-l1gyk4u0',
-   '#comp-lpasxmfo', '#culcha-vinyls', '#comp-lh9d1fv3', '#comp-l1gylxoo', '.pc-text', '.vp-list-wrap', '.ab-intro'].forEach(function (sel) {
+  ['footer[id]'].forEach(function (sel) {
     var host = document.querySelector(sel);
     if (!host) return;
     var span = document.createElement('span');

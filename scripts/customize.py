@@ -1036,10 +1036,11 @@ def main():
     assets = os.path.join(SITE, 'assets')
     art = {f'art/{n}': file_version(os.path.join(assets, 'art', n))
            for n in os.listdir(os.path.join(assets, 'art')) if n.endswith('.svg')}
-    css_path = os.path.join(assets, 'culcha-art.css')
-    css = open(css_path, encoding='utf-8').read()
-    css = re.sub(r'url\((art/[\w.-]+\.svg)(?:\?v=[0-9a-f]+)?\)', lambda m: f'url({m.group(1)}?v={art[m.group(1)]})', css)
-    open(css_path, 'w', encoding='utf-8').write(css)
+    for css_name in ('culcha-art.css', 'culcha-header.css'):
+        css_path = os.path.join(assets, css_name)
+        css = open(css_path, encoding='utf-8').read()
+        css = re.sub(r'url\((art/[\w.-]+\.svg)(?:\?v=[0-9a-f]+)?\)', lambda m: f'url({m.group(1)}?v={art[m.group(1)]})', css)
+        open(css_path, 'w', encoding='utf-8').write(css)
     own = [f'assets/{n}' for n in ('culcha-art.css', 'culcha-art.js', 'culcha-header.css', 'culcha-header.js', 'culcha-menu.js')]
     own += [f'assets/media/{n}' for n in photos]
     own += [f'assets/audio/{n}' for n in audio]

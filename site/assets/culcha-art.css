@@ -47,20 +47,6 @@
 .culcha-paint i:nth-child(2) { --c: var(--art-purple); --m: url(art/paint-stroke-2-mask.svg?v=f00849b873); left: 30%; transform: translateY(6px) rotate(1deg); }
 .culcha-paint i:nth-child(3) { --c: var(--art-blue);   --m: url(art/paint-stroke-3-mask.svg?v=a327628192); left: 57%; transform: rotate(-0.8deg); }
 
-/* 3. "Shaping CULCHA": face-paint dot ornament under the heading (where Cul had an arrow), on the purple paint,
- *    so each dot gets a thin white rim */
-#comp-l352k1uz::after, #comp-l352k1uz > .culcha-drops {
-  content: "";
-  position: absolute;
-  left: 50%; top: 170px;
-  width: 340px; height: 37px;
-  filter: drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff);
-  transform: translateX(-50%);
-  background: url(art/dots.svg?v=1c53a13703) center / contain no-repeat;
-  pointer-events: none;
-  z-index: 1;
-}
-
 /* 4. Photo pairs: a dry-brush swash sweeping behind the photos, one colour per theme */
 #comp-l4kh7075, #comp-lep3b53k, #comp-lep38opl { isolation: isolate; }
 #comp-l4kh7075 > :not([id^="bgLayers"]),
@@ -88,18 +74,6 @@
 #comp-lndgo347::after { --u: 360px; background: linear-gradient(90deg, var(--art-blue), var(--art-purple)); } /* CULCHA */
 #comp-lewh1mt6::after { --u: 300px; background: linear-gradient(90deg, var(--art-gold), var(--art-red)); }   /* VIDEO */
 
-/* 6. Footer: dot ornament as a beaded divider on its top edge */
-#comp-l1gyl3fb { position: relative; }
-#comp-l1gyl3fb::after, #comp-l1gyl3fb > .culcha-drops {
-  content: "";
-  position: absolute;
-  left: 50%; top: -20px;
-  width: 420px; height: 40px;
-  transform: translateX(-50%);
-  background: url(art/dots.svg?v=1c53a13703) center / contain no-repeat;
-  pointer-events: none;
-  z-index: 3;
-}
 
 /* Phones */
 @media (max-width: 750px) {
@@ -111,7 +85,6 @@
   .culcha-paint i:nth-child(1) { top: 7%;  height: 37%; --c: var(--art-purple); transform: rotate(-1.2deg); }
   .culcha-paint i:nth-child(2) { top: 35%; height: 37%; --c: var(--art-red);    transform: scaleX(-1) rotate(-1deg); }
   .culcha-paint i:nth-child(3) { top: 63%; height: 37%; --c: var(--art-blue);   transform: rotate(-0.8deg); }
-  #comp-l352k1uz::after, #comp-l352k1uz > .culcha-drops { top: 117px; width: 290px; height: 32px; }
   #comp-l4kh7075::after, #comp-lep3b53k::after, #comp-lep38opl::after {
     -webkit-mask-image: url(art/swash-v-mask.svg?v=ab593af7eb); mask-image: url(art/swash-v-mask.svg?v=ab593af7eb);
   }
@@ -120,7 +93,6 @@
   #comp-lewgt4wd::after { --u: 160px; }
   #comp-lndgo347::after { --u: 260px; }
   #comp-lewh1mt6::after { --u: 220px; }
-  #comp-l1gyl3fb::after, #comp-l1gyl3fb > .culcha-drops { width: 320px; height: 32px; top: -16px; }
 }
 
 /* ===== CULCHA Space page ===== */
@@ -143,16 +115,6 @@
   background: linear-gradient(90deg, var(--art-red), var(--art-purple) 45%, var(--art-gold));
   -webkit-mask-image: url(art/stroke-mask.svg?v=431e7d983f); mask-image: url(art/stroke-mask.svg?v=431e7d983f);
   z-index: 3;
-}
-#comp-leku7vvo::after, #comp-leku7vvo > .culcha-drops {
-  content: "";
-  position: absolute;
-  left: 50%; top: 120px;
-  width: 380px; height: 40px;
-  transform: translateX(-50%);
-  background: url(art/dots.svg?v=1c53a13703) center / contain no-repeat;
-  pointer-events: none;
-  z-index: 2;
 }
 
 /* 2. "Culcha Space" intro: brush underline under the title, swash behind the photo collage */
@@ -186,21 +148,8 @@
 #comp-lis811nh::after { --u: 440px; background: linear-gradient(90deg, var(--art-purple), var(--art-red)); }  /* Creative Awakening */
 #comp-l1gyjpl8::after { --u: 420px; background: linear-gradient(90deg, var(--art-gold), var(--art-red)); }    /* Book a Consultation */
 
-/* 4. Footer: beaded dot divider on its top edge */
-#comp-l1gyjryt { position: relative; }
-#comp-l1gyjryt::after, #comp-l1gyjryt > .culcha-drops {
-  content: "";
-  position: absolute;
-  left: 50%; top: -20px;
-  width: 420px; height: 40px;
-  transform: translateX(-50%);
-  background: url(art/dots.svg?v=1c53a13703) center / contain no-repeat;
-  pointer-events: none;
-  z-index: 3;
-}
 
 @media (max-width: 750px) {
-  #comp-leku7vvo::after, #comp-leku7vvo > .culcha-drops { top: 110px; width: 300px; height: 32px; }
   /* the text sits on the dancer's body on phones: dim the photo so it stays readable */
   #bgMedia_comp-leku7vvo img { filter: brightness(.5); }
   #comp-lxn4k5792::after { width: 190px; height: 15px; }
@@ -212,7 +161,6 @@
   #comp-lis8em12::after { --u: 250px; }
   #comp-lis811nh::after { --u: 260px; }
   #comp-l1gyjpl8::after { --u: 270px; }
-  #comp-l1gyjryt::after, #comp-l1gyjryt > .culcha-drops { width: 320px; height: 32px; top: -16px; }
 }
 
 /* ===== Video page (/video, formerly the Vision page /oju) =====
@@ -300,10 +248,7 @@
 .vp-about a { color: #c99813; text-decoration: none; border-bottom: 1px solid rgba(201, 152, 19, .45); }
 .vp-about a:hover { color: #8F1FD0; border-color: currentColor; }
 /* the channel's videos: a row that scrolls sideways, three at a time on desktop */
-.vp-list-wrap { position: relative; padding: 96px 0 110px; text-align: center; }
-.vp-list-wrap > .culcha-drops {
-  position: absolute; left: 50%; top: 30px; width: 380px; height: 40px; transform: translateX(-50%); pointer-events: none; z-index: 2;
-}
+.vp-list-wrap { position: relative; padding: 76px 0 110px; text-align: center; }
 .vp-list-wrap .culcha-paint { z-index: 0; opacity: .16; }
 .vp-list-wrap .culcha-paint i { top: 30%; bottom: 14%; width: 42%; }
 .vp-list-wrap .culcha-paint i:nth-child(1) { left: 2%; }
@@ -360,12 +305,6 @@
 .vp-arrow:hover, .vp-arrow:focus-visible { background: #E8BE4D; color: #111; }
 .vp-arrow[disabled] { opacity: 0; pointer-events: none; }
 .vp-prev { left: 8px; } .vp-next { right: 8px; }
-/* footer: beaded dot divider on its top edge */
-#comp-l1gyitho { position: relative; }
-#comp-l1gyitho::after, #comp-l1gyitho > .culcha-drops {
-  content: ""; position: absolute; left: 50%; top: -20px; width: 420px; height: 40px; transform: translateX(-50%);
-  background: url(art/dots.svg?v=1c53a13703) center / contain no-repeat; pointer-events: none; z-index: 3;
-}
 @media (max-width: 1100px) {
   .vp-main { grid-template-columns: 1fr; }
   .vp-list { grid-auto-columns: calc((100% - 28px) / 2); gap: 28px; }
@@ -377,14 +316,12 @@
   .vp-logo { width: 84px; height: 84px; }
   .vp-main { padding: 28px 16px 48px; gap: 30px; }
   .vp-about { padding-left: 20px; }
-  .vp-list-wrap { padding: 76px 0 84px; }
-  .vp-list-wrap > .culcha-drops { top: 22px; width: 290px; height: 32px; }
+  .vp-list-wrap { padding: 56px 0 84px; }
   .vp-list-title { margin-bottom: 44px; }
   .vp-rail { padding: 0 16px; }
   .vp-list { grid-auto-columns: 84%; gap: 18px; }
   .vp-arrow { display: none; }
   .vp-t { font-size: 19px; }
-  #comp-l1gyitho::after, #comp-l1gyitho > .culcha-drops { width: 320px; height: 32px; top: -16px; }
 }
 
 /* ===== Who We Are page (/about, formerly /weare) =====
@@ -427,10 +364,7 @@
   height: clamp(44px, 7.6vw, 110px); background: url(art/torn-edge.svg?v=b09bdb984a) bottom / 100% 100% no-repeat;
 }
 /* introduction: a large statement on soft paint, the logo faint behind it */
-.ab-intro { position: relative; padding: 130px 24px 120px; text-align: center; }
-.ab-intro > .culcha-drops {
-  position: absolute; left: 50%; top: 44px; width: 380px; height: 40px; transform: translateX(-50%); pointer-events: none; z-index: 2;
-}
+.ab-intro { position: relative; padding: 104px 24px 120px; text-align: center; }
 .ab-intro .culcha-paint { z-index: 0; opacity: .14; }
 .ab-intro .culcha-paint i { top: 16%; bottom: 8%; width: 42%; }
 .ab-intro .culcha-paint i:nth-child(1) { left: 2%; }
@@ -507,8 +441,7 @@
 @media (max-width: 750px) {
   .ab-hero { height: 82vh; min-height: 440px; padding: 90px 20px 80px; }
   .ab-kicker { font-size: 14px; }
-  .ab-intro { padding: 96px 20px 80px; }
-  .ab-intro > .culcha-drops { top: 30px; width: 290px; height: 32px; }
+  .ab-intro { padding: 72px 20px 80px; }
   .ab-rows { padding: 0 20px 24px; }
   .ab-text p:not(.ab-num) { font-size: 17px; }
   .ab-text h2 { margin-bottom: 34px; }
@@ -737,10 +670,15 @@ html.cd-js :is(.culcha-paint i, .culcha-brush, .culcha-brush-left).cd-on {
 }
 
 /* ---------- Dot ornaments fall in as paint drops ----------
- * With .cd-js, culcha-art.js puts a live copy of the dot ornament (.culcha-drops, same box as the ::after above) in each
- * spot and hides the ::after; when it comes into view the dots fade in as they fall, splat and settle, in a random
+ * The dot ornament appears once per page, as a divider on the top edge of the footer (culcha-header.css). On the design
+ * pages, with .cd-js, culcha-art.js puts a live copy of it (.culcha-drops) in the footer and hides the ::after;
+ * when it comes into view the dots fade in as they fall, splat and settle, in a random
  * order. Without the script (or with reduced motion) the plain ::after ornament shows. */
-html.cd-js :is(#comp-l352k1uz, #comp-l1gyl3fb, #comp-leku7vvo, #comp-l1gyjryt, #comp-l1gyitho, #comp-l1gymimr, #comp-l1gyk4u0, #comp-lpasxmfo)::after { background: none; }
+html.cd-js footer[id]::after { background: none; }
+footer[id] > .culcha-drops {  /* same box as the footer's dot divider (culcha-header.css) */
+  position: absolute; left: 50%; top: -20px; width: 420px; height: 40px; transform: translateX(-50%); pointer-events: none; z-index: 3;
+}
+@media (max-width: 750px) { footer[id] > .culcha-drops { width: 320px; height: 32px; top: -16px; } }
 .culcha-drops { background: none !important; display: block; }
 .culcha-drops svg { display: block; width: 100%; height: 100%; overflow: visible; }
 .culcha-drops .d { transform-box: fill-box; transform-origin: 50% 100%; opacity: 0; }
@@ -777,12 +715,6 @@ html.cd-js :is(#comp-l352k1uz, #comp-l1gyl3fb, #comp-leku7vvo, #comp-l1gyjryt, #
   background: linear-gradient(120deg, var(--art-purple), var(--art-red) 55%, var(--art-gold));
   -webkit-mask: url(art/swash-mask.svg?v=7183a22d92) center / 100% 100% no-repeat; mask: url(art/swash-mask.svg?v=7183a22d92) center / 100% 100% no-repeat;
 }
-/* footer: beaded dot divider (Festival and Music) */
-#comp-l1gymimr, #comp-l1gyk4u0 { position: relative; }
-#comp-l1gymimr::after, #comp-l1gymimr > .culcha-drops, #comp-l1gyk4u0::after, #comp-l1gyk4u0 > .culcha-drops {
-  content: ""; position: absolute; left: 50%; top: -20px; width: 420px; height: 40px;
-  transform: translateX(-50%); background: url(art/dots.svg?v=1c53a13703) center / contain no-repeat; pointer-events: none; z-index: 3;
-}
 
 /* ===== Music page: site theme ===== */
 #comp-ltnfgcui::after { --u: 300px; height: 24px; bottom: -6px; background: linear-gradient(90deg, var(--art-red), var(--art-gold)); }
@@ -797,10 +729,6 @@ html.cd-js :is(#comp-l352k1uz, #comp-l1gyl3fb, #comp-leku7vvo, #comp-l1gyjryt, #
 #comp-lpasxmfo .ejT4cR { display: none; }  /* Cul's black wave divider at the foot of the ORIJIN text */
 @media (min-width: 751px) {
   #comp-lpasxmfo .culcha-paint i { top: 13%; bottom: 8%; }
-}
-#comp-lpasxmfo::after, #comp-lpasxmfo > .culcha-drops {
-  content: ""; position: absolute; left: 50%; top: 26px; width: 380px; height: 40px; transform: translateX(-50%);
-  background: url(art/dots.svg?v=1c53a13703) center / contain no-repeat; pointer-events: none; z-index: 1;
 }
 
 /* ORIJIN artists as vinyl records: the photo is the sleeve, the record slides out of it when it comes into view
@@ -822,9 +750,6 @@ html.cd-js :is(#comp-l352k1uz, #comp-l1gyl3fb, #comp-leku7vvo, #comp-l1gyjryt, #
 .vinyl-row li { width: calc(var(--w) * 1.34); text-align: left; }
 /* site theme: dot ornament above the title, soft red / purple / blue paint behind the records */
 .culcha-vinyls h2 { z-index: 2; }
-.culcha-vinyls > .culcha-drops {
-  position: absolute; left: 50%; top: 28px; width: 380px; height: 40px; transform: translateX(-50%); pointer-events: none; z-index: 2;
-}
 .culcha-vinyls .culcha-paint { z-index: 0; opacity: .2; }
 .culcha-vinyls .culcha-paint i { top: 38%; bottom: 10%; width: 42%; }
 .culcha-vinyls .culcha-paint i:nth-child(1) { left: 2%; }
@@ -916,11 +841,8 @@ html.cd-js .vinyl.cd-on:hover .vinyl-disc, html.cd-js .vinyl.cd-on:focus-visible
   #comp-ltnfgcui::after { --u: 200px; height: 16px; }
   #comp-lxkxpft1::after { --u: 240px; height: 16px; }
   #comp-lyd5nxpm::after { inset: 10% -20% 20% -20%; }
-  #comp-l1gymimr::after, #comp-l1gymimr > .culcha-drops, #comp-l1gyk4u0::after, #comp-l1gyk4u0 > .culcha-drops { width: 320px; height: 32px; top: -16px; }
-  #comp-lpasxmfo::after, #comp-lpasxmfo > .culcha-drops { top: 14px; width: 290px; height: 32px; }
   .culcha-vinyls { --w: 56vw; padding: 64px 16px 80px; }
   .culcha-vinyls h2 { margin-bottom: 48px; }
-  .culcha-vinyls > .culcha-drops { top: 18px; width: 290px; height: 32px; }
   .vinyl-row { gap: 44px; }
   /* one per row: the sleeve is centred and the record peeks out to its right */
   .vinyl-row li { width: var(--w); }
@@ -939,16 +861,12 @@ html.cd-js .vinyl.cd-on:hover .vinyl-disc, html.cd-js .vinyl.cd-on:focus-visible
 }
 
 /* EZNIRA and Chris Ove player sections: dot ornament over the card, paint on the clouds behind it */
-#comp-lh9d1fv3 > .culcha-drops, #comp-l1gylxoo > .culcha-drops {
-  position: absolute; left: 50%; top: 22px; width: 380px; height: 40px; transform: translateX(-50%); pointer-events: none; z-index: 3;
-}
 /* two strokes peeking out from behind opposite corners of the card: red top-left, blue bottom-right */
 #comp-lh9d1fv3 .culcha-paint i:nth-child(n), #comp-l1gylxoo .culcha-paint i:nth-child(n) { width: 46%; height: 34%; bottom: auto; right: auto; }
 #comp-lh9d1fv3 .culcha-paint i:nth-child(1), #comp-l1gylxoo .culcha-paint i:nth-child(1) { top: 6%; left: 1%; transform: rotate(-3deg); }
 #comp-lh9d1fv3 .culcha-paint i:nth-child(2), #comp-l1gylxoo .culcha-paint i:nth-child(2) { display: none; }
 #comp-lh9d1fv3 .culcha-paint i:nth-child(3), #comp-l1gylxoo .culcha-paint i:nth-child(3) { top: auto; bottom: 3%; left: auto; right: 1%; transform: rotate(-3deg); }
 @media (max-width: 750px) {
-  #comp-lh9d1fv3 > .culcha-drops, #comp-l1gylxoo > .culcha-drops { top: 10px; width: 290px; height: 32px; }
   #comp-lh9d1fv3 .culcha-paint i:nth-child(n), #comp-l1gylxoo .culcha-paint i:nth-child(n) { width: 80%; height: 16%; }
   #comp-lh9d1fv3 .culcha-paint i:nth-child(1), #comp-l1gylxoo .culcha-paint i:nth-child(1) { top: 4%; left: -6%; --c: var(--art-red); }
   #comp-lh9d1fv3 .culcha-paint i:nth-child(3), #comp-l1gylxoo .culcha-paint i:nth-child(3) { top: auto; bottom: 1%; left: auto; right: -6%; }
@@ -972,7 +890,6 @@ html.cd-js .vinyl.cd-on:hover .vinyl-disc, html.cd-js .vinyl.cd-on:focus-visible
 .pc-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent 55%, #000); }
 .pc-text { position: relative; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
   padding: 120px 40px 80px; }
-.pc-text > .culcha-drops { position: absolute; left: 50%; top: 22%; width: 380px; height: 40px; transform: translateX(-50%); pointer-events: none; }
 .pc-kicker { margin: 0 0 6px; font: italic 400 16px/1.3 'playfair display', serif; letter-spacing: .3em; text-transform: uppercase; color: #b45ee8; }
 .culcha-podcast h1 {
   position: relative; display: inline-block; margin: 0 0 30px;
@@ -989,6 +906,5 @@ html.cd-js .vinyl.cd-on:hover .vinyl-disc, html.cd-js .vinyl.cd-on:focus-visible
   .pc-photo { min-height: 0; aspect-ratio: 4 / 5; }
   .pc-photo::after { background: linear-gradient(180deg, transparent 60%, #000); }
   .pc-text { padding: 40px 24px 72px; }
-  .pc-text > .culcha-drops { position: relative; left: auto; top: auto; transform: none; width: 290px; height: 32px; margin-bottom: 24px; order: -1; }
   .pc-sub { font-size: 15px; }
 }

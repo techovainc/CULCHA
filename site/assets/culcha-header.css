@@ -120,6 +120,14 @@ header[id^="comp-"] div[id$="_r_comp-lg1iunw1"] {  /* the box, not the image ins
 
 /* Footer: our own markup (.culcha-footer, built by customize.py) replaces Cul's footer items. */
 footer[id], footer [id$="_r_comp-l1gy3uxk"] { min-height: 0 !important; height: auto !important; }
+/* the multicoloured dot ornament: once per page, as a beaded divider on the footer's top edge
+ * (on the design pages culcha-art.js makes the dots fall in as paint drops) */
+footer[id] { position: relative; }
+footer[id]::after {
+  content: ""; position: absolute; left: 50%; top: -20px; width: 420px; height: 40px; transform: translateX(-50%);
+  background: url(art/dots.svg?v=1c53a13703) center / contain no-repeat; pointer-events: none; z-index: 3;
+}
+@media (max-width: 750px) { footer[id]::after { width: 320px; height: 32px; top: -16px; } }
 footer [id$="_r_comp-l1gy3uxk"] > div[id*="_r_comp-"]:not([id^="bgLayers_"]) { display: none !important; }
 .culcha-footer {
   grid-area: 1 / 1 / 2 / 2; position: relative; box-sizing: border-box; width: 100%;
@@ -213,7 +221,7 @@ footer [id$="_r_comp-l1gy3uxk"] > div[id*="_r_comp-"]:not([id^="bgLayers_"]) { d
   font: 700 clamp(28px, 3.2vw, 44px)/1.1 wfont_03c09f_8d2c0bd37bbe487c8e850c4c90b0af44, wf_8d2c0bd37bbe487c8e850c4c9, orig_cinzel_decorative_bold, serif; }
 .cp-title::after { content: ""; position: absolute; left: 0; right: 10%; bottom: -12px; height: 14px; transform: rotate(-1.2deg);
   background: linear-gradient(90deg, #E8141B, #8F1FD0 50%, #1A2EDC);
-  -webkit-mask: url(art/stroke-mask.svg) center / 100% 100% no-repeat; mask: url(art/stroke-mask.svg) center / 100% 100% no-repeat; }
+  -webkit-mask: url(art/stroke-mask.svg?v=431e7d983f) center / 100% 100% no-repeat; mask: url(art/stroke-mask.svg?v=431e7d983f) center / 100% 100% no-repeat; }
 .cp-artist { margin: 6px 0 26px; font-size: 17px; color: #444; }
 /* album heading (kicker, title, artist) centred over the controls */
 .cp-kicker, .cp-artist { text-align: center; }
@@ -301,7 +309,7 @@ footer [id$="_r_comp-l1gy3uxk"] > div[id*="_r_comp-"]:not([id^="bgLayers_"]) { d
 .culcha-bio-dlg h2::after {
   content: ''; position: absolute; left: 0; right: -6%; bottom: 0; height: 12px;
   background: linear-gradient(90deg, #E8141B, #8F1FD0 55%, #1A2EDC);
-  -webkit-mask: url(art/stroke-mask.svg) center / 100% 100% no-repeat; mask: url(art/stroke-mask.svg) center / 100% 100% no-repeat;
+  -webkit-mask: url(art/stroke-mask.svg?v=431e7d983f) center / 100% 100% no-repeat; mask: url(art/stroke-mask.svg?v=431e7d983f) center / 100% 100% no-repeat;
 }
 .culcha-bio-dlg p:not(.cb-kicker) { margin: 0 0 1.1em; }
 .cb-close {

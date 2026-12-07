@@ -120,6 +120,14 @@ header[id^="comp-"] div[id$="_r_comp-lg1iunw1"] {  /* the box, not the image ins
 
 /* Footer: our own markup (.culcha-footer, built by customize.py) replaces Wix's footer items. */
 footer[id], footer [id$="_r_comp-l1gy3uxk"] { min-height: 0 !important; height: auto !important; }
+/* the multicoloured dot ornament: once per page, as a beaded divider on the footer's top edge
+ * (on the design pages culcha-art.js makes the dots fall in as paint drops) */
+footer[id] { position: relative; }
+footer[id]::after {
+  content: ""; position: absolute; left: 50%; top: -20px; width: 420px; height: 40px; transform: translateX(-50%);
+  background: url(art/dots.svg) center / contain no-repeat; pointer-events: none; z-index: 3;
+}
+@media (max-width: 750px) { footer[id]::after { width: 320px; height: 32px; top: -16px; } }
 footer [id$="_r_comp-l1gy3uxk"] > div[id*="_r_comp-"]:not([id^="bgLayers_"]) { display: none !important; }
 .culcha-footer {
   grid-area: 1 / 1 / 2 / 2; position: relative; box-sizing: border-box; width: 100%;
