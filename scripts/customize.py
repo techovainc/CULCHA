@@ -92,6 +92,9 @@ HEROES = [
     # photo on black that was the homepage's ART tile.
     {'page': 'space', 'section': 'comp-leku7vvo', 'image': 'space-art', 'widths': (800, 1400, 1805), 'focus': '50% 45%',
      'alt': 'Black and white photo of a dancer arching backwards on a black background'},
+    # CULCHA Space, last section (now "Activities"): two women in white embracing on a lawn, in place of the spa video
+    {'page': 'space', 'section': 'comp-l1gyjpky', 'image': 'space-activities', 'widths': (800, 1400, 2000), 'focus': '42% 40%',
+     'lazy': True, 'alt': 'Two women dressed in white embracing on a sunlit lawn in front of trees'},
 ]
 
 # Elements removed from every page, by the end of their id (the start differs per page).
@@ -120,6 +123,7 @@ PAGE_REMOVE = {
     'space': {
         'comp-linn2gjs': 'Creative Awakening section',
         'comp-linms1ac': '1-on-1 Coaching section',
+        'comp-l6fhms7x': 'Consult button (last section)',
     },
     'about': {
         'comp-l1gymvff': 'hero ("Where It All Started" on the market video): rebuilt in ABOUT, see about_html',
@@ -536,6 +540,10 @@ def space_intro(doc, page_dir):
 
 # Exact text replacements in single pages (by page folder); a pair whose old text is gone is skipped.
 PAGE_TEXT = {
+    'space': [('>Book A Consultation</span>', '>Activities</span>'),
+              # the last section shows a photo (HEROES) instead of its spa video: drop the video, show the photo
+              ('<div class="UeoHYs" tabindex="0" role="button" aria-label="Tropical Spa Play video" aria-pressed="true">',
+               '<div class="UeoHYs">')],
     'about': [('<title>WE ARE | CULCHA</title>', '<title>Who We Are | CULCHA</title>'),
               ('content="WE ARE | CULCHA"', 'content="Who We Are | CULCHA"')],
 }
@@ -726,6 +734,12 @@ def set_hero(doc, page_dir):
         if not m:
             continue
         img = re.compile(r'<img\b[^>]*>').search(doc, m.end())
+        # a background video box: drop the video and show its poster's place, which takes the photo
+        lead = doc[m.end():img.start()]
+        if '<video' in lead or 'opacity: 0;' in lead:
+            lead = re.sub(r'<video\b[^>]*>.*?</video>', '', lead, flags=re.S).replace('opacity: 0;', 'opacity: 1;')
+            doc = doc[:m.end()] + lead + doc[img.start():]
+            img = re.compile(r'<img\b[^>]*>').search(doc, m.end())
         name, widths = hero['image'], hero['widths']
         base = '../' * len(page_dir.split('/')) if page_dir else ''
         srcset = ', '.join(f'{base}assets/media/{name}-{w}.jpg {w}w' for w in widths)

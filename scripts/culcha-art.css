@@ -164,7 +164,7 @@
   -webkit-mask-image: url(art/stroke-mask.svg); mask-image: url(art/stroke-mask.svg);
   z-index: 1;
 }
-#comp-l1gyjpl8::after { --u: 420px; background: linear-gradient(90deg, var(--art-gold), var(--art-red)); }    /* Book a Consultation */
+#comp-l1gyjpl8::after { --u: 300px; background: linear-gradient(90deg, var(--art-gold), var(--art-red)); }    /* Activities */
 
 
 @media (max-width: 750px) {
@@ -176,7 +176,7 @@
     -webkit-mask-image: url(art/swash-v-mask.svg); mask-image: url(art/swash-v-mask.svg);
   }
   #comp-l1gyjpl8::after { height: 15px; bottom: -10px; }
-  #comp-l1gyjpl8::after { --u: 270px; }
+  #comp-l1gyjpl8::after { --u: 210px; }
 }
 
 /* ===== Video page (/video, formerly the Vision page /oju) =====
