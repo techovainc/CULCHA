@@ -353,3 +353,15 @@ footer [id$="_r_comp-l1gy3uxk"] > div[id*="_r_comp-"]:not([id^="bgLayers_"]) { d
 .culcha-player[data-artist="ove"] .cp-seek {
   background: linear-gradient(90deg, #E8141B, #8F1FD0 calc(var(--p) * .6), #1A2EDC var(--p), rgba(201, 152, 19, .3) var(--p));
 }
+
+/* Words and headlines fade in (rising a little) the first time they come into view, on every page. The <head> script
+ * adds .cf-js (not with reduced motion); culcha-header.js adds .cf-in to each text block as it comes into view. Uses
+ * an animation and the separate `translate` property, so the elements' own transforms and transitions are untouched. */
+html.cf-js :is(main, footer) :is(h1, h2, h3, h4, h5, h6, p, li, blockquote, figcaption):not(.cf-in):not(:is(nav, dialog, .culcha-timeline) *) {
+  opacity: 0;
+}
+html.cf-js .cf-in { animation: culcha-fade-in .9s cubic-bezier(.25, .6, .3, 1) var(--cf-d, 0s) both; }
+@keyframes culcha-fade-in {
+  from { opacity: 0; translate: 0 16px; }
+  to   { opacity: 1; translate: 0 0; }
+}

@@ -189,3 +189,27 @@
     });
   }).observe(v);
 })();
+
+/* Words and headlines fade in as they come into view (the look is in culcha-header.css). Blocks that come into view
+ * together fade in one after another, top to bottom. */
+(function () {
+  window.culchaFade = true;
+  var root = document.documentElement;
+  if (!root.classList.contains('cf-js')) return;
+  if (!('IntersectionObserver' in window)) { root.classList.remove('cf-js'); return; }
+  var sel = 'main h1, main h2, main h3, main h4, main h5, main h6, main p, main li, main blockquote, main figcaption,' +
+            'footer h1, footer h2, footer h3, footer h4, footer h5, footer h6, footer p, footer li, footer blockquote';
+  var io = new IntersectionObserver(function (entries) {
+    var shown = entries.filter(function (e) { return e.isIntersecting; })
+      .sort(function (a, b) { return a.boundingClientRect.top - b.boundingClientRect.top; });
+    shown.forEach(function (e, i) {
+      e.target.style.setProperty('--cf-d', Math.min(i, 8) * 0.09 + 's');
+      e.target.classList.add('cf-in');
+      io.unobserve(e.target);
+    });
+  }, { threshold: 0.1 });
+  [].forEach.call(document.querySelectorAll(sel), function (el) {
+    if (el.closest('nav, dialog, .culcha-timeline')) return;
+    io.observe(el);
+  });
+})();

@@ -512,6 +512,11 @@ PAGE_TEXT = {
 ART_PAGES = ('', 'space', 'video', 'about', 'festival', 'music', 'eznira', 'ove', 'asha', 'podcast')
 # Brush strokes paint themselves in (culcha-art.css/js). This runs first thing in <head> so the strokes start
 # unpainted instead of flashing; without culcha-art.js (or with reduced motion) they simply stay painted.
+# Every page: words and headlines fade in as they come into view (culcha-header.css/js). This runs first thing in
+# <head> so they start hidden instead of flashing; without culcha-header.js (or with reduced motion) they just show.
+FADE_HEAD = ('<script data-culcha-fade>(function(d){if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;'
+             'd.classList.add("cf-js");setTimeout(function(){if(!window.culchaFade)d.classList.remove("cf-js")},3000)})'
+             '(document.documentElement)</script>')
 DRAW_HEAD = ('<script data-culcha-draw>(function(d){if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;'
              'd.classList.add("cd-js");setTimeout(function(){if(!window.culchaDraw)d.classList.remove("cd-js")},3000)})'
              '(document.documentElement)</script>')
@@ -1081,6 +1086,8 @@ def main():
             js = os.path.relpath(os.path.join('assets', 'culcha-header.js'), page_dir or '.')
             doc = doc.replace('</head>', f'<link rel="stylesheet" href="{css}"></head>', 1)
             doc = doc.replace('</body>', f'<script src="{js}" defer></script>\n</body>', 1)
+        if '<header' in doc and 'data-culcha-fade' not in doc:
+            doc = doc.replace('</head>', FADE_HEAD + '</head>', 1)
         if page_dir in ART_PAGES and 'culcha-art.css' not in doc:
             href = os.path.relpath(os.path.join('assets', 'culcha-art.css'), page_dir or '.')
             doc = doc.replace('</head>', f'<link rel="stylesheet" href="{href}"></head>', 1)
