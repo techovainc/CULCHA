@@ -215,133 +215,175 @@
   #comp-l1gyjryt::after, #comp-l1gyjryt > .culcha-drops { width: 320px; height: 32px; top: -16px; }
 }
 
-/* ===== Vision page ===== */
-/* Hero: on white, the woman being filmed inside one broad diagonal brush stroke that lands on the
- * right and frays out to the left (layer added by customize.py, in place of the video). The sharp
- * photo sits in the stroke's solid middle, feathered into a blurred copy that fills the stroke's ends,
- * so her face and the camera are never under the frayed or broken edges. */
-#bgLayers_comp-l1gyisec { background: #fff; }
-.culcha-brush {
-  position: absolute;
-  inset: 9% 0 2% 0;
-  z-index: 1;
-  overflow: hidden;
-  -webkit-mask: url(art/broad-stroke-mask.svg) center / 100% 100% no-repeat; mask: url(art/broad-stroke-mask.svg) center / 100% 100% no-repeat;
+/* ===== Video page (/video, formerly the Vision page /oju) =====
+ * Laid out like the Royally Speaking channel page: a full-width video hero, the channel's name beside its round logo,
+ * the featured player with About / Channel Description / Details beside it, then the channel's videos in a row.
+ * All one section (built by video_html() in customize.py); the player is in culcha-header.js. */
+.culcha-vpage {
+  grid-area: 1 / 1 / 2 / 2; position: relative; box-sizing: border-box; width: 100%;
+  pointer-events: auto;  /* Wix turns pointer events off on the page wrapper */
+  background: #fff; color: #111; overflow: hidden;
+  font-family: adobe-caslon-w01-smbd, 'playfair display', serif;
 }
-.culcha-brush img { position: absolute; display: block; }
-.culcha-brush-fill { left: 0; top: -14%; width: 100%; height: 128%; object-fit: cover; filter: blur(18px) saturate(1.1); transform: scale(1.12); }
-/* parallax: culcha-art.js moves the photos inside the strokes by --culcha-py as the page scrolls */
-[data-culcha-parallax] img { translate: 0 var(--culcha-py, 0); will-change: translate; }
-.culcha-brush-photo {
-  left: 30%; width: 64%; top: 8%; height: 84%;
-  object-fit: cover; object-position: 50% 50%;
-  -webkit-mask: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent), linear-gradient(transparent, #000 8%, #000 92%, transparent);
-  -webkit-mask-composite: source-in;
-  mask: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent), linear-gradient(transparent, #000 8%, #000 92%, transparent);
-  mask-composite: intersect;
+.culcha-vpage *, .culcha-vpage *::before, .culcha-vpage *::after { box-sizing: border-box; }
+/* hero: a silent loop from WAX Makossa behind the title */
+.vp-hero {
+  position: relative; display: flex; align-items: center; justify-content: center; text-align: center;
+  height: min(88vh, 860px); min-height: 480px; padding: 110px 24px 90px; background: #000; color: #fff; overflow: hidden;
 }
-.culcha-brush::after {  /* bristle streaks over the paint */
-  content: "";
-  position: absolute; inset: 0;
-  background: url(art/bristle-texture.svg) center / 100% 100%;
-  mix-blend-mode: soft-light;
-  opacity: .35;
-  /* keep the streaks on the dry left end, off her face and the camera */
-  -webkit-mask-image: linear-gradient(90deg, #000, transparent 30%);
-  mask-image: linear-gradient(90deg, #000, transparent 30%);
+.vp-hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.vp-hero::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, .18), rgba(0, 0, 0, .5) 75%),
+              linear-gradient(180deg, rgba(0, 0, 0, .35), transparent 30%, transparent 70%, rgba(0, 0, 0, .55));
 }
-@media (max-width: 750px) {
-  .culcha-brush { inset: 15% 0 2% 0; -webkit-mask-image: url(art/broad-stroke-m-mask.svg); mask-image: url(art/broad-stroke-m-mask.svg); }
-  .culcha-brush-photo {
-    left: 11%; width: 74%; top: 50%; height: auto; transform: translateY(-50%);
-    -webkit-mask: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent), linear-gradient(transparent, #000 10%, #000 90%, transparent);
-    -webkit-mask-composite: source-in;
-    mask: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent), linear-gradient(transparent, #000 10%, #000 90%, transparent);
-    mask-composite: intersect;
-  }
+.vp-hero-text { position: relative; z-index: 1; }
+.vp-kicker { margin: 0 0 8px; font: italic 400 17px/1.3 'playfair display', serif; letter-spacing: .3em; text-transform: uppercase; color: #E8BE4D; }
+.culcha-vpage h1 {
+  position: relative; display: inline-block; margin: 0 0 36px;
+  font: 700 clamp(56px, 8vw, 124px)/1 wfont_03c09f_8d2c0bd37bbe487c8e850c4c90b0af44, wf_8d2c0bd37bbe487c8e850c4c9, orig_cinzel_decorative_bold, serif;
+  color: #fff; text-shadow: rgba(0, 0, 0, .5) 0 4px 14px;
 }
-
-/* EORAURA section: the camera operator photo (dimmed) in a broad brush stroke on white that lands
- * on the left and frays to the right; the text on it turns white */
-#bgLayers_comp-lf1m9vn2 { background: #fff; }
-.culcha-brush-left {
-  position: absolute;
-  inset: 3% 0 2% 0;
-  z-index: 1;
-  overflow: hidden;
-  -webkit-mask: url(art/broad-stroke-l-mask.svg) center / 100% 100% no-repeat;
-  mask: url(art/broad-stroke-l-mask.svg) center / 100% 100% no-repeat;
+.culcha-vpage h1::after, .vp-list-title::after {
+  content: ""; position: absolute; left: -2%; right: -2%; bottom: -16px; height: 18px; pointer-events: none;
+  background: linear-gradient(90deg, var(--art-red), var(--art-purple) 50%, var(--art-blue));
+  -webkit-mask: url(art/stroke-mask.svg) center / 100% 100% no-repeat; mask: url(art/stroke-mask.svg) center / 100% 100% no-repeat;
+  transform: rotate(-1.2deg);
 }
-.culcha-brush-left img {
-  position: absolute; left: 0; top: -14%;
-  display: block; width: 100%; height: 128%;
-  object-fit: cover; object-position: 42% 45%;
-  filter: brightness(.62);
+.vp-tag { margin: 0; font: 400 clamp(17px, 1.6vw, 22px)/1.5 'playfair display', serif; letter-spacing: .04em; color: rgba(255, 255, 255, .92); }
+.vp-tag span { color: #E8BE4D; letter-spacing: .3em; }
+/* the hero runs into the white page through a soft edge of paint */
+.vp-hero > .vp-edge {
+  position: absolute; left: 0; right: 0; bottom: -2px; z-index: 1; pointer-events: none;
+  height: clamp(44px, 7.6vw, 110px); background: url(art/torn-edge.svg) bottom / 100% 100% no-repeat;
 }
-.culcha-brush-left::after {  /* bristle streaks on the dry right end */
-  content: "";
-  position: absolute; inset: 0;
-  background: url(art/bristle-texture.svg) center / 100% 100%;
-  mix-blend-mode: soft-light;
-  opacity: .4;
-  -webkit-mask-image: linear-gradient(270deg, #000, transparent 30%);
-  mask-image: linear-gradient(270deg, #000, transparent 30%);
+/* channel: round logo in a gold ring, the channel's name in gold */
+.vp-channel {
+  position: relative; z-index: 2; display: flex; align-items: center; gap: 20px;
+  max-width: 1280px; margin: 0 auto; padding: 48px 32px 8px;
 }
-@media (max-width: 750px) {
-  .culcha-brush-left {
-    inset: 2% 0 2% 0;
-    -webkit-mask-image: url(art/broad-stroke-lm-mask.svg); mask-image: url(art/broad-stroke-lm-mask.svg);
-  }
+.vp-logo {
+  flex: none; width: 96px; height: 96px; padding: 3px; border-radius: 50%; object-fit: contain; background: #fff;
+  border: 3px solid #E8BE4D; box-shadow: 0 0 0 5px #fff, 0 0 0 6px rgba(201, 152, 19, .45), 0 10px 22px rgba(0, 0, 0, .18);
 }
-#comp-lf1mpnlo, #comp-lf1mpnlo * { color: #fff !important; }
-
-/* Vision page, below the hero */
-#comp-lf1mpnlo::after {
-  content: "";
-  position: absolute;
-  pointer-events: none;
-  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
-  -webkit-mask-size: 100% 100%; mask-size: 100% 100%;
-  -webkit-mask-position: center; mask-position: center;
+.vp-channel h2 {
+  margin: 0; font: 700 clamp(26px, 2.6vw, 38px)/1.1 wfont_03c09f_8d2c0bd37bbe487c8e850c4c90b0af44, wf_8d2c0bd37bbe487c8e850c4c9, orig_cinzel_decorative_bold, serif;
+  color: #c99813; text-shadow: rgba(0, 0, 0, .22) 0 3px 5px; letter-spacing: .02em;
 }
-#comp-lf1m9vn2 { position: relative; }
-/* EORAURA tagline: brush underline, dot ornament below */
-#comp-lf1mpnlo::after {
-  left: 50%; bottom: -16px;
-  width: min(460px, 80%); height: 20px;
-  transform: translateX(-50%) rotate(-1.2deg);
-  background: linear-gradient(90deg, var(--art-gold), var(--art-red));
-  -webkit-mask-image: url(art/stroke-mask.svg); mask-image: url(art/stroke-mask.svg);
-  z-index: 1;
+.vp-channel p { margin: 6px 0 0; font: italic 400 16px/1.3 'playfair display', serif; color: #8a6a10; letter-spacing: .06em; }
+/* featured player + About */
+.vp-main {
+  position: relative; z-index: 2; display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: clamp(32px, 4vw, 64px);
+  align-items: center; max-width: 1280px; margin: 0 auto; padding: 36px 32px 72px;
 }
-/* "FOR THE CULCHA" video gallery: a bristle stroke behind each video thumbnail, peeking out under
- * its bottom edge and frayed into the gap beside it (the titles below stay on white) */
-#comp-lgtw6txl .r72D1C { overflow: visible !important; isolation: isolate; }
-#comp-lgtw6txl .r72D1C::before {
-  content: "";
-  position: absolute;
-  inset: -7% -5%;
-  transform: translate(-16px, 14px) rotate(-1.4deg);
-  background: url(art/bristle-texture.svg) center / 100% 100%, linear-gradient(100deg, var(--art-blue), var(--art-purple));
-  -webkit-mask: url(art/paint-stroke-1-mask.svg) center / 100% 100% no-repeat; mask: url(art/paint-stroke-1-mask.svg) center / 100% 100% no-repeat;
-  pointer-events: none;
-  z-index: -1;
+.vp-stage {
+  position: relative; aspect-ratio: 16 / 9; background: #000; border-radius: 4px; overflow: hidden;
+  box-shadow: 0 26px 50px -18px rgba(0, 0, 0, .55), 0 2px 8px rgba(0, 0, 0, .2);
 }
-/* Footer: beaded dot divider */
+.vp-stage > img, .vp-stage > video, .vp-stage > iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
+.vp-stage > img { object-fit: cover; }
+.vp-stage > video { object-fit: contain; background: #000; }
+.vp-stage.is-playing > img, .vp-stage.is-playing > .culcha-video-play { display: none; }
+.vp-about { position: relative; padding-left: 28px; }
+.vp-about::before {  /* a thin painted gold line beside the text */
+  content: ""; position: absolute; left: 0; top: 4px; bottom: 4px; width: 4px; border-radius: 2px;
+  background: linear-gradient(180deg, var(--art-gold), var(--art-red) 55%, var(--art-purple));
+}
+.vp-about h3 {
+  margin: 0 0 18px; font: 700 26px/1.2 wfont_03c09f_8d2c0bd37bbe487c8e850c4c90b0af44, wf_8d2c0bd37bbe487c8e850c4c9, orig_cinzel_decorative_bold, serif;
+  color: #111; text-shadow: rgba(0, 0, 0, .18) 0 3px 4px;
+}
+.vp-about h4 { margin: 20px 0 6px; font: 700 13px/1.3 'playfair display', serif; letter-spacing: .2em; text-transform: uppercase; color: #8F1FD0; }
+.vp-about p { margin: 0; font-size: 17px; line-height: 1.55; color: #222; }
+.vp-about .vp-now { font-size: 21px; line-height: 1.35; color: #111; }
+.vp-about .vp-now-d { margin-top: 2px; font-size: 14px; color: #777; letter-spacing: .08em; }
+.vp-about a { color: #c99813; text-decoration: none; border-bottom: 1px solid rgba(201, 152, 19, .45); }
+.vp-about a:hover { color: #8F1FD0; border-color: currentColor; }
+/* the channel's videos: a row that scrolls sideways, three at a time on desktop */
+.vp-list-wrap { position: relative; padding: 96px 0 110px; text-align: center; }
+.vp-list-wrap > .culcha-drops {
+  position: absolute; left: 50%; top: 30px; width: 380px; height: 40px; transform: translateX(-50%); pointer-events: none; z-index: 2;
+}
+.vp-list-wrap .culcha-paint { z-index: 0; opacity: .16; }
+.vp-list-wrap .culcha-paint i { top: 30%; bottom: 14%; width: 42%; }
+.vp-list-wrap .culcha-paint i:nth-child(1) { left: 2%; }
+.vp-list-wrap .culcha-paint i:nth-child(2) { left: 29%; }
+.vp-list-wrap .culcha-paint i:nth-child(3) { left: 56%; }
+.vp-list-title {
+  position: relative; z-index: 2; display: inline-block; margin: 0 0 64px;
+  font: 700 clamp(28px, 3vw, 44px)/1.15 wfont_03c09f_8d2c0bd37bbe487c8e850c4c90b0af44, wf_8d2c0bd37bbe487c8e850c4c9, orig_cinzel_decorative_bold, serif;
+  color: #111; text-shadow: rgba(0, 0, 0, .25) 0 4px 5px;
+}
+.vp-list-title::after { left: 6%; right: 6%; height: 16px; }
+.vp-rail { position: relative; z-index: 2; max-width: 1340px; margin: 0 auto; padding: 0 64px; }
+.vp-list {
+  list-style: none; margin: 0; padding: 6px 4px 10px; display: grid; grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 2 * 32px) / 3); gap: 32px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 4px;
+  scrollbar-width: none; overscroll-behavior-x: contain;
+}
+.vp-list::-webkit-scrollbar { display: none; }
+.vp-list li { scroll-snap-align: start; }
+.vp-item { display: block; width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: center; cursor: pointer; }
+.vp-thumb {
+  position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 3px; background: #000;
+  box-shadow: 0 16px 30px -14px rgba(0, 0, 0, .5);
+}
+.vp-thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s cubic-bezier(.3, .7, .3, 1); }
+.vp-item:hover .vp-thumb img, .vp-item:focus-visible .vp-thumb img { transform: scale(1.05); }
+.vp-item:focus-visible { outline: none; }
+.vp-item:focus-visible .vp-thumb { outline: 3px solid #8F1FD0; outline-offset: 3px; }
+.vp-ico {  /* small play button in a gold ring */
+  position: absolute; left: 50%; top: 50%; width: 52px; height: 52px; margin: -26px 0 0 -26px; border-radius: 50%;
+  border: 2px solid #fff; background: rgba(0, 0, 0, .35); box-shadow: 0 0 0 5px rgba(232, 190, 77, .9), 0 0 14px rgba(232, 190, 77, .5);
+  transition: transform .2s ease, background-color .2s ease;
+}
+.vp-ico::before { content: ""; position: absolute; left: 20px; top: 15px; border-style: solid; border-width: 10px 0 10px 16px; border-color: transparent transparent transparent #fff; }
+.vp-item:hover .vp-ico { transform: scale(1.1); background: rgba(0, 0, 0, .55); }
+.vp-d { position: absolute; right: 10px; bottom: 10px; padding: 3px 8px; border-radius: 3px; background: rgba(0, 0, 0, .72); color: #fff; font: 600 12px/1.2 Arial, sans-serif; letter-spacing: .04em; }
+.vp-on { /* "Now playing" tag on the video in the player */
+  position: absolute; left: 10px; top: 10px; display: none; padding: 4px 10px; border-radius: 20px;
+  background: #E8BE4D; color: #111; font: 700 11px/1.2 Arial, sans-serif; letter-spacing: .12em; text-transform: uppercase;
+}
+.vp-item[aria-current="true"] .vp-on { display: block; }
+.vp-item[aria-current="true"] .vp-thumb { outline: 3px solid #E8BE4D; outline-offset: 3px; }
+.vp-t {
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
+  margin: 18px 6px 0; font-size: clamp(19px, 1.7vw, 24px); line-height: 1.28; color: #111;
+}
+.vp-item[aria-current="true"] .vp-t { color: #8F1FD0; }
+.vp-arrow {
+  position: absolute; top: calc(50% - 50px); z-index: 3; width: 46px; height: 46px; margin: 0; padding: 0; border-radius: 50%;
+  border: 2px solid #E8BE4D; background: #fff; color: #c99813; cursor: pointer; box-shadow: 0 6px 16px rgba(0, 0, 0, .15);
+  transition: background-color .2s ease, color .2s ease, opacity .2s ease;
+}
+.vp-arrow svg { width: 22px; height: 22px; display: block; margin: auto; fill: currentColor; }
+.vp-arrow:hover, .vp-arrow:focus-visible { background: #E8BE4D; color: #111; }
+.vp-arrow[disabled] { opacity: 0; pointer-events: none; }
+.vp-prev { left: 8px; } .vp-next { right: 8px; }
+/* footer: beaded dot divider on its top edge */
 #comp-l1gyitho { position: relative; }
 #comp-l1gyitho::after, #comp-l1gyitho > .culcha-drops {
-  content: "";
-  position: absolute;
-  left: 50%; top: -20px;
-  width: 420px; height: 40px;
-  transform: translateX(-50%);
-  background: url(art/dots.svg) center / contain no-repeat;
-  pointer-events: none;
-  z-index: 3;
+  content: ""; position: absolute; left: 50%; top: -20px; width: 420px; height: 40px; transform: translateX(-50%);
+  background: url(art/dots.svg) center / contain no-repeat; pointer-events: none; z-index: 3;
+}
+@media (max-width: 1100px) {
+  .vp-main { grid-template-columns: 1fr; }
+  .vp-list { grid-auto-columns: calc((100% - 28px) / 2); gap: 28px; }
 }
 @media (max-width: 750px) {
-  #comp-lf1mpnlo p { padding: 0 9%; }  /* keep the tagline's lines on solid paint, off the frayed ends */
-  #comp-lf1mpnlo::after { height: 15px; bottom: -12px; }
+  .vp-hero { height: 78vh; min-height: 440px; padding: 90px 20px 70px; }
+  .vp-kicker { font-size: 14px; }
+  .vp-channel { flex-direction: column; text-align: center; gap: 14px; padding: 36px 20px 0; }
+  .vp-logo { width: 84px; height: 84px; }
+  .vp-main { padding: 28px 16px 48px; gap: 30px; }
+  .vp-about { padding-left: 20px; }
+  .vp-list-wrap { padding: 76px 0 84px; }
+  .vp-list-wrap > .culcha-drops { top: 22px; width: 290px; height: 32px; }
+  .vp-list-title { margin-bottom: 44px; }
+  .vp-rail { padding: 0 16px; }
+  .vp-list { grid-auto-columns: 84%; gap: 18px; }
+  .vp-arrow { display: none; }
+  .vp-t { font-size: 19px; }
   #comp-l1gyitho::after, #comp-l1gyitho > .culcha-drops { width: 320px; height: 32px; top: -16px; }
 }
 
@@ -534,7 +576,7 @@
 html.cd-js :is(#comp-l4kh7075, #comp-lep3b53k, #comp-lep38opl, #comp-lsqkfv6i, #comp-lewgt4wd, #comp-lndgo347, #comp-lewh1mt6,
   #comp-lxn4k5792, #comp-lxn4k55r, #comp-lis8em12, #comp-lis811nh, #comp-l1gyjpl8, #comp-lf1mpnlo, #comp-lszmcmng,
   .culcha-timeline h2, #comp-lszmyppq, #comp-l1gymiaq3, #comp-lxnb7sr6, #comp-lyd5nxpm, #comp-ltnfgcui, #comp-lxkxpft1,
-  #comp-lsyair3s, #comp-lsyaxf2q3, #comp-lsy8eftt, .culcha-vinyls h2, .culcha-podcast h1)::after,
+  #comp-lsyair3s, #comp-lsyaxf2q3, #comp-lsy8eftt, .culcha-vinyls h2, .culcha-podcast h1, .culcha-vpage h1, .vp-list-title)::after,
 html.cd-js :is(#comp-leku7vvo, #comp-lgtw6txl .r72D1C)::before,
 html.cd-js :is(.culcha-paint i, .culcha-brush, .culcha-brush-left) {
   clip-path: var(--cd-from, inset(-50% 100% -50% -50%));
@@ -542,7 +584,7 @@ html.cd-js :is(.culcha-paint i, .culcha-brush, .culcha-brush-left) {
 html.cd-js :is(#comp-l4kh7075, #comp-lep3b53k, #comp-lep38opl, #comp-lsqkfv6i, #comp-lewgt4wd, #comp-lndgo347, #comp-lewh1mt6,
   #comp-lxn4k5792, #comp-lxn4k55r, #comp-lis8em12, #comp-lis811nh, #comp-l1gyjpl8, #comp-lf1mpnlo, #comp-lszmcmng,
   .culcha-timeline h2, #comp-lszmyppq, #comp-l1gymiaq3, #comp-lxnb7sr6, #comp-lyd5nxpm, #comp-ltnfgcui, #comp-lxkxpft1,
-  #comp-lsyair3s, #comp-lsyaxf2q3, #comp-lsy8eftt, .culcha-vinyls h2, .culcha-podcast h1).cd-on::after,
+  #comp-lsyair3s, #comp-lsyaxf2q3, #comp-lsy8eftt, .culcha-vinyls h2, .culcha-podcast h1, .culcha-vpage h1, .vp-list-title).cd-on::after,
 html.cd-js :is(#comp-leku7vvo, #comp-lgtw6txl .r72D1C).cd-on::before,
 html.cd-js :is(.culcha-paint i, .culcha-brush, .culcha-brush-left).cd-on {
   clip-path: inset(-50%);
@@ -554,9 +596,6 @@ html.cd-js :is(.culcha-paint i, .culcha-brush, .culcha-brush-left).cd-on {
 .culcha-paint i { --cd-t: 1.1s; }
 .culcha-paint i:nth-child(2) { --cd-d: .45s; }
 .culcha-paint i:nth-child(3) { --cd-d: .8s; }
-/* Vision broad strokes: the hero lands on the right and frays left, so it paints right to left */
-.culcha-brush { --cd-t: 1.6s; --cd-from: inset(-50% -50% -50% 100%); }
-.culcha-brush-left { --cd-t: 1.6s; }
 @media (max-width: 750px) {
   /* on phones the swashes run top to bottom */
   #comp-l4kh7075, #comp-lep3b53k, #comp-lep38opl, #comp-lxn4k55r { --cd-from: inset(-50% -50% 100% -50%); }

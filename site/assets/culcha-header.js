@@ -91,3 +91,88 @@
     dlg.addEventListener('close', function () { btn.focus(); });
   });
 })();
+
+/* Video page: the featured player plays the video picked in the row below it. A YouTube video gets its player only
+ * when played (youtube-nocookie); the others play in a plain <video>. The arrows scroll the row a page at a time. */
+(function () {
+  var page = document.querySelector('[data-vpage]');
+  if (!page) return;
+  var stage = page.querySelector('[data-vp-stage]');
+  var poster = stage.querySelector('img');
+  var play = stage.querySelector('.culcha-video-play');
+  var now = page.querySelector('.vp-now'), nowD = page.querySelector('.vp-now-d');
+  var items = [].slice.call(page.querySelectorAll('.vp-item'));
+  var list = page.querySelector('.vp-list');
+  var prev = page.querySelector('.vp-prev'), next = page.querySelector('.vp-next');
+  var hero = page.querySelector('.vp-hero-bg');
+  var current = items[0];
+
+  function stop() {
+    var old = stage.querySelector('iframe, video');
+    if (old) { if (old.pause) old.pause(); old.remove(); }
+    stage.classList.remove('is-playing');
+  }
+  function start(item) {
+    stop();
+    var src = item.dataset.src, el;
+    if (src.indexOf('yt:') === 0) {
+      el = document.createElement('iframe');
+      el.src = 'https://www.youtube-nocookie.com/embed/' + src.slice(3) + '?autoplay=1&rel=0&playsinline=1';
+      el.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      el.allowFullscreen = true;
+    } else {
+      el = document.createElement('video');
+      el.src = src; el.controls = true; el.playsInline = true; el.poster = item.dataset.poster;
+    }
+    el.title = item.dataset.title;
+    stage.appendChild(el);
+    stage.classList.add('is-playing');
+    if (el.play) { var p = el.play(); if (p && p.catch) p.catch(function () {}); }
+    if (hero) hero.pause();  // one thing moving at a time
+  }
+  function pick(item, andPlay) {
+    if (current) current.removeAttribute('aria-current');
+    current = item;
+    item.setAttribute('aria-current', 'true');
+    stop();
+    poster.src = item.dataset.poster;
+    now.textContent = item.dataset.title;
+    nowD.textContent = item.dataset.d;
+    play.setAttribute('aria-label', 'Play ' + item.dataset.title);
+    if (andPlay) start(item);
+  }
+  play.addEventListener('click', function () { start(current); });
+  items.forEach(function (item) {
+    item.addEventListener('click', function () {
+      pick(item, true);
+      var r = stage.getBoundingClientRect();
+      if (r.top < 70 || r.bottom > window.innerHeight) {
+        window.scrollTo({ top: window.pageYOffset + r.top - Math.max(80, (window.innerHeight - r.height) / 2), behavior: 'smooth' });
+      }
+    });
+  });
+
+  function arrows() {
+    prev.disabled = list.scrollLeft < 8;
+    next.disabled = list.scrollLeft + list.clientWidth > list.scrollWidth - 8;
+  }
+  function scrollRow(dir) { list.scrollBy({ left: dir * list.clientWidth, behavior: 'smooth' }); }
+  prev.addEventListener('click', function () { scrollRow(-1); });
+  next.addEventListener('click', function () { scrollRow(1); });
+  list.addEventListener('scroll', arrows, { passive: true });
+  window.addEventListener('resize', arrows);
+  arrows();
+
+  // the hero loop: still for visitors who prefer less motion, and paused while scrolled away
+  if (hero) {
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) { hero.removeAttribute('autoplay'); hero.pause(); }
+    else if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          if (e.isIntersecting && !stage.classList.contains('is-playing')) { var p = hero.play(); if (p && p.catch) p.catch(function () {}); }
+          else if (!e.isIntersecting) hero.pause();
+        });
+      }).observe(hero);
+    }
+  }
+})();

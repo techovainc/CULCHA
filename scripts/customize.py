@@ -35,7 +35,7 @@ COPYRIGHT_YEAR = '2027'
 MENU = [
     ('', 'Home', None),
     ('music', 'MUSIC', [('podcast', 'Podcast')]),
-    ('asetan', 'ART', [('oju', 'Vision')]),
+    ('asetan', 'ART', [('video', 'Vision')]),
     (None, 'CULCHA', [
         ('weare', 'WHO WE ARE'),
         ('space', 'CULCHA Space'),
@@ -113,10 +113,10 @@ PAGE_REMOVE = {
         'comp-lpasp2bd': 'Selector/DJ section',
         'comp-lswx44eu': 'artist photo strip (EZNIRA, ASHA, Chris Ove): now vinyl records, see VINYLS',
     },
-    'oju': {
-        'bgMedia_comp-l1gyisec': 'space video behind the Vision hero (replaced by a photo, see PAGE_LAYERS)',
-        'bgMedia_comp-lf1m9vn2': 'stock photo behind EORAURA (replaced by the camera operator stroke, see PAGE_LAYERS)',
-        'comp-l1gyisge1': 'gold wreath + play icon above the "Celebrating Community" tagline (decoration, no link)',
+    'video': {
+        'comp-l1gyisec': 'Vision hero (space video, later the woman being filmed): the page is a video channel now',
+        'comp-lf1m9vn2': 'EORAURA tagline over the camera operator photo (the tagline moved into the video hero)',
+        'comp-lgtw6txl': 'Wix Video "FOR THE CULCHA™" channel widget (rebuilt without Wix, see VIDEOS)',
     },
 }
 
@@ -337,6 +337,7 @@ PAGE_INSERT = {
     'festival': [('comp-l1gymia0', lambda page_dir: timeline_html())],
     'music': [('after:comp-lpasxmfo', vinyls_html)],   # after ORIJIN, where the artist photo strip was (see PAGE_REMOVE)
     'podcast': [(':start', lambda page_dir: podcast_html(page_dir))],   # ':start' = first section of the page
+    'video': [(':start', lambda page_dir: video_html(page_dir))],
 }
 
 
@@ -349,19 +350,74 @@ def podcast_html(page_dir):
             '<p class="pc-sub">Music streaming, recordings, podcast episodes, radio</p>'
             '<p class="pc-soon">STAY Tuned...</p></div></section>')
 
+# Video page (/video; the Wix page was /oju, "Oju-iTan"): laid out like the Royally Speaking channel page, with this
+# page's own content. A silent loop from WAX Makossa in the hero, the channel beside its round logo, the featured
+# player with About / Channel Description / Details, then the channel's videos in a row (player in culcha-header.js).
+# The videos of the Wix "FOR THE CULCHA™" channel, in its order: (title, source, duration, poster in assets/media).
+# Source 'yt:<id>' is a YouTube video (its player loads only when played); anything else is a file in assets/video
+# (scripts/assets/video: Wix's own copies, downloaded from its video player).
+VIDEO_TITLE = 'Video'
+VIDEO_CHANNEL = 'Oju-iTan'
+VIDEO_LIST_TITLE = 'FOR THE CULCHA™'
+VIDEO_ABOUT = 'A Media Production Project telling stories of the PAST, PRESENT &amp; FUTURE.'  # the page's own description
+VIDEO_TAGLINE = 'Celebrating Community &amp; Prosperity through <span>ART!</span>'
+VIDEO_CONTACT = 'Info@Culcha.org'
+VIDEO_HERO = ('video-hero-loop.mp4', 'video-hero.jpg')
+VIDEOS = [
+    ('Dapo DaVinci : The Weekend Wave Interview | Nigerian WAX Radio', 'yt:Om1iQbP_VMU', '01:16', 'video-dapo.jpg'),
+    ('EZNIRA - IYE', 'yt:0kNRiD8VA6g', '03:04', 'video-iye.jpg'),
+    ('Watching You', 'yt:lcK3VdXglFw', '00:49', 'video-watching.jpg'),
+    ('WAX Makossa', 'video-wax-makossa.mp4', '00:46', 'video-wax-makossa.jpg'),
+    ('OG Theory Annual Derby Party : Gents Of NY Edition', 'video-og-theory.mp4', '01:52', 'video-og-theory.jpg'),
+    ('FWBK', 'video-fwbk.mp4', '00:55', 'video-fwbk.jpg'),
+]
+ARROW_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.4 4.6 8 12l7.4 7.4 1.6-1.6L11.2 12l5.8-5.8z"/></svg>'
+NEXT_STYLE = '<svg style="transform:scaleX(-1)" '  # the same arrow, pointing right
+
+
+def video_html(page_dir):
+    base = '../' * len(page_dir.split('/')) if page_dir else ''
+    esc = lambda t: html.escape(t, quote=True)
+    src = lambda v: v if v.startswith('yt:') else f'{base}assets/video/{v}'
+    first = VIDEOS[0]
+    items = ''.join(
+        f'<li><button type="button" class="vp-item" data-src="{esc(src(v))}" data-title="{esc(t)}" data-d="{d}" '
+        f'data-poster="{base}assets/media/{p}"' + (' aria-current="true"' if i == 0 else '') + '>'
+        f'<span class="vp-thumb"><img src="{base}assets/media/{p}" alt="" width="1280" height="720" loading="lazy">'
+        f'<span class="vp-ico"></span><span class="vp-d">{d}</span><span class="vp-on">Now playing</span></span>'
+        f'<span class="vp-t">{esc(t)}</span></button></li>'
+        for i, (t, v, d, p) in enumerate(VIDEOS))
+    loop, poster = VIDEO_HERO
+    return (
+        f'<section id="culcha-video" class="culcha-vpage" aria-labelledby="culcha-video-title" data-vpage>'
+        f'<div class="vp-hero"><video class="vp-hero-bg" src="{base}assets/video/{loop}" poster="{base}assets/media/{poster}" '
+        'autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>'
+        f'<div class="vp-hero-text"><p class="vp-kicker">CULCHA</p><h1 id="culcha-video-title">{VIDEO_TITLE}</h1>'
+        f'<p class="vp-tag">{VIDEO_TAGLINE}</p></div><span class="vp-edge" aria-hidden="true"></span></div>'
+        f'<div class="vp-channel"><img class="vp-logo" src="{base}{FOOTER_LOGO}" alt="" width="92" height="92">'
+        f'<div><h2>{VIDEO_CHANNEL}</h2><p>{VIDEO_LIST_TITLE}</p></div></div>'
+        '<div class="vp-main"><div class="vp-stage" data-vp-stage>'
+        f'<img src="{base}assets/media/{first[3]}" alt="" width="1280" height="720">'
+        f'<button type="button" class="culcha-video-play" aria-label="Play {esc(first[0])}"></button></div>'
+        '<div class="vp-about"><h3>About</h3>'
+        f'<h4>Now Playing</h4><p class="vp-now">{esc(first[0])}</p><p class="vp-now-d">{first[2]}</p>'
+        f'<h4>Channel Description</h4><p>{VIDEO_ABOUT}</p>'
+        f'<h4>Details</h4><p>Videos : {len(VIDEOS)}</p>'
+        f'<p>Contact : <a href="mailto:{VIDEO_CONTACT}">{VIDEO_CONTACT}</a></p></div></div>'
+        '<div class="vp-list-wrap"><div class="culcha-paint" aria-hidden="true"><i></i><i></i><i></i></div>'
+        f'<h2 class="vp-list-title">{VIDEO_LIST_TITLE}</h2><div class="vp-rail">'
+        f'<button type="button" class="vp-arrow vp-prev" aria-label="Previous videos" disabled>{ARROW_SVG}</button>'
+        f'<ul class="vp-list" aria-label="{VIDEO_LIST_TITLE} videos">{items}</ul>'
+        f'<button type="button" class="vp-arrow vp-next" aria-label="More videos">'
+        f'{ARROW_SVG.replace("<svg ", NEXT_STYLE)}</button></div></div></section>')
+
+
 # Exact text replacements in single pages (by page folder); a pair whose old text is gone is skipped.
 PAGE_TEXT = {
-    'oju': [
-        # tagline: drop the "EORAURA™ - " prefix, keep "Celebrating Community & Prosperity through ART!"
-        ('<span style="font-family:playfair display,serif;" class="cului-rich-text__text"><span style="font-weight:normal;" '
-         'class="cului-rich-text__text"><span style="letter-spacing:0.01em;" class="cului-rich-text__text">EORAURA™ -</span>'
-         '</span></span>', ''),
-        ('&nbsp;Celebrating Community', 'Celebrating Community'),
-    ],
 }
 
 # Pages that load the painted design elements (culcha-art.css).
-ART_PAGES = ('', 'space', 'oju', 'festival', 'music', 'eznira', 'ove', 'asha', 'podcast')
+ART_PAGES = ('', 'space', 'video', 'festival', 'music', 'eznira', 'ove', 'asha', 'podcast')
 # Brush strokes paint themselves in (culcha-art.css/js). This runs first thing in <head> so the strokes start
 # unpainted instead of flashing; without culcha-art.js (or with reduced motion) they simply stay painted.
 DRAW_HEAD = ('<script data-culcha-draw>(function(d){if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;'
@@ -380,24 +436,6 @@ PAGE_LAYERS = {
     'eznira': {'comp-lh9d1fv3': '<div class="culcha-paint" aria-hidden="true"><i></i><i></i><i></i></div>'},
     'ove': {'comp-l1gylxoo': '<div class="culcha-paint" aria-hidden="true"><i></i><i></i><i></i></div>'},
     'asha': {'comp-l1gylxoo': '<div class="culcha-paint" aria-hidden="true"><i></i><i></i><i></i></div>'},
-    # Vision hero: the woman being filmed (one of the two photos from the homepage VIDEO section) inside
-    # one broad diagonal brush stroke on white. The sharp photo sits in the solid middle of the stroke
-    # (her face and the camera stay clear of the frayed ends); a blurred copy fills the stroke's ends.
-    'oju': {'comp-l1gyisec': (
-        '<div class="culcha-brush" data-culcha-parallax>'
-        '<img class="culcha-brush-fill" src="{base}assets/media/vision-a-800.jpg" alt="" aria-hidden="true">'
-        '<img class="culcha-brush-photo" src="{base}assets/media/vision-a-1400.jpg" '
-        'srcset="{base}assets/media/vision-a-800.jpg 800w, {base}assets/media/vision-a-1400.jpg 1400w, '
-        '{base}assets/media/vision-a-2000.jpg 2000w" sizes="(max-width: 750px) 100vw, 80vw" '
-        'alt="Smiling woman being filmed outdoors, a camera in the foreground" fetchpriority="high"></div>'),
-        # EORAURA, the section after it: the camera operator (the other VIDEO photo), dimmed under the
-        # white text, in a broad stroke going the other way: it lands on the left and frays to the right.
-        'comp-lf1m9vn2': (
-            '<div class="culcha-brush-left" data-culcha-parallax>'
-            '<img src="{base}assets/media/vision-b-1400.jpg" '
-            'srcset="{base}assets/media/vision-b-800.jpg 800w, {base}assets/media/vision-b-1400.jpg 1400w, '
-            '{base}assets/media/vision-b-2000.jpg 2000w" sizes="100vw" '
-            'alt="Camera operator filming a performer in a studio" loading="lazy"></div>')},
 }
 
 # Downloaded asset folders, named after Wix's CDN hosts -> neutral names.
@@ -804,6 +842,8 @@ def clean_page(doc, page_dir):
     # Page links point at folders, without "index.html": "../music/index.html" -> "../music/".
     doc = re.sub(r'(href=")((?:\.\./|[\w-]+/)*)index\.html(?=["#?])',
                  lambda m: m.group(1) + (m.group(2) or './'), doc)
+    # Links to the Vision page's old address (/oju) -> /video.
+    doc = re.sub(r'(href="(?:\.\./)*)oju/', r'\1video/', doc)
     # Videos still on Wix's servers -> local compressed copies.
     doc = WIX_URL.sub(lambda m: rel(local_video(m.group(0))) if local_video(m.group(0)) else m.group(0), doc)
     doc = re.sub(r'(<style[^>]*>)(.*?)(</style>)', lambda m: m.group(1) + clean_text_asset(m.group(2)) + m.group(3), doc, flags=re.S)
@@ -856,6 +896,10 @@ def main():
     if os.path.exists(manifest):
         os.remove(manifest)
     move_asset_folders()
+    # The Vision page moved from /oju to /video (nginx.conf redirects the old address): a fresh clone brings /oju back.
+    if os.path.isdir(os.path.join(SITE, 'oju')):
+        shutil.rmtree(os.path.join(SITE, 'video'), ignore_errors=True)
+        os.rename(os.path.join(SITE, 'oju'), os.path.join(SITE, 'video'))
     make_favicon()
     here = os.path.dirname(os.path.abspath(__file__))
     for name in ('culcha-art.css', 'culcha-art.js', 'culcha-header.css', 'culcha-header.js'):
@@ -877,6 +921,14 @@ def main():
         dst = os.path.join(SITE, 'assets', 'audio', name)
         if not os.path.exists(dst) or os.path.getsize(dst) != os.path.getsize(os.path.join(audio_src, name)):
             shutil.copyfile(os.path.join(audio_src, name), dst)
+    # Videos for the Video page: scripts/assets/video -> assets/video.
+    video_src = os.path.join(photo_src, 'video')
+    videos = sorted(n for n in os.listdir(video_src) if n.endswith('.mp4'))
+    os.makedirs(os.path.join(SITE, 'assets', 'video'), exist_ok=True)
+    for name in videos:
+        dst = os.path.join(SITE, 'assets', 'video', name)
+        if not os.path.exists(dst) or os.path.getsize(dst) != os.path.getsize(os.path.join(video_src, name)):
+            shutil.copyfile(os.path.join(video_src, name), dst)
     for root, _, files in os.walk(os.path.join(SITE, 'assets')):
         for name in files:
             if name.endswith(('.css', '.js')):
@@ -897,6 +949,7 @@ def main():
     own = [f'assets/{n}' for n in ('culcha-art.css', 'culcha-art.js', 'culcha-header.css', 'culcha-header.js', 'culcha-menu.js')]
     own += [f'assets/media/{n}' for n in photos]
     own += [f'assets/audio/{n}' for n in audio]
+    own += [f'assets/video/{n}' for n in videos]
     versions = {o: file_version(os.path.join(SITE, o)) for o in own}
 
     pages = []
