@@ -466,18 +466,24 @@ ABOUT_ROWS = [
         'Through innovative projects, collaborative partnerships, and grassroots initiatives, CULCHA Foundation envisions a '
         'future where art and culture are celebrated as essential pillars of a thriving and equitable society.'],
      'about-vision.jpg', 'Smiling woman being filmed outdoors, a camera in the foreground', None),
-    ('activities', 'Activities', [
-        'Supported by thousands of volunteers worldwide, CULCHA Foundation has commenced quarterly impactful projects, '
-        'programs, and events: Music (ORIJIN), Art &amp; Social Outreach Initiative, #ForTheCULCHA, and our annual CULCHA Fest.',
-        'These activities embrace ethical creativity and democratize access to cultural richness through technology-driven '
-        'preservation and promotion of traditional practices in all their depths and glory.'],
+    # (key 'activities' keeps the row's styling; the row is now Programs/Projects)
+    ('activities', 'Programs/<wbr>Projects', [
+        'Supported by thousands of volunteers worldwide, CULCHA Foundation runs impactful projects, programs and events '
+        'every quarter: Music (ORIJIN), the Art &amp; Social Outreach Initiative, #ForTheCULCHA and our annual CULCHA Fest.',
+        'These activities embrace ethical creativity and democratize access to cultural richness, using technology to '
+        'preserve and promote traditional practices in all their depth and glory.',
+        'At the core of everything CULCHA Foundation does is expert leadership, guided by core values that reflect our '
+        'commitment to social reform, inclusivity and transcending human experience.'],
      'about-activities.jpg', 'Musician in a white head wrap playing an acoustic guitar', None),
 ]
-ABOUT_PROGRAMS = ('Programs/<wbr>Projects',
-                  'At the core of CULCHA Foundation activities is the expertise and leadership of SA-RA. CULCHA Foundation '
-                  'programs and projects are guided by a set of core values that reflect its commitment to social reform, '
-                  'inclusivity, and transcending human experience.',
-                  'about-programs.jpg', 'Guests at long white tables at an evening garden dinner')
+# The full-width photo section at the end: the Eco-Volunteers photo and paragraph from the Volunteer page
+ABOUT_PROGRAMS = ('Eco-Volunteers',
+                  'Imagine, for a change, a community that is truly ECO-Conscious and not just commercially "green." Our '
+                  'concern about the environment overrides obsessing over monetary gains. All year round we encourage '
+                  'interested youths to contribute their service, passion and talents to our environmental (i.e. farming, '
+                  'cleanup etc.) initiatives in exchange for full access to our resources and apprenticeship opportunities '
+                  'with any of our projects. We are 100% all about the green!',
+                  'about-eco.jpg', 'Volunteers collecting litter in white bags across a wide green lawn in town')
 
 
 def about_html(page_dir):
@@ -496,6 +502,7 @@ def about_html(page_dir):
                  + '</div></article>')
     loop, poster = ABOUT_HERO
     ph, ptext, pphoto, palt = ABOUT_PROGRAMS
+    pw, ph_ = sizes(pphoto)
     return (
         '<section id="culcha-about" class="culcha-about" aria-labelledby="culcha-about-title">'
         f'<div class="ab-hero"><video class="ab-hero-bg" src="{base}assets/video/{loop}" poster="{media(poster)}" '
@@ -506,7 +513,7 @@ def about_html(page_dir):
         f'<img class="ab-mark" src="{base}{FOOTER_LOGO}" alt="" width="200" height="200">'
         f'<p class="ab-kicker2">Transcending Human Experience</p><p class="ab-lead">{ABOUT_INTRO}</p></div>'
         f'<div class="ab-rows">{rows}</div>'
-        f'<div class="ab-programs"><img src="{media(pphoto)}" alt="{html.escape(palt)}" width="1920" height="1080" loading="lazy">'
+        f'<div class="ab-programs"><img src="{media(pphoto)}" alt="{html.escape(palt)}" width="{pw}" height="{ph_}" loading="lazy">'
         f'<div class="ab-programs-text"><h2>{ph}</h2><p>{ptext}</p></div></div></section>')
 
 

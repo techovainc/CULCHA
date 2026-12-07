@@ -117,12 +117,13 @@
 }
 #comp-lxfdrrqc { translate: 0 24px; }  /* "Embody Your True Potential": room for the underline */
 
-/* 2. The sanctuary section: a swash behind the photos that lands lower left with a tapered brush start and runs off
- *    the right edge of the page (so it never ends in a cut); kept clear of the section's top and bottom */
+/* 2. The sanctuary section: a swash that comes in from the left edge under the text, sweeps up behind the photos and
+ *    runs off the right edge, so neither end of it is in view (art/generate.py swash_through; the mask's box is the
+ *    section widened by 3% each side, as the curve there is drawn) */
 #comp-lxn4k55r { isolation: isolate; overflow-x: clip; }
 #comp-lxn4k55r > :not([id^="bgLayers"]) { position: relative; z-index: 1; }
 #comp-lxn4k55r::after {
-  left: 31%; right: -3%; top: 5%; bottom: 3%;
+  left: -3%; right: -3%; top: 0; bottom: 0;
   opacity: .92;
   background: linear-gradient(120deg, var(--art-gold), var(--art-red));
   -webkit-mask-image: url(art/swash-off-mask.svg); mask-image: url(art/swash-off-mask.svg);
@@ -174,7 +175,7 @@
   #comp-l1gyjn2k::after { width: min(300px, 84%); height: 16px; bottom: -14px; }
   #comp-lxfdrrqc { translate: 0 18px; }
   #comp-lxn4k55r::after {
-    left: 0; right: -4%; top: 40%; bottom: 2%;
+    left: -4%; right: -4%; top: 0; bottom: 0;
     -webkit-mask-image: url(art/swash-v-off-mask.svg); mask-image: url(art/swash-v-off-mask.svg);
   }
   #comp-l1gyjpl8::after { height: 15px; bottom: -10px; }
@@ -442,7 +443,7 @@
 .ab-btn:hover, .ab-btn:focus-visible { background: #E8BE4D; color: #111; }
 /* Programs/Projects: the garden dinner, full width, the text over its darkened lower half */
 .ab-programs { position: relative; display: flex; align-items: flex-end; justify-content: center; min-height: min(86vh, 820px); margin-top: 40px; overflow: hidden; color: #fff; text-align: center; }
-.ab-programs > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; display: block; }
+.ab-programs > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; display: block; }
 .ab-programs::before {
   content: ""; position: absolute; inset: 0; z-index: 1;
   background: linear-gradient(180deg, #fff 0, rgba(255, 255, 255, 0) 12%, rgba(0, 0, 0, 0) 35%, rgba(0, 0, 0, .78) 85%);
@@ -465,7 +466,9 @@
   .ab-text h2 { margin-bottom: 34px; }
   .ab-founder .ab-text::before { height: 54px; font-size: 110px; }
   .ab-programs { min-height: 92vh; }
-  .ab-programs > img { object-position: 60% 50%; }
+  .ab-programs > img { object-position: 42% 40%; }
+  /* the paragraph runs higher up the photo on phones: darken from higher up, so it stays readable over the sky */
+  .ab-programs::before { background: linear-gradient(180deg, #fff 0, rgba(255, 255, 255, 0) 8%, rgba(0, 0, 0, .25) 18%, rgba(0, 0, 0, .72) 38%, rgba(0, 0, 0, .82) 100%); }
   .ab-programs-text { padding: 0 22px 80px; }
   .ab-programs h2 { font-size: 34px; }
   /* photos a little narrower, so the paint behind them shows at the sides */
@@ -685,7 +688,6 @@ html.cd-js :is(.culcha-paint i, .culcha-brush, .culcha-brush-left).cd-on {
 @media (max-width: 750px) {
   /* on phones the swashes run top to bottom */
   #comp-l4kh7075, #comp-lep3b53k, #comp-lep38opl { --cd-from: inset(-50% -50% 100% -50%); }
-  #comp-lxn4k55r { --cd-from: inset(100% -50% -50% -50%); }  /* lands at the bottom, runs up off the page */
 }
 
 /* ---------- Dot ornaments fall in as paint drops ----------

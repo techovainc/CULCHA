@@ -76,17 +76,54 @@ def swash(name, w, h, angle, length, thick, wave, seed):
     write(name, body, w, h)
 
 
-def swash_off(name, w, h, angle, thick, wave, seed, start=(0.06, 0.86)):
-    """One sweeping stroke that lands with a tapered brush start inside the box and runs out through its right edge
-    (meant to sit flush with, or past, the page edge, so the stroke runs off the page instead of ending in a cut)."""
+def swash_through(name, w, h, path, thick, seed, pad=0.03, ribbons=16):
+    """One sweeping stroke whose ends both lie outside the box, so it runs off the page at both ends with no start or
+    end in view. path = (y_left, y_right, rise_from, rise_to), in shares of the section it is drawn on: the stroke's
+    middle runs level at y_left, rises smoothly between x = rise_from and rise_to, then runs on at y_right. The box is
+    the section widened by pad on each side (the CSS puts it there); thick is a share of the section's height.
+    Drawn as side-by-side ribbons with dry gaps between some of them, so the bristle streaks follow the stroke."""
     rng = random.Random(seed)
-    sx, sy = start[0] * w, start[1] * h
-    a = math.radians(angle)
-    length = (w - sx) / math.cos(a) * 1.6  # long enough that its far (tapered) end lies well outside the box
-    shape = stroke_shape(rng, length, thick, y0=0, wave=wave, waves=0.6, taper=0.14, steps=160)
-    body = brush_filter('f', streak_freq='0.0015 0.08', edge=18, dry=0.2, seed=seed) + \
-        f'<g transform="translate({sx:.1f} {sy:.1f}) rotate({angle})"><polygon points="{pts(shape)}" fill="#000" filter="url(#f)"/></g>'
-    write(name, body, w, h)
+    y_l, y_r, r0, r1 = path
+
+    def at(xs):  # share of the section across -> point in the box
+        k = min(1.0, max(0.0, (xs - r0) / (r1 - r0)))
+        return (xs + pad) / (1 + 2 * pad) * w, (y_l + (y_r - y_l) * k * k * (3 - 2 * k)) * h
+    steps = 220
+    spine = []
+    for i in range(steps + 1):
+        xs = -pad - 0.04 + (1 + 2 * pad + 0.08) * i / steps
+        x, y = at(xs)
+        xa, ya = at(xs - 0.002)
+        xb, yb = at(xs + 0.002)
+        dx, dy = xb - xa, yb - ya
+        n = math.hypot(dx, dy) or 1
+        half = thick * h / 2 * (1 + 0.08 * math.sin(i / steps * 7.0 + seed) + rng.uniform(-0.03, 0.03))
+        spine.append((x, y, -dy / n, dx / n, half))
+    # dry gaps: some ribbon boundaries open into a thin gap over part of the stroke's length
+    gaps = []
+    for k in range(1, ribbons):
+        if rng.random() < 0.45:
+            gaps.append((k, rng.uniform(0.1, 0.9), rng.uniform(0.15, 0.5), rng.uniform(0.006, 0.016)))
+
+    def gap_at(k, t):
+        return sum(g * max(0.0, 1 - abs(t - c) / span) for kk, c, span, g in gaps if kk == k)
+
+    body = ('<filter id="f" x="-5%" y="-20%" width="110%" height="140%">'
+            f'<feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="3" seed="{seed}" result="n1"/>'
+            '<feDisplacementMap in="SourceGraphic" in2="n1" scale="16" xChannelSelector="R" yChannelSelector="G"/></filter>'
+            '<g filter="url(#f)">')
+    for k in range(ribbons):
+        lo, hi = -1 + 2 * k / ribbons, -1 + 2 * (k + 1) / ribbons
+        a_side, b_side = [], []
+        for i, (x, y, nx, ny, half) in enumerate(spine):
+            t = i / steps
+            # neighbours overlap a little, so only the dry gaps open (no hairline seams)
+            o1 = (lo + (gap_at(k, t) if k else 0)) * half - (0.8 if k else 0)
+            o2 = (hi - (gap_at(k + 1, t) if k + 1 < ribbons else 0)) * half + (0.8 if k + 1 < ribbons else 0)
+            a_side.append((x + nx * o1, y + ny * o1))
+            b_side.append((x + nx * o2, y + ny * o2))
+        body += f'<polygon points="{pts(a_side + b_side[::-1])}" fill="#000"/>'
+    write(name, body + '</g>', w, h)
 
 
 def bristle_bundle(rng, x0, reach, w, cy, thick, tilt=0.0, bow=0.0, density=2.6, ragged=0.0, start=0.0, corner=0.0):
@@ -289,9 +326,10 @@ if __name__ == '__main__':
     broad_stroke('broad-stroke-lm-mask.svg', 400, 480, seed=87, thick=420, angle=-6, core=0.86, mirror=False, start=0.08, corner=0.16, ragged=0.6, reach=0.96)
     swash('swash-mask.svg', 1440, 1024, angle=-24, length=1750, thick=300, wave=40, seed=13)
     swash('swash-v-mask.svg', 390, 1300, angle=-72, length=1500, thick=250, wave=26, seed=17)
-    # CULCHA Space, the sanctuary section: the swash behind the photos, landing lower left and running off the page
-    swash_off('swash-off-mask.svg', 1000, 700, angle=-24, thick=230, wave=22, seed=13)
-    swash_off('swash-v-off-mask.svg', 390, 1000, angle=-62, thick=190, wave=14, seed=17, start=(0.08, 0.9))
+    # CULCHA Space, the sanctuary section: the swash behind the photos, running off the page at both ends
+    # (level under the text, then up behind the photos and off the right edge)
+    swash_through('swash-off-mask.svg', 1526, 667, (0.865, 0.2, 0.4, 1.0), thick=0.16, seed=13)
+    swash_through('swash-v-off-mask.svg', 421, 593, (0.93, 0.45, 0.15, 1.0), thick=0.11, seed=17, pad=0.04)
     torn_edge()
     dots()
     timeline_line()
