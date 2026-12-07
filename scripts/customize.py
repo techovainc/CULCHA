@@ -7,7 +7,7 @@
 2. Menu tray built from MENU (CULCHA folder after ART).
 3. Adds assets/culcha-menu.js so the tray and dropdown work without Wix.
 4. Replaces Wix's "403 Forbidden" pages (PLACEHOLDERS) with a CULCHA "coming soon" page.
-5. Hero backgrounds (HEROES: homepage, CULCHA Space) -> local photos, framed on their focal point on every screen size.
+5. Hero backgrounds (HEROES: homepage, CULCHA Space, Volunteer) -> local photos, framed on their focal point on every screen size.
 6. Design elements on ART_PAGES (homepage, CULCHA Space): assets/culcha-art.css + painted SVGs in assets/art.
 7. Header on every page: transparent at the top, pinned and white once scrolled (culcha-header.css/.js).
 8. Removes REMOVE_ELEMENTS (Wix-only widgets such as the member login) from every page, and
@@ -92,6 +92,9 @@ HEROES = [
     # photo on black that was the homepage's ART tile.
     {'page': 'space', 'section': 'comp-leku7vvo', 'image': 'space-art', 'widths': (800, 1400, 1805), 'focus': '50% 45%',
      'alt': 'Black and white photo of a dancer arching backwards on a black background'},
+    # Volunteer page hero: volunteers hanging a painting on a wooden frame outdoors (under the logo and Reach 1 Teach 1 Each 1)
+    {'page': 'volunteer', 'section': 'comp-l1gyip9x', 'image': 'volunteer-hero', 'widths': (800, 1366), 'focus': '50% 30%', 'shade': 0.6,
+     'alt': 'Volunteers hanging a large black and white painting on a wooden frame outdoors, one standing on a table'},
     # CULCHA Space, last section (now "Activities"): two women in white embracing on a lawn, in place of the spa video
     {'page': 'space', 'section': 'comp-l1gyjpky', 'image': 'space-activities', 'widths': (800, 1400, 2000), 'focus': '42% 40%',
      'lazy': True, 'alt': 'Two women dressed in white embracing on a sunlit lawn in front of trees'},
