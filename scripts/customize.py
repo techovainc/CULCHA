@@ -359,7 +359,7 @@ def podcast_html(page_dir):
 VIDEO_TITLE = 'Video'
 VIDEO_CHANNEL = 'FOR THE CULCHA'
 VIDEO_LIST_TITLE = 'FOR THE CULCHA™'
-VIDEO_ABOUT = 'A Media Production Project telling stories of the PAST, PRESENT &amp; FUTURE.'  # the page's own description
+VIDEO_ABOUT = 'A media production project telling stories of the PAST, documenting the PRESENT, while curating the CULCHA!'
 VIDEO_TAGLINE = 'Celebrating Community &amp; Prosperity through <span>ART!</span>'
 VIDEO_CONTACT = 'Info@Culcha.org'
 VIDEO_HERO = ('video-hero-loop.mp4', 'video-hero.jpg')
