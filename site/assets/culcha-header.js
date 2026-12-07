@@ -176,3 +176,16 @@
     }
   }
 })();
+
+/* Who We Are page: the hero's silent film loop stays still for visitors who prefer less motion, and pauses while scrolled away. */
+(function () {
+  var v = document.querySelector('.ab-hero-bg');
+  if (!v) return;
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); return; }
+  if (!('IntersectionObserver' in window)) return;
+  new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (e.isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause();
+    });
+  }).observe(v);
+})();

@@ -37,7 +37,7 @@ MENU = [
     ('music', 'MUSIC', [('podcast', 'Podcast')]),
     ('asetan', 'ART', [('video', 'Vision')]),
     (None, 'CULCHA', [
-        ('weare', 'WHO WE ARE'),
+        ('about', 'Who We Are'),
         ('space', 'CULCHA Space'),
         ('donate', 'Contribute'),
         ('volunteer', 'Volunteer'),
@@ -45,6 +45,10 @@ MENU = [
     ]),
     ('festival', 'FESTIVAL', None),
 ]
+
+# Pages served at a new address: Wix folder -> our folder. The script renames the folder and rewrites links;
+# nginx.conf redirects the old address.
+PAGE_MOVES = {'oju': 'video', 'weare': 'about'}
 
 # Footer on every page: logo, then these columns left to right (stacked on phones), then the copyright.
 # Each column: (heading, link target or None, lines). A link target is a page folder plus optional #anchor,
@@ -112,6 +116,16 @@ PAGE_REMOVE = {
         'comp-lsy8efrc': 'PLAYLIST / PODCASTS / FESTIVAL tiles section',
         'comp-lpasp2bd': 'Selector/DJ section',
         'comp-lswx44eu': 'artist photo strip (EZNIRA, ASHA, Chris Ove): now vinyl records, see VINYLS',
+    },
+    'about': {
+        'comp-l1gymvff': 'hero ("Where It All Started" on the market video): rebuilt in ABOUT, see about_html',
+        'comp-lya5yyhx': 'intro (Music Art & Culture Foundation...): rebuilt in ABOUT',
+        'comp-lyagd8yh': 'Founder: rebuilt in ABOUT',
+        'comp-lyaegvl3': 'Mission: rebuilt in ABOUT',
+        'comp-lyanjo6n': 'Vision: rebuilt in ABOUT',
+        'comp-lyanrdf0': 'Activities: rebuilt in ABOUT',
+        'comp-lyapiiep': 'Programs/Projects: rebuilt in ABOUT',
+        'comp-l1gyn7gi': 'empty section',
     },
     'video': {
         'comp-l1gyisec': 'Vision hero (space video, later the woman being filmed): the page is a video channel now',
@@ -338,6 +352,7 @@ PAGE_INSERT = {
     'music': [('after:comp-lpasxmfo', vinyls_html)],   # after ORIJIN, where the artist photo strip was (see PAGE_REMOVE)
     'podcast': [(':start', lambda page_dir: podcast_html(page_dir))],   # ':start' = first section of the page
     'video': [(':start', lambda page_dir: video_html(page_dir))],
+    'about': [(':start', lambda page_dir: about_html(page_dir))],
 }
 
 
@@ -412,12 +427,89 @@ def video_html(page_dir):
         f'{ARROW_SVG.replace("<svg ", NEXT_STYLE)}</button></div></div></section>')
 
 
+# Who We Are page (/about; the Wix page was /weare): the page's own words and photos, rebuilt in the site's style.
+# A silent loop of the Guyana market film behind "Where It All Started", the foundation's introduction on soft paint,
+# then Founder, Mission, Vision and Activities as photo + text rows (each photo on a stroke of paint in its own
+# colour, the rows alternating sides), and Programs/Projects over a full-width photo.
+# Photos: scripts/assets/about-*.jpg (from the Wix originals); rows: (key, heading, paragraphs, photo, alt, link).
+ABOUT_HERO = ('about-hero-loop.mp4', 'about-hero.jpg')
+ABOUT_INTRO = ('<strong>Music Art &amp; Culture Foundation</strong>, fondly known as <strong>CULCHA Foundation</strong>, '
+               'is a creative and cultural incubator designed to leverage the influence and resources of artists to drive '
+               'meaningful philanthropic contributions and inspire a culture of giving within the <em>culcha</em>*.')
+ABOUT_ROWS = [
+    ('founder', 'Founder', [
+        'Starting from a young age, I learned the importance of giving back from my mother, who ensured that my birthdays '
+        'became more than just a celebration for me; they became an opportunity to share joy by giving gifts and providing '
+        'meals for the children in the community and at the local orphanage.',
+        'Rather than shying away from or stigmatizing integral practices of my <em>culcha</em>*, I embrace and enrich them.'],
+     'about-founder.jpg', 'SA-RA seated in meditation in white robes and a violet head wrap; as seen on FOX, CBS and NBC',
+     ('sa-ra', 'Read More')),
+    ('mission', 'Mission', [
+        "Inspired to create a culture of giving within the community, CULCHA Foundation's mission is to harness the power "
+        'of creativity as a catalyst for positive social change. By dedicating just 1% of business to philanthropic causes, '
+        'artists have the power to lift millions out of extreme situations worldwide.',
+        'By providing a platform for artists to be seen and engage with their communities, CULCHA Foundation seeks to foster '
+        'a sense of conscious capitalism. We aim to inspire creatives to set a new benchmark for meaningful social impact '
+        'and empathy.'],
+     'about-mission.jpg', 'Hands adorned with rings holding an embroidered jewel box', None),
+    ('vision', 'Vision', [
+        'At the heart of CULCHA Foundation’s vision is a world where creativity and compassion intersect to create a lasting '
+        'impact.',
+        'Through innovative projects, collaborative partnerships, and grassroots initiatives, CULCHA Foundation envisions a '
+        'future where art and culture are celebrated as essential pillars of a thriving and equitable society.'],
+     'about-vision.jpg', 'Smiling woman being filmed outdoors, a camera in the foreground', None),
+    ('activities', 'Activities', [
+        'Supported by thousands of volunteers worldwide, CULCHA Foundation has commenced quarterly impactful projects, '
+        'programs, and events: Music (ORIJIN), Art &amp; Social Outreach Initiative, #ForTheCULCHA, and our annual CULCHA Fest.',
+        'These activities embrace ethical creativity and democratize access to cultural richness through technology-driven '
+        'preservation and promotion of traditional practices in all their depths and glory.'],
+     'about-activities.jpg', 'Musician in a white head wrap playing an acoustic guitar', None),
+]
+ABOUT_PROGRAMS = ('Programs/<wbr>Projects',
+                  'At the core of CULCHA Foundation activities is the expertise and leadership of SA-RA. CULCHA Foundation '
+                  'programs and projects are guided by a set of core values that reflect its commitment to social reform, '
+                  'inclusivity, and transcending human experience.',
+                  'about-programs.jpg', 'Guests at long white tables at an evening garden dinner')
+
+
+def about_html(page_dir):
+    base = '../' * len(page_dir.split('/')) if page_dir else ''
+    media = lambda n: f'{base}assets/media/{n}'
+    sizes = lambda n: Image.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'assets', n)).size
+    rows = ''
+    for i, (key, head, paras, photo, alt, link) in enumerate(ABOUT_ROWS):
+        w, h = sizes(photo)
+        rows += (f'<article class="ab-row ab-{key}' + (' ab-flip' if i % 2 == 0 else '') + f'" aria-labelledby="ab-{key}">'
+                 f'<figure class="ab-photo"><div class="culcha-paint" aria-hidden="true"><i></i></div>'
+                 f'<img src="{media(photo)}" alt="{html.escape(alt)}" width="{w}" height="{h}" loading="lazy"></figure>'
+                 f'<div class="ab-text"><p class="ab-num">{i + 1:02d}</p><h2 id="ab-{key}">{head}</h2>'
+                 + ''.join(f'<p>{p}</p>' for p in paras)
+                 + (f'<a class="ab-btn" href="{page_href(page_dir, link[0])}">{link[1]}</a>' if link else '')
+                 + '</div></article>')
+    loop, poster = ABOUT_HERO
+    ph, ptext, pphoto, palt = ABOUT_PROGRAMS
+    return (
+        '<section id="culcha-about" class="culcha-about" aria-labelledby="culcha-about-title">'
+        f'<div class="ab-hero"><video class="ab-hero-bg" src="{base}assets/video/{loop}" poster="{media(poster)}" '
+        'autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>'
+        '<div class="ab-hero-text"><p class="ab-kicker">Who We Are</p><h1 id="culcha-about-title">Where It All Started</h1></div>'
+        '<span class="ab-edge" aria-hidden="true"></span></div>'
+        '<div class="ab-intro"><div class="culcha-paint" aria-hidden="true"><i></i><i></i><i></i></div>'
+        f'<img class="ab-mark" src="{base}{FOOTER_LOGO}" alt="" width="200" height="200">'
+        f'<p class="ab-kicker2">Transcending Human Experience</p><p class="ab-lead">{ABOUT_INTRO}</p></div>'
+        f'<div class="ab-rows">{rows}</div>'
+        f'<div class="ab-programs"><img src="{media(pphoto)}" alt="{html.escape(palt)}" width="1920" height="1080" loading="lazy">'
+        f'<div class="ab-programs-text"><h2>{ph}</h2><p>{ptext}</p></div></div></section>')
+
+
 # Exact text replacements in single pages (by page folder); a pair whose old text is gone is skipped.
 PAGE_TEXT = {
+    'about': [('<title>WE ARE | CULCHA</title>', '<title>Who We Are | CULCHA</title>'),
+              ('content="WE ARE | CULCHA"', 'content="Who We Are | CULCHA"')],
 }
 
 # Pages that load the painted design elements (culcha-art.css).
-ART_PAGES = ('', 'space', 'video', 'festival', 'music', 'eznira', 'ove', 'asha', 'podcast')
+ART_PAGES = ('', 'space', 'video', 'about', 'festival', 'music', 'eznira', 'ove', 'asha', 'podcast')
 # Brush strokes paint themselves in (culcha-art.css/js). This runs first thing in <head> so the strokes start
 # unpainted instead of flashing; without culcha-art.js (or with reduced motion) they simply stay painted.
 DRAW_HEAD = ('<script data-culcha-draw>(function(d){if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;'
@@ -842,8 +934,9 @@ def clean_page(doc, page_dir):
     # Page links point at folders, without "index.html": "../music/index.html" -> "../music/".
     doc = re.sub(r'(href=")((?:\.\./|[\w-]+/)*)index\.html(?=["#?])',
                  lambda m: m.group(1) + (m.group(2) or './'), doc)
-    # Links to the Vision page's old address (/oju) -> /video.
-    doc = re.sub(r'(href="(?:\.\./)*)oju/', r'\1video/', doc)
+    # Links to pages' old addresses -> their new ones (PAGE_MOVES).
+    for old, new in PAGE_MOVES.items():
+        doc = re.sub(r'(href="(?:\.\./)*)' + old + '/', r'\g<1>' + new + '/', doc)
     # Videos still on Wix's servers -> local compressed copies.
     doc = WIX_URL.sub(lambda m: rel(local_video(m.group(0))) if local_video(m.group(0)) else m.group(0), doc)
     doc = re.sub(r'(<style[^>]*>)(.*?)(</style>)', lambda m: m.group(1) + clean_text_asset(m.group(2)) + m.group(3), doc, flags=re.S)
@@ -896,10 +989,11 @@ def main():
     if os.path.exists(manifest):
         os.remove(manifest)
     move_asset_folders()
-    # The Vision page moved from /oju to /video (nginx.conf redirects the old address): a fresh clone brings /oju back.
-    if os.path.isdir(os.path.join(SITE, 'oju')):
-        shutil.rmtree(os.path.join(SITE, 'video'), ignore_errors=True)
-        os.rename(os.path.join(SITE, 'oju'), os.path.join(SITE, 'video'))
+    # Pages with a new address (PAGE_MOVES): a fresh clone brings the old folder back.
+    for old, new in PAGE_MOVES.items():
+        if os.path.isdir(os.path.join(SITE, old)):
+            shutil.rmtree(os.path.join(SITE, new), ignore_errors=True)
+            os.rename(os.path.join(SITE, old), os.path.join(SITE, new))
     make_favicon()
     here = os.path.dirname(os.path.abspath(__file__))
     for name in ('culcha-art.css', 'culcha-art.js', 'culcha-header.css', 'culcha-header.js'):
