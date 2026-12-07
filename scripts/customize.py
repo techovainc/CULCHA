@@ -550,6 +550,40 @@ def space_intro(doc, page_dir):
     return doc[:a] + new + doc[end:]
 
 
+# Volunteer page, the section under the hero: rebuilt in the Who We Are style (culcha-art.css). The Eco-Volunteers card is
+# gone (its photo and words are on Who We Are now); Skill-based Volunteers is one photo + text row, its photo (paint
+# buckets) on a stroke of paint, with the Register button (the Google form) under its words.
+VOLUNTEER = ('comp-lkqv12ao', 'Skill-based Volunteers',
+             'Culcha Foundation is entirely operated by skill-based volunteers. We are looking for willing, qualified '
+             'individuals, and the balance of projects allows us to tailor activity to one&#39;s comfortability. Program '
+             'and event volunteers are offered first-hand experience of creating CULCHA events &amp; programs.',
+             'volunteer-skill.jpg', 'Open cans of yellow and pink paint splattered with colour, seen from above',
+             'http://docs.google.com/forms/d/e/1FAIpQLScMkmdn3M-X8UCA-rvkqssRr1r5CJgr5blyKYnVnF2sQxZ8qg/viewform')
+
+
+def volunteer_section(doc, page_dir):
+    if page_dir != 'volunteer':
+        return doc
+    sid, head, text, photo, alt, form = VOLUNTEER
+    k = doc.find(f'<section id="{sid}"')
+    if k < 0:
+        return doc
+    end = doc.find('</section>', k)
+    a = min(i for i in (doc.find('<div data-testid="responsive-container-content"', k, end),
+                        doc.find('<div class="culcha-about culcha-volunteer"', k, end)) if i >= 0)
+    w, h = Image.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'assets', photo)).size
+    new = ('<div class="culcha-about culcha-volunteer">'
+           '<div class="vo-head"><div class="culcha-paint" aria-hidden="true"><i></i><i></i><i></i></div>'
+           '<h2 id="vo-title">Volunteer</h2></div>'
+           '<div class="ab-rows"><article class="ab-row ab-skill" aria-labelledby="vo-skill">'
+           '<figure class="ab-photo"><div class="culcha-paint" aria-hidden="true"><i></i></div>'
+           f'<img src="../assets/media/{photo}" alt="{html.escape(alt)}" width="{w}" height="{h}" loading="lazy"></figure>'
+           f'<div class="ab-text"><h2 id="vo-skill">{head}</h2><p>{text}</p>'
+           f'<a class="ab-btn" href="{form}" target="_blank" rel="noreferrer noopener">Register</a></div>'
+           '</article></div></div>')
+    return doc[:a] + new + doc[end:]
+
+
 # Exact text replacements in single pages (by page folder); a pair whose old text is gone is skipped.
 PAGE_TEXT = {
     'space': [('>Book A Consultation</span>', '>Activities</span>'),
@@ -561,7 +595,7 @@ PAGE_TEXT = {
 }
 
 # Pages that load the painted design elements (culcha-art.css).
-ART_PAGES = ('', 'space', 'video', 'about', 'festival', 'music', 'eznira', 'ove', 'asha', 'podcast')
+ART_PAGES = ('', 'space', 'video', 'about', 'festival', 'music', 'eznira', 'ove', 'asha', 'podcast', 'volunteer')
 # Brush strokes paint themselves in (culcha-art.css/js). This runs first thing in <head> so the strokes start
 # unpainted instead of flashing; without culcha-art.js (or with reduced motion) they simply stay painted.
 # Every page: words and headlines fade in as they come into view (culcha-header.css/js). This runs first thing in
@@ -1138,6 +1172,7 @@ def main():
         doc = insert_player(doc, page_dir)
         doc = insert_bio(doc, page_dir)
         doc = space_intro(doc, page_dir)
+        doc = volunteer_section(doc, page_dir)
         for a, b in PAGE_TEXT.get(page_dir, []):
             doc = doc.replace(a, b)
         if '<header' in doc and 'culcha-header.css' not in doc:
