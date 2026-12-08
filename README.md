@@ -83,7 +83,8 @@ npm run customize    # re-apply CULCHA's edits (see below)
 - It removes Wix from the site's code:
   - Wix meta tags, build comments and links.
   - Wix's favicon, replaced with one made from the CULCHA logo.
-  - The logo: the gold medallion (`scripts/assets/culcha-medallion-{320,900}.webp`, transparent) replaces every copy of the old Wix logo files (`LOGO_SWAP` / `swap_logo()` in the script): the header, the big logo on the homepage and Foundation page (shown whole, not cropped), the menu tray, the footer and the Who We Are and Video page marks. The favicon is made from it too, and is remade whenever the logo file changes.
+  - The logo: the gold medallion (`scripts/assets/culcha-medallion-{320,900}.webp`, transparent) replaces every copy of the old Wix logo files (`LOGO_SWAP` / `swap_logo()` in the script): the header, the big logo on the Foundation page (shown whole, not cropped), the menu tray, the footer and the Who We Are and Video page marks. The favicon is made from it too, and is remade whenever the logo file changes.
+  - The homepage opens on a loading screen (`LOADER_*` in the script): the medallion on black, gently glowing, which slides up to reveal the page once it has loaded (shown for at least 1.4 s, never more than 5 s; a fade instead for visitors who prefer reduced motion; skipped without JavaScript). The big logo that sat over the guitar photo is removed (`PAGE_REMOVE`).
   - Asset folder names, which become `assets/media`, `assets/static`, `assets/site` and `assets/video`.
   - Class and variable names (`wix` becomes `cul`).
   - The canonical and share links, which now point to culcha.org.

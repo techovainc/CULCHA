@@ -118,6 +118,7 @@ PAGE_REMOVE = {
         'comp-lsq2kstn': 'three photo tiles after the hero (their painted blocks moved to "Shaping CULCHA")',
         'comp-l4ih0vn7': 'sound bowl + singer photos above MUSIC (the singer is now the MUSIC background)',
         'comp-l1gyl2fq3': 'arrow under "Shaping CULCHA" (the dot ornament sits there now, see culcha-art.css)',
+        'comp-ldip2x7n': 'the big logo over the guitar photo (the medallion shows on the loading screen instead, see LOADER_*)',
     },
     'ove': {'comp-l1gylzd3': 'section holding only the Wix "Bio" button (now in the hero, see ARTIST_BIOS)'},
     'eznira': {'comp-lxlsmp8p': 'section holding only the Wix "Bio" button (now in the hero, see ARTIST_BIOS)'},
@@ -731,6 +732,28 @@ DRAW_HEAD = ('<script data-culcha-draw>(function(d){if(window.matchMedia&&matchM
              'd.classList.add("cd-js");setTimeout(function(){if(!window.culchaDraw)d.classList.remove("cd-js")},3000)})'
              '(document.documentElement)</script>')
 
+# Homepage loading screen: the gold medallion on black, which slides up to reveal the page once it has
+# loaded (shown at least LOADER_MIN ms, never longer than 5 s; a fade instead for reduced motion; hidden without JS).
+LOADER_MIN = 1400
+LOADER_HEAD = ('<style data-culcha-loader>'
+               '#culcha-loader{position:fixed;inset:0;z-index:2147483000;background:#000;display:grid;place-items:center;'
+               'transition:transform .9s cubic-bezier(.76,0,.24,1)}'
+               '#culcha-loader img{width:min(60vw,340px);height:auto;animation:cl-in 1s ease-out both,cl-glow 2.6s ease-in-out 1s infinite}'
+               '#culcha-loader.cl-up{transform:translateY(-100%)}'
+               'html.cl-lock,html.cl-lock body{overflow:hidden}'
+               '@keyframes cl-in{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}'
+               '@keyframes cl-glow{50%{filter:drop-shadow(0 0 22px rgba(242,193,78,.45))}}'
+               '@media (prefers-reduced-motion:reduce){#culcha-loader{transition:opacity .6s}#culcha-loader.cl-up{transform:none;opacity:0}'
+               '#culcha-loader img{animation:none}}'
+               '</style><noscript><style>#culcha-loader{display:none}</style></noscript>'
+               '<script>document.documentElement.classList.add("cl-lock")</script>')
+LOADER_BODY = ('<div id="culcha-loader" aria-hidden="true"><img src="{base}assets/media/culcha-medallion-900.webp" alt="" '
+               'width="900" height="877" fetchpriority="high"></div>'
+               '<script>(function(){var l=document.getElementById("culcha-loader"),d=document.documentElement,t=Date.now(),done=0;'
+               'function go(){if(done)return;done=1;setTimeout(function(){l.classList.add("cl-up");d.classList.remove("cl-lock");'
+               'setTimeout(function(){l.parentNode&&l.parentNode.removeChild(l)},1000)},Math.max(0,' + str(LOADER_MIN) + '-(Date.now()-t)))}'
+               'if(document.readyState==="complete")go();else addEventListener("load",go);setTimeout(go,5000)})()</script>')
+
 # Layers added at the back of a section (inside its bgLayers), by page folder and section id;
 # styled in culcha-art.css. {base} is the path from the page to the site root.
 PAGE_LAYERS = {
@@ -1328,6 +1351,9 @@ def main():
             src = os.path.relpath(os.path.join('assets', 'culcha-art.js'), page_dir or '.')
             doc = doc.replace('</body>', f'<script src="{src}" defer></script>\n</body>', 1)
         doc = re.sub(r'(© Copyright CULCHA Foundation )\d{4}', r'\g<1>' + COPYRIGHT_YEAR, doc)
+        if page_dir == '' and 'culcha-loader' not in doc:
+            doc = doc.replace('</head>', LOADER_HEAD + '</head>', 1)
+            doc = re.sub(r'(<body\b[^>]*>)', lambda m: m.group(1) + LOADER_BODY.replace('{base}', ''), doc, count=1)
         doc = rebuild_footer(doc, page_dir)
         doc, menu_done = rebuild_menu(doc, page_dir)
         if 'culcha-menu.js' not in doc and re.search(r'[a-z]+ui-vertical-menu', doc):
