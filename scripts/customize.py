@@ -53,7 +53,14 @@ PAGE_MOVES = {'oju': 'video', 'weare': 'about'}
 # Footer on every page: logo, then these columns left to right (stacked on phones), then the copyright.
 # Each column: (heading, link target or None, lines). A link target is a page folder plus optional #anchor,
 # or a full URL / mailto:. 'social' as lines means the social-media icons.
-FOOTER_LOGO = 'assets/media/M_A_C_20Logo-353a1f3e3879.png'
+FOOTER_LOGO = 'assets/media/culcha-medallion-320.webp'
+# The site logo: the gold medallion (scripts/assets/culcha-medallion-<width>.webp) replaces every copy of the
+# old Wix logo files, M_A_C_20Logo-<hash>.png -> the size that suits where it is shown.
+LOGO_SWAP = {
+    'M_A_C_20Logo-1d910918e797.png': 'culcha-medallion-900.webp',  # the big logo on the homepage and Foundation
+    'M_A_C_20Logo-353a1f3e3879.png': 'culcha-medallion-320.webp',
+    'M_A_C_20Logo-c15b838906dd.png': 'culcha-medallion-320.webp',  # header
+}
 FOOTER_SOCIAL = [
     ('Instagram', 'http://www.instagram.com/musicartculture', 'assets/media/01c3aff52f2a4dffa526d7a9843d46ea-cfd68bd491ef.png'),
     ('SoundCloud', 'https://soundcloud.com/MorGlobal', 'assets/media/03ea2af965014a3eb32df628a4c18c0e-0914e0f848fd.png'),
@@ -73,7 +80,7 @@ SITE_URL = 'https://culcha.org'
 PLACEHOLDERS = {'asetan': 'ART', 'forum': 'ACADEMY'}
 PLACEHOLDER_TEMPLATE = 'space'  # page whose header, menu and footer the placeholder reuses
 PLACEHOLDER_TEXT = 'This page is coming soon. Please check back later.'
-FAVICON_SOURCE = 'M_A_C_20Logo'  # start of the logo image's file name in assets/
+FAVICON_SOURCE = 'culcha-medallion'  # start of the logo image's file name in assets/media
 
 # Section background photos, by page folder ('' = homepage): each page's hero, plus the homepage MUSIC section.
 # Sized copies live in scripts/assets/<image>-<width>.jpg. focus is the point kept in view on every
@@ -1093,12 +1100,15 @@ def move_asset_folders():
 def make_favicon():
     out = os.path.join(SITE, 'assets', 'favicon.png')
     media = os.path.join(SITE, 'assets', 'media')
-    if os.path.exists(out) or not os.path.isdir(media):
+    if not os.path.isdir(media):
         return
     logos = [os.path.join(media, f) for f in os.listdir(media) if f.startswith(FAVICON_SOURCE)]
     if not logos:
         return
-    img = Image.open(max(logos, key=os.path.getsize)).convert('RGBA')
+    src = max(logos, key=os.path.getsize)
+    if os.path.exists(out) and os.path.getmtime(out) >= os.path.getmtime(src):
+        return
+    img = Image.open(src).convert('RGBA')
     img = img.crop(img.getbbox() or (0, 0, *img.size))
     side = max(img.size)
     square = Image.new('RGBA', (side, side), (0, 0, 0, 0))
@@ -1123,6 +1133,16 @@ def clean_text_asset(text):
     text = re.sub(r'url\((["\']?)' + WIX_URL.pattern + r'\1\)', 'url(data:,)', text, flags=re.I)  # fonts Wix 404s too
     text = WIX_URL.sub('', text)
     return outside_data_uris(text, rename_token)
+
+
+def swap_logo(doc):
+    """Old Wix logo files -> the medallion, shown whole (contain) rather than cropped to the old logo's box."""
+    for old, new in LOGO_SWAP.items():
+        doc = re.sub(r'(<img\b[^>]*?src="[^"]*?)assets/media/' + re.escape(old) + r'([^>]*>)',
+                     lambda m: (m.group(1) + 'assets/media/' + new + m.group(2)).replace('object-fit: cover', 'object-fit: contain'),
+                     doc)
+        doc = doc.replace('assets/media/' + old, 'assets/media/' + new)
+    return doc
 
 
 def clean_page(doc, page_dir):
@@ -1208,7 +1228,6 @@ def main():
         if os.path.isdir(os.path.join(SITE, old)):
             shutil.rmtree(os.path.join(SITE, new), ignore_errors=True)
             os.rename(os.path.join(SITE, old), os.path.join(SITE, new))
-    make_favicon()
     here = os.path.dirname(os.path.abspath(__file__))
     for name in ('culcha-art.css', 'culcha-art.js', 'culcha-header.css', 'culcha-header.js'):
         shutil.copyfile(os.path.join(here, name), os.path.join(SITE, 'assets', name))
@@ -1218,9 +1237,10 @@ def main():
             shutil.copyfile(os.path.join(here, 'art', name), os.path.join(SITE, 'assets', 'art', name))
     # Our own photos (section backgrounds, Vision hero): scripts/assets -> assets/media.
     photo_src = os.path.join(here, 'assets')
-    photos = sorted(n for n in os.listdir(photo_src) if n.endswith(('.jpg', '.png')))
+    photos = sorted(n for n in os.listdir(photo_src) if n.endswith(('.jpg', '.png', '.webp')))
     for name in photos:
         shutil.copyfile(os.path.join(photo_src, name), os.path.join(SITE, 'assets', 'media', name))
+    make_favicon()  # from the logo copied just above
     # Album audio and covers for the artist pages' players: scripts/assets/audio -> assets/audio.
     audio_src = os.path.join(photo_src, 'audio')
     os.makedirs(os.path.join(SITE, 'assets', 'audio'), exist_ok=True)
@@ -1315,6 +1335,7 @@ def main():
             doc = doc.replace('</body>', f'<script src="{src}" defer></script>\n</body>', 1)
 
         doc = clean_page(doc, page_dir)
+        doc = swap_logo(doc)
         doc = stamp_versions(doc, versions)
         if doc != orig:
             open(path, 'w', encoding='utf-8').write(doc)
