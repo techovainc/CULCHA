@@ -279,12 +279,12 @@
   -webkit-mask: url(art/stroke-mask.svg) center / 100% 100% no-repeat; mask: url(art/stroke-mask.svg) center / 100% 100% no-repeat;
 }
 .culcha-volunteer .ab-rows { padding-bottom: 90px; }
-.ab-skill .ab-photo img { width: 62%; margin: 0 auto; }
+.ab-skill .ab-photo img { width: 94%; margin: 0 auto; }
 .ab-skill .culcha-paint i { --c: var(--art-purple); --m: url(art/paint-stroke-2-mask.svg); }
 .ab-skill h2::after { background: linear-gradient(90deg, var(--art-gold), var(--art-red)); }
 @media (max-width: 750px) {
   .vo-head { padding: 54px 20px 0; }
-  .ab-skill .ab-photo img { width: 72%; }
+  .ab-skill .ab-photo img { width: 88%; }
   .culcha-volunteer .ab-rows { padding-bottom: 60px; }
 }
 

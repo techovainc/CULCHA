@@ -485,8 +485,8 @@ ABOUT_ROWS = [
         'At the core of everything CULCHA Foundation does is expert leadership, guided by core values that reflect our '
         'commitment to social reform, inclusivity and transcending human experience.'],
      # three photos fanned out (culcha-art.css .ab-fan): the hand on a guitar neck from the old homepage MUSIC photo pair, waist beads being
-     # tied, the paint cans from the Volunteer page
-     ('about-fan-guitar.jpg', 'about-fan-beads.jpg', 'volunteer-skill.jpg'),
+     # tied, the paint cans (once the Volunteer page's photo)
+     ('about-fan-guitar.jpg', 'about-fan-beads.jpg', 'about-fan-paint.jpg'),
      ('A hand in gold rings and bracelets on the neck of an electric guitar',
       'Hands tying strands of black and gold waist beads above a patterned white wrap',
       'Open cans of yellow and pink paint splattered with colour, seen from above'), None),
@@ -668,13 +668,13 @@ def space_intro(doc, page_dir):
 
 
 # Volunteer page, the section under the hero: rebuilt in the Who We Are style (culcha-art.css). The Eco-Volunteers card is
-# gone (its photo and words are on Who We Are now); Skill-based Volunteers is one photo + text row, its photo (paint
-# buckets) on a stroke of paint, with the Register button (the Google form) under its words.
+# gone (its photo and words are on Who We Are now); Skill-based Volunteers is one photo + text row, its photo (a
+# volunteer with her arms spread wide on a lawn) on a stroke of paint, with the Register button (the Google form) under its words.
 VOLUNTEER = ('comp-lkqv12ao', 'Skill-based Volunteers',
              'Culcha Foundation is entirely operated by skill-based volunteers. We are looking for willing, qualified '
              'individuals, and the balance of projects allows us to tailor activity to one&#39;s comfortability. Program '
              'and event volunteers are offered first-hand experience of creating CULCHA events &amp; programs.',
-             'volunteer-skill.jpg', 'Open cans of yellow and pink paint splattered with colour, seen from above',
+             'volunteer-skill.jpg', 'A smiling woman with long braids and white gloves, arms spread wide on a green lawn in town',
              'http://docs.google.com/forms/d/e/1FAIpQLScMkmdn3M-X8UCA-rvkqssRr1r5CJgr5blyKYnVnF2sQxZ8qg/viewform')
 
 
