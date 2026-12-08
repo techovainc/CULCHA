@@ -517,6 +517,13 @@
 }
 .ab-activities .ab-photo img { width: 78%; margin: 0 auto; }
 .ab-founder .ab-photo img { width: 72%; margin: 0 auto; }
+/* the founder in a round frame with a gold ring: the photo is a square crop with the whole figure (turban to sandals)
+ * inside the circle; the ring is the gold gradient showing through the padding */
+.ab-row .ab-founder .ab-photo img, .ab-founder .ab-photo img {
+  width: 84%; aspect-ratio: 1; height: auto; object-fit: cover; border-radius: 50%; padding: 10px;
+  background: linear-gradient(135deg, #F7E08F, #C99813 30%, #F2C14E 55%, #A97C12 80%, #F7E08F);
+  box-shadow: 0 0 0 4px #fff, 0 0 0 6px rgba(201, 152, 19, .45), 0 30px 50px -22px rgba(0, 0, 0, .5);
+}
 /* a stroke of paint behind each photo, in the row's colour, sweeping out past one side */
 .ab-photo .culcha-paint { z-index: 0; inset: 0; }
 .ab-photo .culcha-paint i { position: absolute; top: 12%; bottom: 6%; left: -14%; width: 128%; transform: rotate(-3deg); }
@@ -598,6 +605,7 @@
   .ab-programs h2 { font-size: 34px; }
   /* photos a little narrower, so the paint behind them shows at the sides */
   .ab-photo img, .ab-founder .ab-photo img { width: 86%; margin: 0 auto; }
+  .ab-founder .ab-photo img { padding: 7px; }
   .ab-activities .ab-photo img, .ab-founder .ab-photo img { width: 72%; }
 }
 
