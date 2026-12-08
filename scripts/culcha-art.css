@@ -521,6 +521,25 @@
 .ab-photo .culcha-paint { z-index: 0; inset: 0; }
 .ab-photo .culcha-paint i { position: absolute; top: 12%; bottom: 6%; left: -14%; width: 128%; transform: rotate(-3deg); }
 .ab-flip .ab-photo .culcha-paint i { transform: rotate(3deg) scaleX(-1); }
+/* Programs/Projects: three portrait photos fanned out like cards from a point below them, the middle one upright and in
+ * front; they spread a little wider on hover */
+.ab-row .ab-photo.ab-fan { height: clamp(440px, 40vw, 600px); }
+.ab-row .ab-photo.ab-fan img {
+  position: absolute; left: 50%; bottom: 8%; width: 47%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; margin: 0;
+  border: 6px solid #fff; border-radius: 8px; transform-origin: 50% 170%;
+  transition: transform .5s cubic-bezier(.3, .7, .3, 1);
+}
+.ab-row .ab-photo.ab-fan img:nth-of-type(1) { z-index: 1; transform: translateX(-50%) rotate(-17deg); }
+.ab-row .ab-photo.ab-fan img:nth-of-type(2) { z-index: 3; transform: translateX(-50%) translateY(-3%); }
+.ab-row .ab-photo.ab-fan img:nth-of-type(3) { z-index: 2; transform: translateX(-50%) rotate(17deg); }
+.ab-row .ab-photo.ab-fan:hover img:nth-of-type(1) { transform: translateX(-50%) rotate(-22deg); }
+.ab-row .ab-photo.ab-fan:hover img:nth-of-type(3) { transform: translateX(-50%) rotate(22deg); }
+.ab-row .ab-photo.ab-fan .culcha-paint i { top: 24%; bottom: 16%; }
+@media (prefers-reduced-motion: reduce) { .ab-row .ab-photo.ab-fan img { transition: none; } }
+@media (max-width: 750px) {
+  .ab-row .ab-photo.ab-fan { height: 86vw; max-height: 480px; }
+  .ab-row .ab-photo.ab-fan img { width: 46%; border-width: 4px; bottom: 6%; }
+}
 .ab-founder .culcha-paint i    { --c: var(--art-gold); --m: url(art/paint-stroke-2-mask.svg); }
 .ab-mission .culcha-paint i    { --c: var(--art-red); }
 .ab-vision .culcha-paint i     { --c: var(--art-purple); --m: url(art/paint-stroke-2-mask.svg); }

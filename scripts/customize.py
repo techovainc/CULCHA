@@ -484,7 +484,12 @@ ABOUT_ROWS = [
         'preserve and promote traditional practices in all their depth and glory.',
         'At the core of everything CULCHA Foundation does is expert leadership, guided by core values that reflect our '
         'commitment to social reform, inclusivity and transcending human experience.'],
-     'about-activities.jpg', 'Musician in a white head wrap playing an acoustic guitar', None),
+     # three photos fanned out (culcha-art.css .ab-fan): the guitar hands from the homepage hero, waist beads being
+     # tied, the paint cans from the Volunteer page
+     ('about-fan-guitar.jpg', 'about-fan-beads.jpg', 'volunteer-skill.jpg'),
+     ('Hands with silver rings resting on an acoustic guitar',
+      'Hands tying strands of black and gold waist beads above a patterned white wrap',
+      'Open cans of yellow and pink paint splattered with colour, seen from above'), None),
 ]
 # The full-width photo section at the end: the Eco-Volunteers photo and paragraph from the Volunteer page
 ABOUT_PROGRAMS = ('Eco-Volunteers',
@@ -502,10 +507,16 @@ def about_html(page_dir):
     sizes = lambda n: Image.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'assets', n)).size
     rows = ''
     for i, (key, head, paras, photo, alt, link) in enumerate(ABOUT_ROWS):
-        w, h = sizes(photo)
+        if isinstance(photo, tuple):  # a fan of photos
+            imgs = ''.join(f'<img src="{media(ph)}" alt="{html.escape(al)}" width="{sizes(ph)[0]}" height="{sizes(ph)[1]}" '
+                           'loading="lazy">' for ph, al in zip(photo, alt))
+            fig = f'<figure class="ab-photo ab-fan"><div class="culcha-paint" aria-hidden="true"><i></i></div>{imgs}</figure>'
+        else:
+            w, h = sizes(photo)
+            fig = (f'<figure class="ab-photo"><div class="culcha-paint" aria-hidden="true"><i></i></div>'
+                   f'<img src="{media(photo)}" alt="{html.escape(alt)}" width="{w}" height="{h}" loading="lazy"></figure>')
         rows += (f'<article class="ab-row ab-{key}' + (' ab-flip' if i % 2 == 0 else '') + f'" aria-labelledby="ab-{key}">'
-                 f'<figure class="ab-photo"><div class="culcha-paint" aria-hidden="true"><i></i></div>'
-                 f'<img src="{media(photo)}" alt="{html.escape(alt)}" width="{w}" height="{h}" loading="lazy"></figure>'
+                 + fig +
                  f'<div class="ab-text"><p class="ab-num">{i + 1:02d}</p><h2 id="ab-{key}">{head}</h2>'
                  + ''.join(f'<p>{p}</p>' for p in paras)
                  + (f'<a class="ab-btn" href="{page_href(page_dir, link[0])}">{link[1]}</a>' if link else '')
