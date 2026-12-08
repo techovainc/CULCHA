@@ -484,10 +484,10 @@ ABOUT_ROWS = [
         'preserve and promote traditional practices in all their depth and glory.',
         'At the core of everything CULCHA Foundation does is expert leadership, guided by core values that reflect our '
         'commitment to social reform, inclusivity and transcending human experience.'],
-     # three photos fanned out (culcha-art.css .ab-fan): the guitar hands from the homepage hero, waist beads being
+     # three photos fanned out (culcha-art.css .ab-fan): the hand on a guitar neck from the old homepage MUSIC photo pair, waist beads being
      # tied, the paint cans from the Volunteer page
      ('about-fan-guitar.jpg', 'about-fan-beads.jpg', 'volunteer-skill.jpg'),
-     ('Hands with silver rings resting on an acoustic guitar',
+     ('A hand in gold rings and bracelets on the neck of an electric guitar',
       'Hands tying strands of black and gold waist beads above a patterned white wrap',
       'Open cans of yellow and pink paint splattered with colour, seen from above'), None),
 ]
