@@ -373,3 +373,62 @@ html.cf-js :is(p, li, blockquote, figcaption).cf-in { animation: culcha-fade-tex
   60%  { filter: blur(0); }
   to   { opacity: 1; translate: 0 0; filter: none; }
 }
+
+/* ---------- Menu tray in the site's design ----------
+ * Cul's tray showed a blurry paint photo behind white labels. Now: a white panel with soft red / purple / blue paint
+ * (the art masks), the logo at the top, the dot row under the links, labels in the heading font, the current page in
+ * gold with a brush underline and sub-items in italic Playfair. */
+div[id$="_r_comp-l5k52qk8"] > .KyTZlx { background: rgba(10, 6, 20, .55) !important; }
+div[id^="container-"][id$="_r_comp-l5k52qk8"] > .qINwWP { background: #fff !important; overflow: hidden; }
+div[id^="container-"][id$="_r_comp-l5k52qk8"] > .qINwWP::before,
+div[id^="container-"][id$="_r_comp-l5k52qk8"] > .qINwWP::after {
+  content: ""; position: absolute; left: -12%; width: 124%; pointer-events: none; opacity: .26;
+  -webkit-mask: url(art/paint-stroke-2-mask.svg?v=f00849b873) center / 100% 100% no-repeat; mask: url(art/paint-stroke-2-mask.svg?v=f00849b873) center / 100% 100% no-repeat;
+}
+div[id^="container-"][id$="_r_comp-l5k52qk8"] > .qINwWP::before {
+  top: 4%; height: 15%; transform: rotate(-4deg);
+  background: linear-gradient(90deg, var(--art-red, #E8141B), var(--art-purple, #8F1FD0));
+}
+div[id^="container-"][id$="_r_comp-l5k52qk8"] > .qINwWP::after {
+  bottom: 5%; height: 16%; transform: rotate(3deg) scaleX(-1);
+  background: linear-gradient(90deg, var(--art-blue, #1A2EDC), var(--art-purple, #8F1FD0));
+}
+div[id$="_r_comp-l5lhb87b"] { display: none !important; }  /* the old photo */
+/* the logo above the links, the dot row under them */
+nav[id$="_r_comp-l5lqtz0r"]::before {
+  content: ""; display: block; width: 130px; height: 92px; margin: 0 auto 26px; justify-self: center;
+  background: url(media/M_A_C_20Logo-353a1f3e3879.png) center / contain no-repeat;
+}
+nav[id$="_r_comp-l5lqtz0r"]::after {
+  content: ""; display: block; width: 230px; max-width: 80%; height: 24px; margin: 30px auto 0; justify-self: center;
+  background: url(art/dots.svg?v=1c53a13703) center / contain no-repeat;
+}
+/* labels */
+nav[id$="_r_comp-l5lqtz0r"] .keDKhi { background: transparent !important; }
+nav[id$="_r_comp-l5lqtz0r"] a.cului-vertical-menu__item-label {
+  color: #141414 !important; transition: color .2s ease;
+  font-family: wfont_03c09f_8d2c0bd37bbe487c8e850c4c90b0af44, wf_8d2c0bd37bbe487c8e850c4c9, orig_cinzel_decorative_bold, serif !important;
+  font-weight: 700 !important; font-size: 20px !important; letter-spacing: .04em;
+}
+nav[id$="_r_comp-l5lqtz0r"] li.jieHoL a.cului-vertical-menu__item-label {
+  font-family: 'playfair display', serif !important; font-style: italic; font-weight: 400 !important;
+  font-size: 18px !important; letter-spacing: .01em; color: #5a2a86 !important;
+}
+nav[id$="_r_comp-l5lqtz0r"] a.cului-vertical-menu__item-label:hover,
+nav[id$="_r_comp-l5lqtz0r"] a.cului-vertical-menu__item-label:focus-visible { color: #8F1FD0 !important; }
+/* the page you're on: gold, with a short brush stroke under it */
+nav[id$="_r_comp-l5lqtz0r"] li[aria-current="page"]:not(.Hp2waC) > .keDKhi a.cului-vertical-menu__item-label { color: #c99813 !important; }
+nav[id$="_r_comp-l5lqtz0r"] li[aria-current="page"]:not(.Hp2waC) > .keDKhi { position: relative; }
+nav[id$="_r_comp-l5lqtz0r"] li[aria-current="page"]:not(.Hp2waC) > .keDKhi::after {
+  content: ""; position: absolute; left: 50%; bottom: 2px; width: 110px; height: 9px; transform: translateX(-50%) rotate(-1.5deg);
+  background: linear-gradient(90deg, var(--art-gold, #F2A814), var(--art-red, #E8141B)); pointer-events: none;
+  -webkit-mask: url(art/stroke-mask.svg?v=431e7d983f) center / 100% 100% no-repeat; mask: url(art/stroke-mask.svg?v=431e7d983f) center / 100% 100% no-repeat;
+}
+nav[id$="_r_comp-l5lqtz0r"] [data-testid="expandablemenu-toggle"] { color: #141414 !important; }
+nav[id$="_r_comp-l5lqtz0r"] [data-testid="expandablemenu-toggle"] svg { fill: currentColor !important; stroke: currentColor; }
+button[id$="_r_comp-l5k54zpu"] svg { fill: #141414 !important; }
+@media (max-width: 750px) {
+  /* the list is taller than the screen on phones: only the top stroke, so no paint sits behind the links */
+  div[id^="container-"][id$="_r_comp-l5k52qk8"] > .qINwWP::after { display: none; }
+  div[id^="container-"][id$="_r_comp-l5k52qk8"] > .qINwWP::before { top: 2%; height: 11%; }
+}
