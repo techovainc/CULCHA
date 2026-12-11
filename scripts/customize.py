@@ -715,6 +715,8 @@ PAGE_TEXT = {
               # the last section shows a photo (HEROES) instead of its spa video: drop the video, show the photo
               ('<div class="UeoHYs" tabindex="0" role="button" aria-label="Tropical Spa Play video" aria-pressed="true">',
                '<div class="UeoHYs">')],
+    # "Visionary&nbsp;&&nbsp;Fashion" is one unbreakable word, too wide below ~1400px: it broke as "FASHIO / N"
+    'sa-ra': [('>Visionary</span></span>&nbsp;&amp;</span>', '>Visionary</span></span> &amp;</span>')],
     'about': [('<title>WE ARE | CULCHA</title>', '<title>Who We Are | CULCHA</title>'),
               ('content="WE ARE | CULCHA"', 'content="Who We Are | CULCHA"')],
 }
@@ -1148,6 +1150,23 @@ def local_video(url):
     return None
 
 
+# Tablets. Wix's phone layout ended at 750px, and its 751-1000px tablet layout was never
+# finished (overlapping text, white on white). The phone layout now runs to 1000px, and a
+# portrait tablet lays the page out 540px wide and scales it up (TABLET_HEAD), so it looks
+# like a large phone. Landscape tablets (wider than 1000px) get the desktop layout.
+def tablet_breakpoints(text):
+    text = re.sub(r'max-width:\s*750px', lambda m: m.group(0).replace('750', '1000'), text)
+    text = re.sub(r'min-width:\s*751px', lambda m: m.group(0).replace('751', '1001'), text)
+    return re.sub(r'(only screen and \(min-width:\s*)750px', r'\g<1>1001px', text)
+
+
+TABLET_HEAD = ('<script data-culcha-tablet>(function(){var m=document.getElementById("culDesktopViewport");'
+               'if(!m)return;function f(){var a=screen.width,b=screen.height,s=Math.min(a,b),'
+               'l=matchMedia("(orientation: landscape)").matches?Math.max(a,b):s;'
+               'm.setAttribute("content",s>=600&&l<=1000?"width=540":"width=device-width, initial-scale=1")}'
+               'f();addEventListener("orientationchange",f);addEventListener("resize",f)})()</script>')
+
+
 def clean_text_asset(text):
     """CSS/JS: neutral folder names, no source maps or Wix URLs, renamed identifiers."""
     for old, new in HOST_DIRS.items():
@@ -1286,6 +1305,8 @@ def main():
                 path = os.path.join(root, name)
                 text = open(path, encoding='utf-8', errors='surrogateescape').read()
                 new = clean_text_asset(text)
+                if name.endswith('.css'):
+                    new = tablet_breakpoints(new)
                 if new != text:
                     open(path, 'w', encoding='utf-8', errors='surrogateescape').write(new)
                     changed += 1
@@ -1362,6 +1383,9 @@ def main():
 
         doc = clean_page(doc, page_dir)
         doc = swap_logo(doc)
+        doc = tablet_breakpoints(doc)
+        if 'data-culcha-tablet' not in doc:
+            doc = re.sub(r'(<meta[^>]*id="culDesktopViewport"[^>]*>)', lambda m: m.group(1) + TABLET_HEAD, doc, count=1)
         doc = stamp_versions(doc, versions)
         if doc != orig:
             open(path, 'w', encoding='utf-8').write(doc)

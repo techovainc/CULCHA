@@ -179,8 +179,8 @@
 
 /* Who We Are page: the hero's silent film loop stays still for visitors who prefer less motion, and pauses while scrolled away. */
 (function () {
-  var v = document.querySelector('.ab-hero-bg');
-  if (!v) return;
+  var v = document.querySelector('video.ab-hero-bg');
+  if (!v) return;  // Contribute's hero is a photo
   if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); return; }
   if (!('IntersectionObserver' in window)) return;
   new IntersectionObserver(function (es) {

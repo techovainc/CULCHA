@@ -76,7 +76,7 @@
 
 
 /* Phones */
-@media (max-width: 750px) {
+@media (max-width: 1000px) {
   /* painted blocks stack top to bottom, full width; purple behind the heading */
   /* wider than the screen: the frayed ends run off the edge so the paragraph stays on solid paint */
   .culcha-paint { overflow: hidden; }
@@ -169,7 +169,7 @@
 #comp-l1gyjpl8::after { --u: 300px; background: linear-gradient(90deg, var(--art-gold), var(--art-red)); }    /* Activities */
 
 
-@media (max-width: 750px) {
+@media (max-width: 1000px) {
   /* the text sits on the dancer's body on phones: dim the photo so it stays readable */
   #bgMedia_comp-leku7vvo img { filter: brightness(.5); }
   #comp-l1gyjn2k::after { width: min(300px, 84%); height: 16px; bottom: -14px; }
@@ -245,7 +245,7 @@
 @media (max-width: 900px) {
   .gv-give-in { grid-template-columns: 1fr; }
 }
-@media (max-width: 750px) {
+@media (max-width: 1000px) {
   .gv-lead2 { font-size: 17px; }
   .gv-give { padding: 64px 20px 80px; }
   .gv-give-text p { font-size: 17px; }
@@ -282,7 +282,7 @@
 .ab-skill .ab-photo img { width: 94%; margin: 0 auto; }
 .ab-skill .culcha-paint i { --c: var(--art-purple); --m: url(art/paint-stroke-2-mask.svg); }
 .ab-skill h2::after { background: linear-gradient(90deg, var(--art-gold), var(--art-red)); }
-@media (max-width: 750px) {
+@media (max-width: 1000px) {
   .vo-head { padding: 54px 20px 0; }
   .ab-skill .ab-photo img { width: 88%; }
   .culcha-volunteer .ab-rows { padding-bottom: 60px; }
@@ -434,7 +434,7 @@
   .vp-main { grid-template-columns: 1fr; }
   .vp-list { grid-auto-columns: calc((100% - 28px) / 2); gap: 28px; }
 }
-@media (max-width: 750px) {
+@media (max-width: 1000px) {
   .vp-hero { height: 78vh; min-height: 440px; padding: 90px 20px 70px; }
   .vp-kicker { font-size: 14px; }
   .vp-channel { flex-direction: column; text-align: center; gap: 14px; padding: 36px 20px 0; }
@@ -554,7 +554,7 @@
 .ab-row .ab-photo.ab-fan:hover img:nth-of-type(3) { transform: translateX(-50%) rotate(22deg); }
 .ab-row .ab-photo.ab-fan .culcha-paint i { top: 24%; bottom: 16%; }
 @media (prefers-reduced-motion: reduce) { .ab-row .ab-photo.ab-fan img { transition: none; } }
-@media (max-width: 750px) {
+@media (max-width: 1000px) {
   .ab-row .ab-photo.ab-fan { height: 86vw; max-height: 480px; }
   .ab-row .ab-photo.ab-fan img { width: 46%; border-width: 4px; bottom: 6%; }
 }
@@ -600,7 +600,7 @@
   .ab-row.ab-flip .ab-photo { order: 0; }
   .ab-photo { max-width: 560px; margin: 0 auto; width: 100%; }
 }
-@media (max-width: 750px) {
+@media (max-width: 1000px) {
   .ab-hero { height: 82vh; min-height: 440px; padding: 90px 20px 80px; }
   .ab-kicker { font-size: 14px; }
   .ab-intro { padding: 72px 20px 80px; }
@@ -756,7 +756,7 @@
   transition: clip-path .75s cubic-bezier(.6, .05, .3, 1), opacity .35s ease;
 }
 
-@media (max-width: 750px) {
+@media (max-width: 1000px) {
   .culcha-timeline { padding: 56px 18px 60px; }
   .culcha-timeline h2 { margin-bottom: 44px; }
   .tl-line { left: 21px; width: 26px; margin-left: -13px; }
@@ -773,7 +773,7 @@
 .culcha-timeline.tl-js .tl > li.tl-in .tl-dot::after { animation: tl-splash .7s ease-out calc(var(--dd, .08s) + .62s) both; }
 .culcha-timeline.tl-js .tl > li.tl-in .tl-num { animation: tl-num .5s ease-out calc(var(--dd, .08s) + 1.1s) both; }
 .tl-l { --dd: .42s; }
-@media (max-width: 750px) { .tl-l { --dd: .08s; } }  /* dots all sit on the left line */
+@media (max-width: 1000px) { .tl-l { --dd: .08s; } }  /* dots all sit on the left line */
 @keyframes tl-drop {  /* gentle: a short fall, a soft splat, one small settle */
   0%   { opacity: 0; transform: translateY(-56px) scale(.5, .78); border-radius: 50% / 66% 66% 34% 34%;
          box-shadow: 0 0 0 0 #fff, 0 0 0 -30px var(--c), 0 0 0 -30px var(--c);
@@ -829,7 +829,7 @@ html.cd-js :is(.culcha-paint i, .culcha-brush, .culcha-brush-left).cd-on {
 .culcha-paint i { --cd-t: 1.1s; }
 .culcha-paint i:nth-child(2) { --cd-d: .45s; }
 .culcha-paint i:nth-child(3) { --cd-d: .8s; }
-@media (max-width: 750px) {
+@media (max-width: 1000px) {
   /* on phones the swashes run top to bottom */
   #comp-l4kh7075, #comp-lep3b53k, #comp-lep38opl { --cd-from: inset(-50% -50% 100% -50%); }
 }
@@ -843,7 +843,7 @@ html.cd-js footer[id]::after { background: none; }
 footer[id] > .culcha-drops {  /* same box as the footer's dot divider (culcha-header.css) */
   position: absolute; left: 50%; top: -20px; width: 420px; height: 40px; transform: translateX(-50%); pointer-events: none; z-index: 3;
 }
-@media (max-width: 750px) { footer[id] > .culcha-drops { width: 320px; height: 32px; top: -16px; } }
+@media (max-width: 1000px) { footer[id] > .culcha-drops { width: 320px; height: 32px; top: -16px; } }
 .culcha-drops { background: none !important; display: block; }
 .culcha-drops svg { display: block; width: 100%; height: 100%; overflow: visible; }
 .culcha-drops .d { transform-box: fill-box; transform-origin: 50% 100%; opacity: 0; }
@@ -892,7 +892,7 @@ footer[id] > .culcha-drops {  /* same box as the footer's dot divider (culcha-he
 #comp-lpasxmfo { --bg-overlay-color: #fff; }
 #bgMedia_comp-lpasxmfo { display: none; }
 #comp-lpasxmfo .ejT4cR { display: none; }  /* Wix's black wave divider at the foot of the ORIJIN text */
-@media (min-width: 751px) {
+@media (min-width: 1001px) {
   #comp-lpasxmfo .culcha-paint i { top: 13%; bottom: 8%; }
 }
 
@@ -999,7 +999,7 @@ html.cd-js .vinyl.cd-on:hover .vinyl-disc, html.cd-js .vinyl.cd-on:focus-visible
 .vinyl-row li:nth-child(3) .vinyl-disc, .vinyl-row li:nth-child(3) .vinyl-spin { transition-delay: .4s; }
 .vinyl:hover .vinyl-disc, .vinyl:hover .vinyl-spin { transition-delay: 0s; }
 
-@media (max-width: 750px) {
+@media (max-width: 1000px) {
   #comp-lszmyppq::after { --u: 260px; height: 16px; bottom: -14px; }
   #comp-lxnb7sr6::after { --u: 220px; height: 16px; bottom: -14px; }
   #comp-l1gymiaq3::after { --u: 240px; height: 11px; }
@@ -1031,14 +1031,14 @@ html.cd-js .vinyl.cd-on:hover .vinyl-disc, html.cd-js .vinyl.cd-on:focus-visible
 #comp-lh9d1fv3 .culcha-paint i:nth-child(1), #comp-l1gylxoo .culcha-paint i:nth-child(1) { top: 6%; left: 1%; transform: rotate(-3deg); }
 #comp-lh9d1fv3 .culcha-paint i:nth-child(2), #comp-l1gylxoo .culcha-paint i:nth-child(2) { display: none; }
 #comp-lh9d1fv3 .culcha-paint i:nth-child(3), #comp-l1gylxoo .culcha-paint i:nth-child(3) { top: auto; bottom: 3%; left: auto; right: 1%; transform: rotate(-3deg); }
-@media (max-width: 750px) {
+@media (max-width: 1000px) {
   #comp-lh9d1fv3 .culcha-paint i:nth-child(n), #comp-l1gylxoo .culcha-paint i:nth-child(n) { width: 80%; height: 16%; }
   #comp-lh9d1fv3 .culcha-paint i:nth-child(1), #comp-l1gylxoo .culcha-paint i:nth-child(1) { top: 4%; left: -6%; --c: var(--art-red); }
   #comp-lh9d1fv3 .culcha-paint i:nth-child(3), #comp-l1gylxoo .culcha-paint i:nth-child(3) { top: auto; bottom: 1%; left: auto; right: -6%; }
 }
 /* Chris Ove's player has no card: the blue stroke goes below the player, clear of the links */
 #comp-l1gylxoo .culcha-paint i:nth-child(3) { bottom: 0; height: 13%; }
-@media (max-width: 750px) {
+@media (max-width: 1000px) {
   #comp-l1gylxoo .culcha-paint i:nth-child(3) { bottom: 0; height: 4.5%; }
   #comp-l1gylxoo .culcha-paint i:nth-child(1) { height: 13%; }
 }
@@ -1066,7 +1066,7 @@ html.cd-js .vinyl.cd-on:hover .vinyl-disc, html.cd-js .vinyl.cd-on:focus-visible
   -webkit-mask: url(art/stroke-mask.svg) center / 100% 100% no-repeat; mask: url(art/stroke-mask.svg) center / 100% 100% no-repeat; }
 .pc-sub { margin: 18px 0 0; max-width: 420px; font: 400 18px/1.6 'playfair display', serif; color: rgba(255, 255, 255, .75); text-transform: uppercase; letter-spacing: .08em; }
 .pc-soon { margin: 44px 0 0; font: italic 400 clamp(30px, 3.2vw, 48px)/1.2 'playfair display', serif; color: #E8BE4D; letter-spacing: .04em; }
-@media (max-width: 750px) {
+@media (max-width: 1000px) {
   .culcha-podcast { grid-template-columns: 1fr; min-height: 0; }
   .pc-photo { min-height: 0; aspect-ratio: 4 / 5; }
   .pc-photo::after { background: linear-gradient(180deg, transparent 60%, #000); }
