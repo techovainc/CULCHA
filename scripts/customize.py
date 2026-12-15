@@ -738,6 +738,22 @@ PAGE_TEXT = {
               ('content="WE ARE | CULCHA"', 'content="Who We Are | CULCHA"')],
 }
 
+# Text changed inside one element only, by page folder and element id: (old, new), first match inside the element.
+ELEMENT_TEXT = {
+    'art': {'comp-lg05v37z3': ('>Art</span>', '>Virtual Showroom</span>')},  # the lower title, above the gallery
+}
+
+
+def element_text(doc, page_dir):
+    for cid, (old, new) in ELEMENT_TEXT.get(page_dir, {}).items():
+        i = doc.find(f'id="{cid}"')
+        j = doc.find('</div>', i) if i >= 0 else -1
+        k = doc.find(old, i, j) if j >= 0 else -1
+        if k >= 0:
+            doc = doc[:k] + new + doc[k + len(old):]
+    return doc
+
+
 # Pages that load the painted design elements (culcha-art.css).
 ART_PAGES = ('', 'art', 'space', 'video', 'about', 'festival', 'music', 'eznira', 'ove', 'asha', 'podcast', 'volunteer', 'donate')
 # Brush strokes paint themselves in (culcha-art.css/js). This runs first thing in <head> so the strokes start
@@ -1403,6 +1419,7 @@ def main():
         doc = volunteer_section(doc, page_dir)
         for a, b in PAGE_TEXT.get(page_dir, []):
             doc = doc.replace(a, b)
+        doc = element_text(doc, page_dir)
         if '<header' in doc and 'culcha-header.css' not in doc:
             css = os.path.relpath(os.path.join('assets', 'culcha-header.css'), page_dir or '.')
             js = os.path.relpath(os.path.join('assets', 'culcha-header.js'), page_dir or '.')
