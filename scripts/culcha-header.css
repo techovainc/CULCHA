@@ -430,3 +430,24 @@ button[id$="_r_comp-l5k54zpu"] svg { fill: #141414 !important; }
 @media (max-width: 1000px) {
   #bgMedia_comp-l1gyj580 img { object-position: 51.5% 0% !important; }
 }
+
+/* Photos and videos: no long-press "Save image" menu on phones (the right-click and drag guard is in culcha-header.js) */
+img, video { -webkit-touch-callout: none; }
+
+/* Art page and its project portals: titles come in letter by letter, longer text word by word (culcha-header.js wraps
+ * them in .cs-c spans: --i is the place, --cs-s the step, --cs-b the line's own delay; a title's letters are hidden from
+ * screen readers and the title or its button is labelled with the words). Only with .cf-js (not with reduced motion). */
+html.cf-js .cs.cf-in { animation: none; opacity: 1; }
+.cs-w { display: inline-block; white-space: nowrap; }
+.cs-c { display: inline-block; white-space: pre; }
+html.cf-js .cs:not(.cs-in) .cs-c { opacity: 0; }
+html.cf-js .cs.cs-in .cs-c { animation: culcha-letter .7s cubic-bezier(.22, .6, .3, 1) calc(var(--cs-b, 0s) + var(--i) * var(--cs-s, .05s)) both; }
+html.cf-js .cs-ww.cs-in .cs-c { animation-name: culcha-word; animation-duration: 1s; }
+@keyframes culcha-letter {
+  from { opacity: 0; translate: 0 .35em; filter: blur(4px); }
+  to   { opacity: 1; translate: 0 0; filter: none; }
+}
+@keyframes culcha-word {
+  from { opacity: 0; translate: 0 .5em; filter: blur(3px); }
+  to   { opacity: 1; translate: 0 0; filter: none; }
+}

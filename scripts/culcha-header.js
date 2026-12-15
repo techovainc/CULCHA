@@ -119,6 +119,7 @@
       el.allowFullscreen = true;
     } else {
       el = document.createElement('video');
+      el.setAttribute('controlsList', 'nodownload');   // no download button (see the guard at the end)
       el.src = src; el.controls = true; el.playsInline = true; el.poster = item.dataset.poster;
     }
     el.title = item.dataset.title;
@@ -352,6 +353,101 @@
   }, { threshold: 0.1 });
   [].forEach.call(document.querySelectorAll(sel), function (el) {
     if (el.closest('nav, dialog, .culcha-timeline')) return;
+    io.observe(el);
+  });
+})();
+
+/* Photos and videos, on every page: no right-click "Save image / video", no dragging them out of the page, no long-press
+ * save on phones (culcha-header.css) and no download button on video players. A deterrent only: anything shown in a
+ * browser can still be captured. */
+(function () {
+  function guard(v) { v.setAttribute('controlsList', 'nodownload'); }
+  [].forEach.call(document.querySelectorAll('video'), guard);
+  document.addEventListener('play', function (ev) { if (ev.target.tagName === 'VIDEO') guard(ev.target); }, true);
+  document.addEventListener('contextmenu', function (ev) {
+    if (ev.target.closest && ev.target.closest('img, video, picture, canvas, svg image')) ev.preventDefault();
+  });
+  document.addEventListener('dragstart', function (ev) {
+    if (ev.target.closest && ev.target.closest('img, video, picture')) ev.preventDefault();
+  });
+})();
+
+/* Art page and its project portals: every title comes in letter by letter, and longer text word by word, as it comes
+ * into view (the look is in culcha-header.css; off with reduced motion, as .cf-js is). Inside a portal it plays again
+ * each time the portal opens, along with the brush strokes under its titles. */
+(function () {
+  var root = document.documentElement;
+  if (!root.classList.contains('cf-js') || !document.querySelector('[data-showroom]') || !('IntersectionObserver' in window)) return;
+  var sel = 'main h1, main h2, main h3, main h4, main h5, main h6, main p, .sr-cover .sr-num, .sr-cover .sr-name, .sr-open,' +
+            '.sr-nd-card figcaption, .sr-more';
+  function span(cls, text, i) {
+    var s = document.createElement('span');
+    s.className = cls; s.textContent = text; s.style.setProperty('--i', i);
+    return s;
+  }
+  function words(el) {   // the text of el, with a space between its separate pieces
+    var out = [], walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null);
+    while (walk.nextNode()) out.push(walk.currentNode.textContent);
+    return out.join(' ').replace(/\s+/g, ' ').trim();
+  }
+  function split(el) {
+    var text = el.textContent.replace(/\s+/g, ' ').trim(), n = 0, nodes = [];
+    // titles letter by letter, everything else word by word
+    var letters = el.matches('h1, h2, h3, h4, h5, h6, .sr-num, .sr-name') && text.length <= 50;
+    if (letters) {   // the letters are hidden from screen readers: the title (or its button) carries the words
+      var ctl = el.closest('button, a');
+      if (ctl) { if (!ctl.hasAttribute('aria-label')) ctl.setAttribute('aria-label', words(ctl)); }
+      else if (!el.hasAttribute('aria-label')) el.setAttribute('aria-label', text);
+    }
+    if (/table|flex|grid/.test(getComputedStyle(el).display)) {   // keep the spaces: such boxes drop them between words
+      var inner = document.createElement('span');
+      while (el.firstChild) inner.appendChild(el.firstChild);
+      el.appendChild(inner);
+    }
+    var walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null);
+    while (walk.nextNode()) if (walk.currentNode.textContent.trim()) nodes.push(walk.currentNode);
+    nodes.forEach(function (t) {
+      var frag = document.createDocumentFragment();
+      t.textContent.split(/(\s+)/).forEach(function (part) {
+        if (!part) return;
+        if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+        if (!letters) { frag.appendChild(span('cs-c', part, n++)); return; }
+        var w = document.createElement('span');   // a word's letters stay together on one line
+        w.className = 'cs-w'; w.setAttribute('aria-hidden', 'true');
+        Array.from(part).forEach(function (ch) { w.appendChild(span('cs-c', ch, n++)); });
+        frag.appendChild(w);
+      });
+      t.parentNode.replaceChild(frag, t);
+    });
+    // the whole line takes at most ~1.1 s (letters) or ~1.8 s (words)
+    el.style.setProperty('--cs-s', Math.min(letters ? 0.045 : 0.07, (letters ? 1.1 : 1.8) / Math.max(n, 1)).toFixed(3) + 's');
+    el.classList.add('cs', letters ? 'cs-l' : 'cs-ww', 'cf-in');   // .cf-in: the block itself shows; its letters fade
+  }
+  var strokes = function (el) {   // the brush strokes that belong with a portal title
+    var list = el.matches('.culcha-uline, .vp-list-title') ? [el] : [];
+    var sec = el.matches('.vp-list-title') && el.closest('.culcha-avids');
+    if (sec) list = list.concat([].slice.call(sec.querySelectorAll('.culcha-paint i')));
+    return list;
+  };
+  var io = new IntersectionObserver(function (entries) {
+    var shown = entries.filter(function (e) { return e.isIntersecting; })
+      .sort(function (a, b) { return a.boundingClientRect.top - b.boundingClientRect.top; });
+    shown.forEach(function (e, i) {
+      e.target.style.setProperty('--cs-b', (Math.min(i, 6) * 0.18).toFixed(2) + 's');   // one line after another
+      e.target.classList.add('cs-in');
+      if (!e.target.closest('.sr-portal')) io.unobserve(e.target);
+      else strokes(e.target).forEach(function (s) { s.classList.add('cd-on'); });
+    });
+    entries.forEach(function (e) {   // a portal that closes (or a title scrolled away in it) plays again next time
+      if (e.isIntersecting || !e.target.closest('.sr-portal')) return;
+      e.target.classList.remove('cs-in');
+      strokes(e.target).forEach(function (s) { s.classList.remove('cd-on'); });
+    });
+  }, { threshold: 0.2 });
+  [].forEach.call(document.querySelectorAll(sel), function (el) {
+    if (el.closest('nav, dialog, header, footer, .vp-stage') || el.querySelector('.cs') || el.closest('.cs')) return;
+    if (!el.textContent.trim()) return;
+    split(el);
     io.observe(el);
   });
 })();
