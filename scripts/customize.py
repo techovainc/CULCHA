@@ -465,6 +465,8 @@ SHOWROOM = [
         ('august', 'A figure in a striped kaftan against trees and evening light', ''),
         ('headwrap', 'Hands tying a black-and-white zigzag head wrap on a woman with closed eyes, a beaded collar at her neck', ''),
         ('rings', 'A hand wearing a large red-stone ring, a carved brass ring and a beaded bracelet resting on wet green leaves', ''),
+        ('corset', 'A woman in an orange draped dress with a beaded green collar and a black corset beaded with a face and red flowers, a bronze shawl over one shoulder', ''),
+        ('profile', 'A woman in profile in a tall red and brown print head wrap, beaded collar and bronze shawl, chin on her hand by a river', ''),
         ('master', 'Hands with gold rings holding a mudcloth wrap, a green stone necklace above',
          'A Masterpiece exquisitely crafted by traditional artisans in Guyana and West Africa, exclusively curated by SA-RA.'),
     ]),
