@@ -1240,6 +1240,18 @@ def set_images(doc, page_dir):
     return doc
 
 
+# Pages whose titles fade in letter by letter and text word by word (culcha-header.js, styles in culcha-header.css);
+# every other page keeps the site-wide fade of whole headings and paragraphs. The page is marked on its <html> tag.
+LETTER_FADE_PAGES = ('art', 'music')
+
+
+def letter_fade(doc, page_dir):
+    doc = re.sub(r'(<html\b[^>]*?) data-letter-fade(?=[\s>])', r'\1', doc, count=1)
+    if page_dir in LETTER_FADE_PAGES:
+        doc = re.sub(r'<html\b', '<html data-letter-fade', doc, count=1)
+    return doc
+
+
 def insert_sections(doc, page_dir):
     for before, build in PAGE_INSERT.get(page_dir, []):
         section = build(page_dir)
@@ -1630,6 +1642,7 @@ def main():
         doc = add_layers(doc, page_dir)
         doc = add_classes(doc, page_dir)
         doc = insert_sections(doc, page_dir)
+        doc = letter_fade(doc, page_dir)
         doc = native_videos(doc, page_dir)
         doc = insert_player(doc, page_dir)
         doc = insert_bio(doc, page_dir)

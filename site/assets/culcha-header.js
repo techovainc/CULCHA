@@ -372,28 +372,29 @@
   });
 })();
 
-/* Art page and its project portals: every title comes in letter by letter, and longer text word by word, as it comes
- * into view (the look is in culcha-header.css; off with reduced motion, as .cf-js is). Inside a portal it plays again
- * each time the portal opens, along with the brush strokes under its titles. */
+/* Pages marked data-letter-fade (LETTER_FADE_PAGES in customize.py: the Art page with its project portals, and Music):
+ * every title comes in letter by letter, and longer text word by word, as it comes into view (the look is in
+ * culcha-header.css; off with reduced motion, as .cf-js is). Inside a portal it plays again each time the portal opens,
+ * along with the brush strokes under its titles. */
 (function () {
   var root = document.documentElement;
-  if (!root.classList.contains('cf-js') || !document.querySelector('[data-showroom]') || !('IntersectionObserver' in window)) return;
+  if (!root.classList.contains('cf-js') || !root.hasAttribute('data-letter-fade') || !('IntersectionObserver' in window)) return;
   var sel = 'main h1, main h2, main h3, main h4, main h5, main h6, main p, .sr-cover .sr-num, .sr-cover .sr-name, .sr-open,' +
-            '.sr-nd-card figcaption, .sr-more';
+            '.sr-nd-card figcaption, .sr-more, .vinyl-name, .vinyl-from';
   function span(cls, text, i) {
     var s = document.createElement('span');
     s.className = cls; s.textContent = text; s.style.setProperty('--i', i);
     return s;
   }
-  function words(el) {   // the text of el, with a space between its separate pieces
+  function words(el) {   // the text of el that screen readers get, with a space between its separate pieces
     var out = [], walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null);
-    while (walk.nextNode()) out.push(walk.currentNode.textContent);
+    while (walk.nextNode()) if (!walk.currentNode.parentNode.closest('[aria-hidden="true"]')) out.push(walk.currentNode.textContent);
     return out.join(' ').replace(/\s+/g, ' ').trim();
   }
   function split(el) {
     var text = el.textContent.replace(/\s+/g, ' ').trim(), n = 0, nodes = [];
     // titles letter by letter, everything else word by word
-    var letters = el.matches('h1, h2, h3, h4, h5, h6, .sr-num, .sr-name') && text.length <= 50;
+    var letters = el.matches('h1, h2, h3, h4, h5, h6, .sr-num, .sr-name, .vinyl-name') && text.length <= 50;
     if (letters) {   // the letters are hidden from screen readers: the title (or its button) carries the words
       var ctl = el.closest('button, a');
       if (ctl) { if (!ctl.hasAttribute('aria-label')) ctl.setAttribute('aria-label', words(ctl)); }
