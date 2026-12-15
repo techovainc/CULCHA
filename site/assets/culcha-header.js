@@ -372,7 +372,7 @@
   });
 })();
 
-/* Pages marked data-letter-fade (LETTER_FADE_PAGES in customize.py: the Art page with its project portals, Music and Video):
+/* Pages marked data-letter-fade (LETTER_FADE_PAGES in customize.py: the Art page with its project portals, Music, Video and Podcast):
  * every title comes in letter by letter, and longer text word by word, as it comes into view (the look is in
  * culcha-header.css; off with reduced motion, as .cf-js is). Inside a portal it plays again each time the portal opens,
  * along with the brush strokes under its titles. */
@@ -400,7 +400,9 @@
       if (ctl) { if (!ctl.hasAttribute('aria-label')) ctl.setAttribute('aria-label', words(ctl)); }
       else if (!el.hasAttribute('aria-label')) el.setAttribute('aria-label', text);
     }
-    if (/table|flex|grid/.test(getComputedStyle(el).display)) {   // keep the spaces: such boxes drop them between words
+    var box = getComputedStyle(el).display;
+    if (!letters && /flex|grid/.test(box)) return false;   // a row of separate pieces (as a podcast's minutes and badge): keeps the plain fade
+    if (/table|flex|grid/.test(box)) {   // keep a title's spaces: such boxes drop them between words
       var inner = document.createElement('span');
       while (el.firstChild) inner.appendChild(el.firstChild);
       el.appendChild(inner);
@@ -423,6 +425,7 @@
     // the whole line takes at most ~1.1 s (letters) or ~1.8 s (words)
     el.style.setProperty('--cs-s', Math.min(letters ? 0.045 : 0.07, (letters ? 1.1 : 1.8) / Math.max(n, 1)).toFixed(3) + 's');
     el.classList.add('cs', letters ? 'cs-l' : 'cs-ww', 'cf-in');   // .cf-in: the block itself shows; its letters fade
+    return true;
   }
   var strokes = function (el) {   // the brush strokes that belong with a portal title
     var list = el.matches('.culcha-uline, .vp-list-title') ? [el] : [];
@@ -448,7 +451,6 @@
   [].forEach.call(document.querySelectorAll(sel), function (el) {
     if (el.closest('nav, dialog, header, footer, .vp-stage') || el.querySelector('.cs') || el.closest('.cs')) return;
     if (!el.textContent.trim()) return;
-    split(el);
-    io.observe(el);
+    if (split(el)) io.observe(el);
   });
 })();
