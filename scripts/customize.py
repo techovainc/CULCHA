@@ -120,7 +120,10 @@ PAGE_REMOVE = {
         'comp-l1gyl2fq3': 'arrow under "Shaping CULCHA" (the dot ornament sits there now, see culcha-art.css)',
         'comp-ldip2x7n': 'the big logo over the guitar photo (the medallion shows on the loading screen instead, see LOADER_*)',
     },
-    'art': {'comp-lxq3c1cv': 'gold "A" badge at the top left of the hero'},
+    'art': {
+        'comp-lxq3c1cv': 'gold "A" badge at the top left of the hero',
+        'comp-lp8wndye': '"View More" over the Virtual Showroom photos (it only linked to OnlyFans, see UNLINK)',
+    },
     'ove': {'comp-l1gylzd3': 'section holding only the Wix "Bio" button (now in the hero, see ARTIST_BIOS)'},
     'eznira': {'comp-lxlsmp8p': 'section holding only the Wix "Bio" button (now in the hero, see ARTIST_BIOS)'},
     'podcast': {
@@ -737,6 +740,17 @@ PAGE_TEXT = {
     'about': [('<title>WE ARE | CULCHA</title>', '<title>Who We Are | CULCHA</title>'),
               ('content="WE ARE | CULCHA"', 'content="Who We Are | CULCHA"')],
 }
+
+# Links taken off every page (the element stays, it just no longer links anywhere): addresses starting with these.
+UNLINK = ('https://onlyfans.com/',)
+
+
+def unlink(doc):
+    for start in UNLINK:
+        doc = re.sub(r'(<a\b[^>]*?) href="' + re.escape(start) + r'[^"]*"([^>]*>)',
+                     lambda m: re.sub(r' (?:target|rel)="[^"]*"', '', m.group(1) + m.group(2)), doc)
+    return doc
+
 
 # Text changed inside one element only, by page folder and element id: (old, new), first match inside the element.
 ELEMENT_TEXT = {
@@ -1420,6 +1434,7 @@ def main():
         for a, b in PAGE_TEXT.get(page_dir, []):
             doc = doc.replace(a, b)
         doc = element_text(doc, page_dir)
+        doc = unlink(doc)
         if '<header' in doc and 'culcha-header.css' not in doc:
             css = os.path.relpath(os.path.join('assets', 'culcha-header.css'), page_dir or '.')
             js = os.path.relpath(os.path.join('assets', 'culcha-header.js'), page_dir or '.')

@@ -55,8 +55,8 @@
   inset: 0;
   z-index: 0;
   opacity: .92;
-  /* runs in from the left edge and off the right one: no start or end in view */
-  -webkit-mask-image: url(art/swash-thru-mask.svg); mask-image: url(art/swash-thru-mask.svg);
+  /* crosses from edge to edge: no start or end in view (art/generate.py) */
+  -webkit-mask-image: url(art/swash-mask.svg); mask-image: url(art/swash-mask.svg);
 }
 #comp-l4kh7075::after { background: linear-gradient(120deg, var(--art-purple), var(--art-red)); transform: scaleX(-1); } /* under MUSIC */
 #comp-lep3b53k::after { background: linear-gradient(120deg, var(--art-blue), var(--art-purple)); }                     /* under ART */
@@ -87,7 +87,7 @@
   .culcha-paint i:nth-child(2) { top: 35%; height: 37%; --c: var(--art-red);    transform: scaleX(-1) rotate(-1deg); }
   .culcha-paint i:nth-child(3) { top: 63%; height: 37%; --c: var(--art-blue);   transform: rotate(-0.8deg); }
   #comp-l4kh7075::after, #comp-lep3b53k::after, #comp-lep38opl::after {
-    -webkit-mask-image: url(art/swash-thru-v-mask.svg); mask-image: url(art/swash-thru-v-mask.svg);
+    -webkit-mask-image: url(art/swash-v-mask.svg); mask-image: url(art/swash-v-mask.svg);
   }
   #comp-lsqkfv6i::after, #comp-lewgt4wd::after, #comp-lndgo347::after, #comp-lewh1mt6::after { height: 16px; bottom: -12px; }
   #comp-lsqkfv6i::after { --u: 230px; }
@@ -876,7 +876,7 @@ footer[id] > .culcha-drops {  /* same box as the footer's dot divider (culcha-he
 #comp-lyd5nxpm::after {
   content: ""; position: absolute; inset: -2% 0 4% 0; z-index: 0; pointer-events: none; opacity: .9;
   background: linear-gradient(120deg, var(--art-purple), var(--art-red) 55%, var(--art-gold));
-  -webkit-mask: url(art/swash-thru-mask.svg) center / 100% 100% no-repeat; mask: url(art/swash-thru-mask.svg) center / 100% 100% no-repeat;
+  -webkit-mask: url(art/swash-mask.svg) center / 100% 100% no-repeat; mask: url(art/swash-mask.svg) center / 100% 100% no-repeat;
 }
 
 /* ===== Music page: site theme ===== */
@@ -1095,7 +1095,7 @@ html.cd-js .vinyl.cd-on:hover .vinyl-disc, html.cd-js .vinyl.cd-on:focus-visible
 .culcha-swash::after {
   inset: 8% 0; z-index: 0; opacity: .9;
   background: var(--g, linear-gradient(120deg, var(--art-purple), var(--art-red)));
-  -webkit-mask-image: url(art/swash-thru-mask.svg); mask-image: url(art/swash-thru-mask.svg);
+  -webkit-mask-image: url(art/swash-mask.svg); mask-image: url(art/swash-mask.svg);
 }
 
 /* ===== Art page (/art): site theme ===== */
@@ -1111,7 +1111,7 @@ html.cd-js .vinyl.cd-on:hover .vinyl-disc, html.cd-js .vinyl.cd-on:focus-visible
 
 @media (max-width: 1000px) {
   .culcha-uline::after { height: 16px; }
-  .culcha-swash::after { inset: 0; -webkit-mask-image: url(art/swash-thru-v-mask.svg); mask-image: url(art/swash-thru-v-mask.svg); }
+  .culcha-swash::after { inset: 0; -webkit-mask-image: url(art/swash-v-mask.svg); mask-image: url(art/swash-v-mask.svg); }
   #comp-lilps3x01 { --u: 240px; }
   #comp-l5poqz0q { --u: 120px; }
   #comp-lg05v37z3 { --u: 160px; width: 210px !important; }

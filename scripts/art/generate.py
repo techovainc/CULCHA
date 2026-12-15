@@ -328,10 +328,11 @@ if __name__ == '__main__':
     # (level under the text, then up behind the photos and off the right edge)
     swash_through('swash-off-mask.svg', 1526, 667, (0.865, 0.2, 0.4, 1.0), thick=0.16, seed=13)
     swash_through('swash-v-off-mask.svg', 421, 593, (0.93, 0.45, 0.15, 1.0), thick=0.11, seed=17, pad=0.04)
-    # the big swashes behind photos (homepage, Art page, Festival video): they run in from the left edge and off the
-    # right one, so no start or end shows (the boxes are as wide as the screen)
-    swash_through('swash-thru-mask.svg', 1440, 1024, (0.8, 0.2, 0.0, 1.0), thick=0.3, seed=13, pad=0)
-    swash_through('swash-thru-v-mask.svg', 390, 1200, (0.9, 0.1, 0.0, 1.0), thick=0.13, seed=17, pad=0)
+    # the big swashes behind photos (homepage, Art page, Festival video): one straight dry-brush stroke, long enough
+    # that both tapered ends lie outside the box, so it crosses the screen from edge to edge with no start or end
+    # in view (the boxes are as wide as the screen). Phones: steeper, still entering and leaving at the sides.
+    swash('swash-mask.svg', 1440, 1024, angle=-24, length=2600, thick=300, wave=40, seed=13)
+    swash('swash-v-mask.svg', 390, 1300, angle=-62, length=2600, thick=250, wave=26, seed=17)
     torn_edge()
     dots()
     timeline_line()
