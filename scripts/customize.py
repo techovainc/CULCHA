@@ -378,7 +378,8 @@ def insert_bio(doc, page_dir):
 # 'after:<id>' inserts after that section instead.
 # A section added by an earlier run (same id) is replaced.
 PAGE_INSERT = {
-    'art': [('after:comp-l5pojuu0', lambda page_dir: showroom_html(page_dir))],   # after the intro
+    'art': [('after:comp-l5pojuu0', lambda page_dir: showroom_html(page_dir)),   # after the intro
+            ('after:culcha-showroom', lambda page_dir: artist_videos_html(page_dir))],   # Wellness Massage
     'festival': [('comp-l1gymia0', lambda page_dir: timeline_html())],
     'music': [('after:comp-lpasxmfo', vinyls_html)],   # after ORIJIN, where the artist photo strip was (see PAGE_REMOVE)
     'podcast': [(':start', lambda page_dir: podcast_html(page_dir)),   # ':start' = first section of the page
@@ -588,6 +589,8 @@ ARTIST_VIDEOS = {
         ('Eznira - Makoo', 'yt:bdnOiTBMWzM', '03:38', 'video-eznira-makoo.jpg'),
         ('EZNIRA - IYE', 'yt:0kNRiD8VA6g', '03:04', 'video-iye.jpg'),
     ],
+    # Art page: after the Virtual Showroom (from the Wix video channel; a single video, so no row under it)
+    'art': [('Wellness Massage', 'video-wellness-massage.mp4', '02:05', 'video-wellness-massage.jpg')],
 }
 
 
@@ -597,15 +600,16 @@ def artist_videos_html(page_dir):
     esc = lambda t: html.escape(t, quote=True)
     t, _, d, p = videos[0]
     arrows = len(videos) > 3
+    single = len(videos) == 1   # one video: no row of thumbnails (it stays in the page, hidden, for the player)
     return (
         f'<section id="culcha-avids" class="culcha-vpage culcha-avids av-{page_dir}" aria-labelledby="culcha-avids-title" data-vpage>'
         '<div class="culcha-paint" aria-hidden="true"><i></i><i></i><i></i></div><div class="av-inner">'
-        '<h2 id="culcha-avids-title" class="vp-list-title">Videos</h2>'
+        f'<h2 id="culcha-avids-title" class="vp-list-title">{"Video" if single else "Videos"}</h2>'
         f'<div class="vp-stage" data-vp-stage><img src="{base}assets/media/{p}" alt="" width="1280" height="720" loading="lazy">'
         f'<button type="button" class="culcha-video-play" aria-label="Play {esc(t)}"></button></div>'
-        f'<p class="av-now"><span class="av-label">Now playing</span> <span class="vp-now">{esc(t)}</span> '
+        f'<p class="av-now">{"" if single else "<span class=\"av-label\">Now playing</span> "}<span class="vp-now">{esc(t)}</span> '
         f'<span class="vp-now-d">{d}</span></p>'
-        '<div class="vp-rail">'
+        + ('<div class="vp-rail" hidden>' if single else '<div class="vp-rail">')
         + (f'<button type="button" class="vp-arrow vp-prev" aria-label="Previous videos" disabled>{ARROW_SVG}</button>' if arrows else '')
         + f'<ul class="vp-list" aria-label="Videos">{vp_items(videos, base)}</ul>'
         + (f'<button type="button" class="vp-arrow vp-next" aria-label="More videos">{ARROW_SVG.replace("<svg ", NEXT_STYLE)}</button>' if arrows else '')

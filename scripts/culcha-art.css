@@ -1160,6 +1160,8 @@ html.cd-js .vinyl.cd-on:hover .vinyl-disc, html.cd-js .vinyl.cd-on:focus-visible
 .culcha-avids .vp-t { font-size: 19px; }
 /* Chris OVE: black and gold */
 .culcha-avids.av-ove { background: #000; color: #c99813; }
+/* Art page: Wellness Massage, after the Virtual Showroom (the next grid row) */
+.culcha-avids.av-art { grid-area: 5 / 1 / 6 / 2; pointer-events: auto; padding-top: 10px; background: #fff; }
 .av-ove .culcha-paint { opacity: .22; }
 .av-ove .vp-list-title { color: #c99813; text-shadow: none; }
 .av-ove .av-now .av-label { color: #E8BE4D; }
