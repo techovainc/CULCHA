@@ -453,13 +453,15 @@ def episodes_html(page_dir):
             '<p class="pe-kicker">Podcast Episodes</p>'
             f'<ol class="pe-list">{"".join(items)}</ol><audio class="pe-audio" preload="none"></audio></div></section>')
 
-# Art page: the Virtual Showroom, after the intro. Two project covers; clicking one opens its gallery under them
-# (one at a time), and a photo there opens full size (culcha-header.js). Photos are Wix's originals, fetched at 1600 px
-# (scripts/assets/showroom-<key>.jpg, with an 800 px copy, -800.jpg, for the covers and the grid). The first photo of
-# each project is its cover. (key, alt text, caption)
+# Art page: the Virtual Showroom, after the intro. Two project covers; each opens its gallery portal, a full-screen
+# slideshow over the project's backdrop (culcha-header.js: arrows, keyboard, swipe, thumbnails, autoplay with pause).
+# Photos are Wix's originals at 1600 px, or the owner's own (scripts/assets/showroom-<key>.jpg, with an 800 px copy,
+# -800.jpg, for the covers and thumbnails). A cover shows only on its button, not again in the slideshow.
+# (key, kicker, name, cover (key, alt), backdrop photo or None, text, [(key, alt text, caption)])
 SHOWROOM = [
-    ('fashion', 'Project 01', 'Fashion', '', [
-        ('wrap', 'A woman in a wrap dress of bold blue, orange and pink African print, with beaded necklaces and bracelets', ''),
+    ('fashion', 'Project 01', 'Fashion',
+     ('wrap', 'A woman in a wrap dress of bold blue, orange and pink African print, with beaded necklaces and bracelets'),
+     None, '', [
         ('goddess', 'A woman in an orange dress and beaded collar seated on grass, a patterned shawl over one shoulder', ''),
         ('waist', 'Strands of gold and white waist beads tied over a white gathered skirt', ''),
         ('ear', 'A woman in a patterned head wrap among green leaves, an ear cuff at her ear', ''),
@@ -472,20 +474,21 @@ SHOWROOM = [
         ('master', 'Hands with gold rings holding a mudcloth wrap, a green stone necklace above',
          'A Masterpiece exquisitely crafted by traditional artisans in Guyana and West Africa, exclusively curated by SA-RA.'),
     ]),
-    ('sex', 'Project 02', 'S.E.X', '(Sacred Energy Xchange)', [
-        ('spa', 'A painterly spa scene: women in head wraps lounging by a pool, one having her foot massaged', ''),
+    ('sex', 'Project 02', 'S.E.X',
+     ('spa', 'A painterly spa scene: women in head wraps lounging by a pool, one having her foot massaged'),
+     # the backdrop: the full-width dark figure study that sat above Nadia Balogou on Wix
+     'showroom-sex-bg.jpg',
+     'S.E.X, or Sacred Energy Xchange*, was developed as a photo series and an intimate safe space where the Divine '
+     'Feminine is honored, in her wholeness.', [
+        ('figure', 'Black-and-white study of a nude woman from behind, hands clasped at her back, lit against black', ''),
+        ('vs2', 'A woman lying on an orange sofa, her face hidden by her hair', ''),
         ('body1', 'Hands resting on bare skin in warm, low light', ''),
         ('vs1', 'A woman in silhouette by a sunlit window', ''),
-        ('vs2', 'A woman lying on an orange sofa, her face hidden by her hair', ''),
         ('vs3', 'A woman reclining in shadow', ''),
-        ('stripe', 'A woman in a red top and striped skirt lying on the floor, looking up', ''),
         ('lace', 'A hand lifting the black lace edge of underwear over a hip, in warm light', ''),
-        ('figure', 'Black-and-white study of a nude woman from behind, hands clasped at her back, lit against black', ''),
     ]),
 ]
-SHOWROOM_SEX_TEXT = ('S.E.X is an acronym that translate to Sacred Energy Xchange*; developed as a photo series and a '
-                     'intimate safe space where the Divine Feminine is honored, in her wholeness.')
-# Nadia Balogou closes the S.E.X gallery: her bio and her three photos (Wix's "01. Visionary" etc.)
+# Nadia Balogou closes the S.E.X slideshow: her three photos (Wix's "01. Visionary" etc.), her bio under them
 SHOWROOM_NADIA = ('Nadia Balogou',
                   'Born on the shores of Togo, West Africa and nurtured in the suburbs of Connecticut, USA. Nadia has paved '
                   'her way as a multi-disciplinary creative and strategist with an incessant passion and vision for the arts.',
@@ -496,42 +499,44 @@ def showroom_html(page_dir):
     base = '../' * len(page_dir.split('/')) if page_dir else ''
     m = lambda k, small=False: f'{base}assets/media/showroom-{k}{"-800" if small else ""}.jpg'
     e = lambda t: html.escape(t, quote=True)
-
-    def tile(k, alt, cap, label=''):
-        figcap = f'<figcaption>{e(cap)}</figcaption>' if cap else ''
-        return (f'<figure class="sr-photo"><a href="{m(k)}" data-sr-full aria-label="{e(label or alt)}, full size">'
-                f'<img src="{m(k, True)}" alt="{e(alt)}" loading="lazy"></a>{figcap}</figure>')
-
-    covers, panels = [], []
-    for key, num, name, sub, photos in SHOWROOM:
-        ck, calt, _ = photos[0]
-        title = f'{num} : {name}' + (f' {sub}' if sub else '')
+    covers, portals = [], []
+    for key, num, name, (ck, calt), bg, text, photos in SHOWROOM:
+        slides = [(k, alt, cap, '') for k, alt, cap in photos]
+        if key == 'sex':
+            nname, bio, nphotos = SHOWROOM_NADIA
+            slides += [(k, f'{nname}, {lab[4:]}: a figure posed on a sky-blue ground', f'{nname} \u00b7 {lab}', bio)
+                       for k, lab in nphotos]
         covers.append(
-            f'<button type="button" class="sr-cover sr-{key}" aria-expanded="false" aria-controls="sr-{key}">'
+            f'<button type="button" class="sr-cover sr-{key}" aria-haspopup="dialog" aria-controls="sr-{key}">'
             f'<span class="sr-cover-img"><img src="{m(ck, True)}" alt="{e(calt)}"></span>'
             f'<span class="sr-cover-text"><span class="sr-num">{num}</span><span class="sr-name">{name}</span>'
-            + (f'<span class="sr-sub">{sub}</span>' if sub else '') +
             '<span class="sr-open">View gallery</span></span></button>')
-        extra, intro = '', ''
-        if key == 'sex':
-            intro = f'<p class="sr-text">{e(SHOWROOM_SEX_TEXT)}</p>'
-            nname, bio, nphotos = SHOWROOM_NADIA
-            extra = (f'<div class="sr-nadia"><div class="sr-nadia-text"><h4 class="culcha-uline culcha-uline-left">{nname}</h4>'
-                     f'<p>{e(bio)}</p></div><div class="sr-nadia-photos">'
-                     + ''.join(tile(k, f'{nname}, {lab[4:]}: a figure posed on a sky-blue ground', lab, f'{nname}, {lab}')
-                               for k, lab in nphotos) + '</div></div>')
-        panels.append(
-            f'<div class="sr-panel" id="sr-{key}" role="region" aria-label="{e(title)} gallery" hidden>'
-            f'<h3>{num} : {name}' + (f' <span>{sub}</span>' if sub else '') + '</h3>'
-            f'{intro}<div class="sr-grid">{"".join(tile(k, alt, cap) for k, alt, cap in photos)}</div>{extra}</div>')
+        back = (f'<img class="sr-bg" src="{base}assets/media/{bg}" alt="" loading="lazy">' if bg else
+                f'<img class="sr-bg sr-bg-blur" src="{m(ck, True)}" alt="" loading="lazy">')
+        slide_html = ''.join(
+            f'<figure class="sr-slide" data-i="{n}"' + (' aria-current="true"' if n == 0 else '') + '>'
+            f'<img data-src="{m(k)}" alt="{e(alt)}">'
+            + (f'<figcaption>{e(cap)}' + (f'<small>{e(note)}</small>' if note else '') + '</figcaption>' if cap else '')
+            + '</figure>' for n, (k, alt, cap, note) in enumerate(slides))
+        thumbs = ''.join(
+            f'<button type="button" class="sr-thumb" data-i="{n}" aria-label="Photo {n + 1} of {len(slides)}"'
+            + (' aria-current="true"' if n == 0 else '') + f'><img src="{m(k, True)}" alt="" loading="lazy"></button>'
+            for n, (k, *_r) in enumerate(slides))
+        portals.append(
+            f'<div class="sr-portal sr-portal-{key}" id="sr-{key}" role="dialog" aria-modal="true" '
+            f'aria-label="{e(num)} : {e(name)} gallery" hidden>{back}<div class="sr-veil"></div>'
+            f'<div class="sr-pt-head"><p class="sr-num">{num}</p><h3>{name}</h3>'
+            + (f'<p class="sr-text">{e(text)}</p>' if text else '') + '</div>'
+            f'<div class="sr-show" aria-roledescription="carousel">{slide_html}'
+            '<button type="button" class="sr-prev" aria-label="Previous photo">&#8249;</button>'
+            '<button type="button" class="sr-next" aria-label="Next photo">&#8250;</button></div>'
+            f'<div class="sr-bar"><span class="sr-count" aria-live="polite">1 / {len(slides)}</span>'
+            f'<div class="sr-thumbs">{thumbs}</div>'
+            '<button type="button" class="sr-auto" aria-pressed="true" aria-label="Pause slideshow"></button></div>'
+            '<button type="button" class="sr-x" aria-label="Close gallery">&times;</button></div>')
     return ('<section id="culcha-showroom" class="culcha-showroom" aria-labelledby="sr-title" data-showroom>'
             '<div class="sr-inner"><h2 id="sr-title" class="culcha-uline">Virtual Showroom</h2>'
-            f'<div class="sr-covers culcha-swash">{"".join(covers)}</div>{"".join(panels)}</div>'
-            '<div class="sr-lb" hidden role="dialog" aria-modal="true" aria-label="Photo, full size">'
-            '<button type="button" class="sr-lb-x" aria-label="Close">&times;</button>'
-            '<button type="button" class="sr-lb-prev" aria-label="Previous photo">&#8249;</button>'
-            '<figure><img alt=""><figcaption></figcaption></figure>'
-            '<button type="button" class="sr-lb-next" aria-label="Next photo">&#8250;</button></div></section>')
+            f'<div class="sr-covers culcha-swash">{"".join(covers)}</div></div>{"".join(portals)}</section>')
 
 # Video page (/video; the Wix page was /oju, "Oju-iTan"): laid out like the Royally Speaking channel page, with this
 # page's own content. A silent loop from WAX Makossa in the hero, the channel beside its round logo, the featured

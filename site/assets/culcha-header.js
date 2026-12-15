@@ -176,75 +176,87 @@
   }
 });
 
-/* Art page, Virtual Showroom: a project cover opens its gallery under the covers (one at a time; again closes it), and
- * a photo there opens full size: arrows or the keyboard step through that gallery, Esc / the close button / a click
- * on the backdrop close it, and a swipe steps on phones. */
+/* Art page, Virtual Showroom: a project cover opens its gallery portal, a full-screen slideshow over the project's
+ * backdrop. The arrows, the arrow keys, a swipe or a thumbnail change the photo; it moves on by itself every 5 s
+ * (not with reduced motion) until paused. Esc, the close button or the browser's Back closes it. Photos load as they
+ * come up. */
 [].forEach.call(document.querySelectorAll('[data-showroom]'), function (sec) {
-  var covers = [].slice.call(sec.querySelectorAll('.sr-cover'));
-  var lb = sec.querySelector('.sr-lb'), lbImg = lb.querySelector('img'), lbCap = lb.querySelector('figcaption');
-  var list = [], at = 0, back = null;
-  covers.forEach(function (c) {
-    c.addEventListener('click', function () {
-      var open = c.getAttribute('aria-expanded') !== 'true';
-      covers.forEach(function (o) {
-        o.setAttribute('aria-expanded', 'false');
-        document.getElementById(o.getAttribute('aria-controls')).hidden = true;
-      });
-      if (!open) return;
-      var panel = document.getElementById(c.getAttribute('aria-controls'));
-      c.setAttribute('aria-expanded', 'true');
-      panel.hidden = false;
-      [].forEach.call(panel.querySelectorAll('.culcha-uline'), function (u) { u.classList.add('cd-on'); });
-      var top = panel.getBoundingClientRect().top;
-      if (top > innerHeight * .8) panel.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
-    });
-  });
-  function show(i) {
-    at = (i + list.length) % list.length;
-    var a = list[at], img = a.querySelector('img'), cap = a.parentNode.querySelector('figcaption');
-    lbImg.src = a.getAttribute('href');
-    lbImg.alt = img.alt;
-    lbCap.textContent = cap ? cap.textContent : '';
-    lbCap.hidden = !cap;
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var open = null, at = 0, timer = null, back = null;
+  function parts(pt) {
+    return { slides: [].slice.call(pt.querySelectorAll('.sr-slide')), thumbs: [].slice.call(pt.querySelectorAll('.sr-thumb')),
+             count: pt.querySelector('.sr-count'), auto: pt.querySelector('.sr-auto') };
   }
-  function close() {
-    lb.hidden = true;
+  function load(slide) {
+    var img = slide && slide.querySelector('img[data-src]');
+    if (img) { img.src = img.getAttribute('data-src'); img.removeAttribute('data-src'); }
+  }
+  function show(i) {
+    var q = parts(open), n = q.slides.length;
+    at = (i + n) % n;
+    q.slides.forEach(function (s, k) { if (k === at) s.setAttribute('aria-current', 'true'); else s.removeAttribute('aria-current'); });
+    q.thumbs.forEach(function (t, k) { if (k === at) t.setAttribute('aria-current', 'true'); else t.removeAttribute('aria-current'); });
+    load(q.slides[at]); load(q.slides[(at + 1) % n]); load(q.slides[(at - 1 + n) % n]);
+    q.count.textContent = (at + 1) + ' / ' + n;
+    var th = q.thumbs[at], bar = th.parentNode;
+    bar.scrollTo({ left: th.offsetLeft - bar.clientWidth / 2 + th.offsetWidth / 2, behavior: reduce ? 'auto' : 'smooth' });
+  }
+  function play(on) {
+    var a = open && parts(open).auto;
+    clearInterval(timer); timer = null;
+    if (!a) return;
+    a.setAttribute('aria-pressed', on ? 'true' : 'false');
+    a.setAttribute('aria-label', on ? 'Pause slideshow' : 'Play slideshow');
+    if (on) timer = setInterval(function () { show(at + 1); }, 5000);
+  }
+  function step(d) { show(at + d); if (timer) play(true); }   // a manual step restarts the 5 s
+  function close(fromHistory) {
+    if (!open) return;
+    play(false);
+    open.hidden = true; open = null;
     document.documentElement.style.overflow = '';
     if (back) back.focus();
+    if (!fromHistory && history.state && history.state.srPortal) history.back();
   }
-  sec.addEventListener('click', function (ev) {
-    var a = ev.target.closest('[data-sr-full]');
-    if (!a) return;
-    ev.preventDefault();
-    list = [].slice.call(a.closest('.sr-panel').querySelectorAll('[data-sr-full]'));
-    back = a;
-    show(list.indexOf(a));
-    lb.hidden = false;
-    document.documentElement.style.overflow = 'hidden';
-    lb.querySelector('.sr-lb-x').focus();
+  [].forEach.call(sec.querySelectorAll('.sr-cover'), function (c) {
+    c.addEventListener('click', function () {
+      open = document.getElementById(c.getAttribute('aria-controls'));
+      back = c;
+      open.hidden = false;
+      document.documentElement.style.overflow = 'hidden';
+      [].forEach.call(open.querySelectorAll('.sr-bg[loading]'), function (b) { b.removeAttribute('loading'); });
+      show(0);
+      play(!reduce);
+      open.querySelector('.sr-x').focus();
+      history.pushState({ srPortal: true }, '');
+    });
   });
-  lb.querySelector('.sr-lb-x').addEventListener('click', close);
-  lb.querySelector('.sr-lb-prev').addEventListener('click', function () { show(at - 1); });
-  lb.querySelector('.sr-lb-next').addEventListener('click', function () { show(at + 1); });
-  lb.addEventListener('click', function (ev) { if (ev.target === lb || ev.target.tagName === 'FIGURE') close(); });
+  [].forEach.call(sec.querySelectorAll('.sr-portal'), function (pt) {
+    pt.querySelector('.sr-x').addEventListener('click', function () { close(false); });
+    pt.querySelector('.sr-prev').addEventListener('click', function () { step(-1); });
+    pt.querySelector('.sr-next').addEventListener('click', function () { step(1); });
+    pt.querySelector('.sr-auto').addEventListener('click', function () { play(this.getAttribute('aria-pressed') !== 'true'); });
+    parts(pt).thumbs.forEach(function (t, k) { t.addEventListener('click', function () { show(k); if (timer) play(true); }); });
+    var x0 = null;
+    pt.addEventListener('touchstart', function (ev) { x0 = ev.touches[0].clientX; }, { passive: true });
+    pt.addEventListener('touchend', function (ev) {
+      if (x0 === null) return;
+      var dx = ev.changedTouches[0].clientX - x0;
+      if (Math.abs(dx) > 40) step(dx < 0 ? 1 : -1);
+      x0 = null;
+    });
+  });
+  addEventListener('popstate', function () { close(true); });
   document.addEventListener('keydown', function (ev) {
-    if (lb.hidden) return;
-    if (ev.key === 'Escape') close();
-    else if (ev.key === 'ArrowLeft') show(at - 1);
-    else if (ev.key === 'ArrowRight') show(at + 1);
-    else if (ev.key === 'Tab') {   // keep focus inside the view
-      var b = [].slice.call(lb.querySelectorAll('button')), k = b.indexOf(document.activeElement);
+    if (!open) return;
+    if (ev.key === 'Escape') close(false);
+    else if (ev.key === 'ArrowLeft') step(-1);
+    else if (ev.key === 'ArrowRight') step(1);
+    else if (ev.key === 'Tab') {   // keep focus inside the portal
+      var b = [].slice.call(open.querySelectorAll('button')), k = b.indexOf(document.activeElement);
       ev.preventDefault();
       b[(k + (ev.shiftKey ? b.length - 1 : 1)) % b.length].focus();
     }
-  });
-  var x0 = null;
-  lb.addEventListener('touchstart', function (ev) { x0 = ev.touches[0].clientX; }, { passive: true });
-  lb.addEventListener('touchend', function (ev) {
-    if (x0 === null) return;
-    var dx = ev.changedTouches[0].clientX - x0;
-    if (Math.abs(dx) > 40) show(at + (dx < 0 ? 1 : -1));
-    x0 = null;
   });
 });
 
