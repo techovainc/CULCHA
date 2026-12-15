@@ -1075,7 +1075,7 @@ html.cd-js .vinyl.cd-on:hover .vinyl-disc, html.cd-js .vinyl.cd-on:focus-visible
 /* ===== Artist pages (Chris OVE, EZNIRA): Videos section =====
  * artist_videos_html() in customize.py: the Video page's player and row of videos (culcha-header.js), after the
  * music player. Chris OVE's sits on black with gold, like his player; EZNIRA's on white with faint paint. */
-.culcha-avids { padding: 84px 24px 104px; text-align: center; }
+.culcha-avids { padding: 84px 24px 104px; text-align: center; grid-area: 4 / 1 / 5 / 2; position: relative; box-sizing: border-box; width: 100%; }  /* after the music player (Cul places sections by grid row) */
 .culcha-avids .av-inner { position: relative; z-index: 2; max-width: 1040px; margin: 0 auto; }
 .culcha-avids .culcha-paint { z-index: 0; opacity: .14; }
 .culcha-avids .culcha-paint i { top: 8%; bottom: 8%; width: 42%; }
