@@ -372,7 +372,8 @@
   });
 })();
 
-/* Pages marked data-letter-fade (LETTER_FADE_PAGES in customize.py: the Art page with its project portals, Music, Video, Podcast and About):
+/* Pages marked data-letter-fade (LETTER_FADE_PAGES in customize.py: the Art page with its project portals, Music, Video, Podcast, About and Festival; the Festival timeline's events fade in
+ * as each one wipes in):
  * every title comes in letter by letter, and longer text word by word, as it comes into view (the look is in
  * culcha-header.css; off with reduced motion, as .cf-js is). Inside a portal it plays again each time the portal opens,
  * along with the brush strokes under its titles. */
@@ -380,9 +381,11 @@
   var root = document.documentElement;
   if (!root.classList.contains('cf-js') || !root.hasAttribute('data-letter-fade') || !('IntersectionObserver' in window)) return;
   var sel = 'main h1, main h2, main h3, main h4, main h5, main h6, main p, .sr-cover .sr-num, .sr-cover .sr-name, .sr-open,' +
-            '.sr-nd-card figcaption, .sr-more, .vinyl-name, .vinyl-from, .vp-kicker, .vp-t, .ab-btn';
+            '.sr-nd-card figcaption, .sr-more, .vinyl-name, .vinyl-from, .vp-kicker, .vp-t, .ab-btn, .culcha-timeline time,' +
+            '.tl-place > span, main [class*="StylableButton"][class*="__label"]';
+  // the pieces are their own elements (cs-c, cs-w, cs-i), not <span>s, so the pages' "… span" styles never reach them
   function span(cls, text, i) {
-    var s = document.createElement('span');
+    var s = document.createElement(cls);
     s.className = cls; s.textContent = text; s.style.setProperty('--i', i);
     return s;
   }
@@ -403,7 +406,7 @@
     var box = getComputedStyle(el).display;
     if (!letters && /flex|grid/.test(box)) return false;   // a row of separate pieces (as a podcast's minutes and badge): keeps the plain fade
     if (/table|flex|grid/.test(box)) {   // keep a title's spaces: such boxes drop them between words
-      var inner = document.createElement('span');
+      var inner = document.createElement('cs-i');
       while (el.firstChild) inner.appendChild(el.firstChild);
       el.appendChild(inner);
     }
@@ -415,7 +418,7 @@
         if (!part) return;
         if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
         if (!letters) { frag.appendChild(span('cs-c', part, n++)); return; }
-        var w = document.createElement('span');   // a word's letters stay together on one line
+        var w = document.createElement('cs-w');   // a word's letters stay together on one line
         w.className = 'cs-w'; w.setAttribute('aria-hidden', 'true');
         Array.from(part).forEach(function (ch) { w.appendChild(span('cs-c', ch, n++)); });
         frag.appendChild(w);
@@ -448,9 +451,27 @@
       strokes(e.target).forEach(function (s) { s.classList.remove('cd-on'); });
     });
   }, { threshold: 0.2 });
+  var timeline = [];   // the Festival timeline's events: their words wait for the event's own wipe (culcha-art.js)
   [].forEach.call(document.querySelectorAll(sel), function (el) {
     if (el.closest('nav, dialog, header, footer, .vp-stage') || el.querySelector('.cs') || el.closest('.cs')) return;
     if (!el.textContent.trim()) return;
-    if (split(el)) io.observe(el);
+    if (!split(el)) return;
+    if (el.closest('.culcha-timeline.tl-js .tl > li')) timeline.push(el); else io.observe(el);
   });
+  if (timeline.length) {
+    var reveal = function () {
+      timeline = timeline.filter(function (el) {
+        var li = el.closest('.tl > li');
+        if (!li.classList.contains('tl-in')) return true;
+        var mine = [].slice.call(li.querySelectorAll('.cs'));   // date, title, then the line under it
+        el.style.setProperty('--cs-b', (0.15 + mine.indexOf(el) * 0.15).toFixed(2) + 's');
+        el.classList.add('cs-in');
+        return false;
+      });
+      if (!timeline.length) mo.disconnect();
+    };
+    var mo = new MutationObserver(reveal);
+    mo.observe(document.querySelector('.culcha-timeline'), { subtree: true, attributes: true, attributeFilter: ['class'] });
+    reveal();
+  }
 })();

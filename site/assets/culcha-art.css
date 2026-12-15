@@ -690,19 +690,19 @@
 /* place names: painted tags sitting on the line */
 .tl-place { text-align: center; margin: 34px 0 26px; }
 .tl-place:first-child { margin-top: 0; }
-.tl-place span {
+.tl-place > span {
   position: relative; display: inline-block;
   padding: 8px 22px 9px;
   font: 400 15px/1.2 'playfair display', serif; letter-spacing: .18em; text-transform: uppercase;
   color: #fff;
 }
-.tl-place span::before {
+.tl-place > span::before {
   content: ""; position: absolute; inset: 0; z-index: -1;
   inset: -6px -56px -6px -14px;  /* the paint frays out past the end of the name */
   background: #1d1d1f;
   -webkit-mask: url(art/paint-stroke-2-mask.svg?v=f00849b873) center / 100% 100% no-repeat; mask: url(art/paint-stroke-2-mask.svg?v=f00849b873) center / 100% 100% no-repeat;
 }
-.tl-place span { isolation: isolate; }
+.tl-place > span { isolation: isolate; }
 
 /* events: alternate sides of the line, a numbered paint dot on the line */
 .tl-item { width: 50%; padding: 0 56px 34px 0; box-sizing: border-box; text-align: right; }
@@ -762,7 +762,7 @@
   .culcha-timeline h2 { margin-bottom: 44px; }
   .tl-line { left: 21px; width: 26px; margin-left: -13px; }
   .tl-place { text-align: left; margin: 26px 0 20px; }
-  .tl-place span { font-size: 13px; letter-spacing: .14em; padding: 7px 16px 8px; }
+  .tl-place > span { font-size: 13px; letter-spacing: .14em; padding: 7px 16px 8px; }
   .tl-item, .tl-r { width: auto; margin-left: 0; padding: 0 0 28px 58px; text-align: left; }
   .tl-dot, .tl-r .tl-dot { left: 2px; right: auto; width: 38px; height: 38px; font-size: 14px; }
 }
