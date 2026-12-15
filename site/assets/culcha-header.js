@@ -178,6 +178,54 @@
   }
 });
 
+/* Podcast page: the ORIJIN episodes. Clicking a cover plays that episode (streamed from SoundCloud) in one shared
+ * <audio>, or pauses it; the playing row shows a seek bar with the time. */
+[].forEach.call(document.querySelectorAll('[data-episodes]'), function (sec) {
+  var audio = sec.querySelector('.pe-audio'), cur = null;
+  function fmt(t) {
+    t = Math.max(0, Math.floor(t || 0));
+    var h = Math.floor(t / 3600), m = Math.floor(t / 60) % 60, s = t % 60;
+    return (h ? h + ':' + (m < 10 ? '0' : '') : '') + m + ':' + (s < 10 ? '0' : '') + s;
+  }
+  function label(ep, playing) {
+    var b = ep.querySelector('.pe-play');
+    b.setAttribute('aria-label', b.getAttribute('aria-label').replace(/^(Play|Pause) /, playing ? 'Pause ' : 'Play '));
+  }
+  function paint() {
+    if (!cur) return;
+    var seek = cur.querySelector('.pe-seek'), d = audio.duration || +cur.dataset.dur;
+    if (!seek.matches(':active')) seek.value = audio.currentTime;
+    seek.max = Math.floor(d);
+    seek.style.setProperty('--p', (d ? audio.currentTime / d * 100 : 0) + '%');
+    cur.querySelector('.pe-cur').textContent = fmt(audio.currentTime);
+    cur.querySelector('.pe-tot').textContent = fmt(d);
+  }
+  [].forEach.call(sec.querySelectorAll('.pe-ep'), function (ep) {
+    ep.querySelector('.pe-play').addEventListener('click', function () {
+      if (cur === ep) { if (audio.paused) audio.play(); else audio.pause(); return; }
+      if (cur) { cur.classList.remove('is-current', 'is-playing', 'is-loading'); cur.querySelector('.pe-bar').hidden = true; label(cur, false); }
+      cur = ep;
+      ep.classList.add('is-current', 'is-loading');
+      ep.querySelector('.pe-bar').hidden = false;
+      audio.src = ep.dataset.src;
+      audio.play().catch(function () { ep.classList.remove('is-loading'); });
+      paint();
+    });
+    ep.querySelector('.pe-seek').addEventListener('input', function () {
+      if (cur === ep) { audio.currentTime = +this.value; paint(); }
+    });
+  });
+  audio.addEventListener('playing', function () { if (cur) { cur.classList.remove('is-loading'); cur.classList.add('is-playing'); label(cur, true); } });
+  audio.addEventListener('pause', function () { if (cur) { cur.classList.remove('is-playing'); label(cur, false); } });
+  audio.addEventListener('waiting', function () { if (cur) cur.classList.add('is-loading'); });
+  audio.addEventListener('timeupdate', paint);
+  audio.addEventListener('loadedmetadata', paint);
+  audio.addEventListener('ended', function () {
+    var next = cur && cur.nextElementSibling;
+    if (next) next.querySelector('.pe-play').click();
+  });
+});
+
 /* Who We Are page: the hero's silent film loop stays still for visitors who prefer less motion, and pauses while scrolled away. */
 (function () {
   var v = document.querySelector('video.ab-hero-bg');

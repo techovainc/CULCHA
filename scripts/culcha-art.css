@@ -1042,7 +1042,7 @@ html.cd-js .vinyl.cd-on:hover .vinyl-disc, html.cd-js .vinyl.cd-on:focus-visible
 }
 
 
-/* Podcast page: the podcast photo beside "STAY Tuned..." on black */
+/* Podcast page: the podcast photo beside the title on black, then the ORIJIN™ episodes */
 .culcha-podcast {
   grid-area: 1 / 1 / 2 / 2; position: relative; pointer-events: auto; box-sizing: border-box;
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: min(100vh, 1000px);
@@ -1063,13 +1063,81 @@ html.cd-js .vinyl.cd-on:hover .vinyl-disc, html.cd-js .vinyl.cd-on:focus-visible
   content: ""; position: absolute; left: -2%; right: -2%; bottom: -14px; height: 16px;
   -webkit-mask: url(art/stroke-mask.svg) center / 100% 100% no-repeat; mask: url(art/stroke-mask.svg) center / 100% 100% no-repeat; }
 .pc-sub { margin: 18px 0 0; max-width: 420px; font: 400 18px/1.6 'playfair display', serif; color: rgba(255, 255, 255, .75); text-transform: uppercase; letter-spacing: .08em; }
-.pc-soon { margin: 44px 0 0; font: italic 400 clamp(30px, 3.2vw, 48px)/1.2 'playfair display', serif; color: #E8BE4D; letter-spacing: .04em; }
 @media (max-width: 1000px) {
   .culcha-podcast { grid-template-columns: 1fr; min-height: 0; }
   .pc-photo { min-height: 0; aspect-ratio: 4 / 5; }
   .pc-photo::after { background: linear-gradient(180deg, transparent 60%, #000); }
   .pc-text { padding: 40px 24px 72px; }
   .pc-sub { font-size: 15px; }
+}
+
+/* Episodes (episodes_html() in customize.py; player in culcha-header.js): the Wix Podcast player's list, on black
+ * under a soft neon ring like the Wix page's. Click a cover to play; the row then shows its own progress bar. */
+.culcha-episodes {
+  grid-area: 2 / 1 / 3 / 2; position: relative; pointer-events: auto; box-sizing: border-box; width: 100%; overflow: hidden;
+  padding: 40px 24px 120px; background: #000; color: #fff; text-align: left;
+}
+.pe-ring { position: absolute; left: 50%; top: -60px; width: 620px; height: 620px; transform: translateX(-50%); border-radius: 50%;
+  pointer-events: none; opacity: .4;
+  background: conic-gradient(from 200deg, #ff2bd6, #8a3cff, #2f8bff, #39d0ff, #ff2bd6);
+  -webkit-mask: radial-gradient(closest-side, transparent 86%, #000 89%, #000 92%, transparent 97%);
+  mask: radial-gradient(closest-side, transparent 86%, #000 89%, #000 92%, transparent 97%); filter: blur(6px); }
+.pe-inner { position: relative; z-index: 1; max-width: 960px; margin: 0 auto; }
+.pe-logo { display: block; width: 120px; height: 120px; margin: 40px auto 18px; border-radius: 50%;
+  box-shadow: 0 0 0 1px rgba(232, 190, 77, .5), 0 10px 40px rgba(180, 94, 232, .45); }
+.culcha-episodes h2 { position: relative; display: table; margin: 0 auto; text-align: center;
+  font: 700 clamp(40px, 4.6vw, 64px)/1.1 wfont_03c09f_8d2c0bd37bbe487c8e850c4c90b0af44, wf_8d2c0bd37bbe487c8e850c4c9, orig_cinzel_decorative_bold, serif;
+  color: #fff; text-shadow: rgba(0, 0, 0, .4) 0 4px 8px; --u: 300px;
+  --g: linear-gradient(90deg, #ff2bd6, var(--art-purple) 50%, #2f8bff); }
+.culcha-episodes h2 sup { font-size: .38em; vertical-align: super; margin-left: 2px; }
+.pe-kicker { margin: 30px 0 56px; text-align: center; font: italic 400 16px/1.3 'playfair display', serif; letter-spacing: .3em;
+  text-transform: uppercase; color: #b45ee8; }
+.pe-list { list-style: none; margin: 0; padding: 0; }
+.pe-ep { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 32px; align-items: start; padding: 28px 0;
+  border-top: 1px solid rgba(255, 255, 255, .14); }
+.pe-ep:last-child { border-bottom: 1px solid rgba(255, 255, 255, .14); }
+.pe-play { position: relative; display: block; width: 150px; aspect-ratio: 1; padding: 0; border: 0; border-radius: 6px; overflow: hidden;
+  background: #111; cursor: pointer; box-shadow: 0 8px 26px rgba(0, 0, 0, .6); }
+.pe-play img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease, filter .4s ease; }
+.pe-play:hover img, .pe-play:focus-visible img { transform: scale(1.05); filter: brightness(.8); }
+.pe-ico { position: absolute; left: 50%; top: 50%; width: 52px; height: 52px; margin: -26px 0 0 -26px; border-radius: 50%;
+  background: rgba(0, 0, 0, .55); border: 2px solid #E8BE4D; box-shadow: 0 0 18px rgba(232, 190, 77, .55); }
+.pe-ico::before { content: ""; position: absolute; left: 19px; top: 14px; border-style: solid; border-width: 10px 0 10px 16px;
+  border-color: transparent transparent transparent #E8BE4D; }
+.pe-ep.is-playing .pe-ico::before { left: 50%; top: 50%; width: 16px; height: 18px; margin: -9px 0 0 -8px; border: 0;
+  background: linear-gradient(90deg, #E8BE4D 0 6px, transparent 6px 10px, #E8BE4D 10px 16px); }
+.pe-ep.is-loading .pe-ico { animation: pe-pulse 1s ease-in-out infinite; }
+@keyframes pe-pulse { 50% { box-shadow: 0 0 4px rgba(232, 190, 77, .2); } }
+.pe-body h3 { margin: 4px 0 10px; font: 700 clamp(20px, 2vw, 27px)/1.25 wfont_03c09f_8d2c0bd37bbe487c8e850c4c90b0af44, wf_8d2c0bd37bbe487c8e850c4c9, orig_cinzel_decorative_bold, serif;
+  color: #fff; }
+.pe-ep.is-current h3 { color: #E8BE4D; }
+.pe-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 0 0 12px;
+  font: 400 14px/1.4 'playfair display', serif; letter-spacing: .12em; text-transform: uppercase; color: rgba(255, 255, 255, .6); }
+.pe-latest { padding: 2px 10px; border: 1px solid #E8BE4D; border-radius: 3px; color: #E8BE4D; font-size: 12px; }
+.pe-desc { margin: 0; max-width: 680px; font: 400 17px/1.6 'playfair display', serif; color: rgba(255, 255, 255, .78); }
+.pe-bar { display: flex; align-items: center; gap: 12px; margin: 18px 0 0; max-width: 680px;
+  font: 400 13px/1 'playfair display', serif; color: rgba(255, 255, 255, .7); font-variant-numeric: tabular-nums; }
+.pe-bar[hidden] { display: none; }
+.pe-seek { flex: 1; min-width: 0; height: 4px; margin: 0; border-radius: 4px; cursor: pointer; -webkit-appearance: none; appearance: none;
+  background: linear-gradient(90deg, #ff2bd6, var(--art-purple) calc(var(--p, 0) * .5), #2f8bff var(--p, 0), rgba(255, 255, 255, .2) var(--p, 0)); }
+.pe-seek::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; border-radius: 50%; background: #E8BE4D; border: 0; }
+.pe-seek::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: #E8BE4D; border: 0; }
+.pe-sc { display: inline-block; margin-top: 14px; font: 400 12px/1.4 'playfair display', serif; letter-spacing: .2em; text-transform: uppercase;
+  color: #b45ee8; text-decoration: none; border-bottom: 1px solid rgba(180, 94, 232, .4); }
+.pe-sc:hover, .pe-sc:focus-visible { color: #E8BE4D; border-color: #E8BE4D; }
+@media (max-width: 1000px) {
+  .culcha-episodes { padding: 20px 20px 90px; }
+  .pe-ring { width: 520px; height: 520px; top: -40px; }
+  .pe-logo { width: 96px; height: 96px; margin-top: 24px; }
+  .pe-kicker { margin: 26px 0 36px; font-size: 13px; }
+  .pe-ep { grid-template-columns: 96px minmax(0, 1fr); gap: 18px; padding: 22px 0; }
+  .pe-play { width: 96px; }
+  .pe-ico { width: 40px; height: 40px; margin: -20px 0 0 -20px; }
+  .pe-ico::before { left: 14px; top: 10px; border-width: 8px 0 8px 13px; }
+  .pe-body h3 { margin-top: 0; font-size: 18px; }
+  .pe-meta { font-size: 12px; margin-bottom: 8px; }
+  .pe-desc { font-size: 15px; }
+  .pe-bar { grid-column: 1 / -1; }
 }
 
 /* ===== Artist pages (Chris OVE, EZNIRA): Videos section =====

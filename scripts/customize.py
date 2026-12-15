@@ -127,8 +127,8 @@ PAGE_REMOVE = {
     'ove': {'comp-l1gylzd3': 'section holding only the Wix "Bio" button (now in the hero, see ARTIST_BIOS)'},
     'eznira': {'comp-lxlsmp8p': 'section holding only the Wix "Bio" button (now in the hero, see ARTIST_BIOS)'},
     'podcast': {
-        'comp-l1gyh7d1': 'neon ring slideshow (replaced by the podcast photo and "STAY Tuned...", see PAGE_INSERT)',
-        'comp-ltne1ziq': 'empty block (an embed that never loaded)',
+        'comp-l1gyh7d1': 'neon ring slideshow (replaced by the podcast photo and the ORIJIN™ episodes, see PAGE_INSERT)',
+        'comp-ltne1ziq': 'Wix Music "Mor Sound Vybz" playlist (its embed never loaded here)',
     },
     'music': {
         'comp-lsy8efrc': 'PLAYLIST / PODCASTS / FESTIVAL tiles section',
@@ -379,7 +379,8 @@ def insert_bio(doc, page_dir):
 PAGE_INSERT = {
     'festival': [('comp-l1gymia0', lambda page_dir: timeline_html())],
     'music': [('after:comp-lpasxmfo', vinyls_html)],   # after ORIJIN, where the artist photo strip was (see PAGE_REMOVE)
-    'podcast': [(':start', lambda page_dir: podcast_html(page_dir))],   # ':start' = first section of the page
+    'podcast': [(':start', lambda page_dir: podcast_html(page_dir)),   # ':start' = first section of the page
+                ('after:culcha-podcast', lambda page_dir: episodes_html(page_dir))],
     'video': [(':start', lambda page_dir: video_html(page_dir))],
     'about': [(':start', lambda page_dir: about_html(page_dir))],
     'donate': [(':start', lambda page_dir: give_html(page_dir))],
@@ -394,8 +395,60 @@ def podcast_html(page_dir):
             f'<div class="pc-photo"><img src="{base}assets/media/podcast-radio.jpg" alt="Man in headphones and an embroidered '
             'cap speaking into a studio microphone, in purple light" width="720" height="1082"></div>'
             '<div class="pc-text"><p class="pc-kicker">CULCHA</p><h1 id="culcha-podcast-title">Podcasts</h1>'
-            '<p class="pc-sub">Music streaming, recordings, podcast episodes, radio</p>'
-            '<p class="pc-soon">STAY Tuned...</p></div></section>')
+            '<p class="pc-sub">Music streaming, recordings, podcast episodes, radio</p></div></section>')
+
+
+# The episodes of the Wix Podcast player on the Wix Podcast page: the ORIJIN™ podcast, whose feed is SoundCloud's
+# (feeds.soundcloud.com/users/soundcloud:users:17342188/sounds.rss). The audio streams from SoundCloud, as on Wix (the
+# files are 110-300 MB each); covers saved in scripts/assets. Newest first: (title, description, length, cover,
+# audio, SoundCloud page). Player in culcha-header.js.
+PODCAST_SHOW = ('ORIJIN', 'podcast-orijin.jpg')
+PODCAST_EPISODES = [
+    ('Royally Speaking : Ep. 3 \u201cBoss Talk\u201d', 'Royally Speaking w/ SA-RA<br>\u201cBoss Talk\u201d', '1:59:01',
+     'podcast-ep3-boss-talk.jpg', 'https://feeds.soundcloud.com/stream/739522291-orijinsound-bosstalk.mp3',
+     'https://soundcloud.com/orijinsound/bosstalk'),
+    ('Royally Speaking : Ep. 2 \u201cMOR WAX\u201d',
+     'Royally Speaking w/ SA-RA<br>1st Interview of 2019 elaborating on the \u201cMOR WAX\u201d partnership', '2:00:32',
+     'podcast-ep2-mor-wax.jpg', 'https://feeds.soundcloud.com/stream/736516075-orijinsound-ep2.m4a',
+     'https://soundcloud.com/orijinsound/ep2'),
+    ('Royally Speaking : Ep. 1 \u201cDe Healer\u201d',
+     'The first installation of \u201cRoyally Speaking\u201d w/ SA-RA on Nigerian WAX Radio show \u201cWeekend Wave\u201d',
+     '1:50:47', 'podcast-ep1-de-healer.jpg', 'https://feeds.soundcloud.com/stream/725855479-orijinsound-healer.m4a',
+     'https://soundcloud.com/orijinsound/healer'),
+    ('Weekend Wave | Guest Host SA-RA | Nigerian WAX Radio',
+     'SA-RA returns to NYC and pull UP on Nigerian WAX Radio for an exclusive interview.<br>8/9/19', '2:07:42',
+     'podcast-weekend-wave.jpg', 'https://feeds.soundcloud.com/stream/671463635-orijinsound-weekendwave.mp3',
+     'https://soundcloud.com/orijinsound/weekendwave'),
+]
+
+
+def episodes_html(page_dir):
+    base = '../' * len(page_dir.split('/')) if page_dir else ''
+    show, logo = PODCAST_SHOW
+    items = []
+    for n, (title, desc, length, cover, audio, link) in enumerate(PODCAST_EPISODES):
+        h, m, sec = (int(x) for x in length.split(':'))
+        secs = h * 3600 + m * 60 + sec
+        plain = re.sub(r'<[^>]+>', ' ', title)
+        latest = '<span class="pe-latest">Latest Episode</span>' if n == 0 else ''
+        items.append(
+            f'<li class="pe-ep" data-src="{audio}" data-dur="{secs}">'
+            f'<button class="pe-play" type="button" aria-label="Play {html.escape(plain, quote=True)}">'
+            f'<img src="{base}assets/media/{cover}" alt="" loading="lazy" width="800" height="800">'
+            '<span class="pe-ico" aria-hidden="true"></span></button>'
+            f'<div class="pe-body"><h3>{title}</h3>'
+            f'<p class="pe-meta"><span>{-(-secs // 60)} min</span>{latest}</p>'
+            f'<p class="pe-desc">{desc}</p>'
+            '<div class="pe-bar" hidden><span class="pe-cur">0:00</span>'
+            f'<input class="pe-seek" type="range" min="0" max="{secs}" step="1" value="0" aria-label="Position in {html.escape(plain, quote=True)}">'
+            f'<span class="pe-tot">{length}</span></div>'
+            f'<a class="pe-sc" href="{link}" target="_blank" rel="noopener">Listen on SoundCloud</a></div></li>')
+    return ('<section id="culcha-episodes" class="culcha-episodes" aria-labelledby="pe-title" data-episodes>'
+            '<div class="pe-ring" aria-hidden="true"></div><div class="pe-inner">'
+            f'<img class="pe-logo" src="{base}assets/media/{logo}" alt="" width="800" height="800">'
+            f'<h2 id="pe-title" class="culcha-uline">{show}<sup>\u2122</sup></h2>'
+            '<p class="pe-kicker">Podcast Episodes</p>'
+            f'<ol class="pe-list">{"".join(items)}</ol><audio class="pe-audio" preload="none"></audio></div></section>')
 
 # Video page (/video; the Wix page was /oju, "Oju-iTan"): laid out like the Royally Speaking channel page, with this
 # page's own content. A silent loop from WAX Makossa in the hero, the channel beside its round logo, the featured
