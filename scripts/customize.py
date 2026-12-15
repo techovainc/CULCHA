@@ -711,6 +711,11 @@ def volunteer_section(doc, page_dir):
 
 
 # Exact text replacements in single pages (by page folder); a pair whose old text is gone is skipped.
+ASETAN_INTRO = ('Welcome to our virtual showroom! This selection of high-quality images is a celebration where style is '
+                'elevated to fine art, intertwining craftsmanship with tradition and body positivity. Each image has been '
+                'thoughtfully selected to capture the essence of its location, mood and texture, and the rich storytelling '
+                'traditions of CULCHA, resonating globally. Explore with us as we showcase photography and fashion as forms '
+                'of cultural expression and empowerment.')
 PAGE_TEXT = {
     'space': [('>Book A Consultation</span>', '>Activities</span>'),
               # the last section shows a photo (HEROES) instead of its spa video: drop the video, show the photo
@@ -718,12 +723,19 @@ PAGE_TEXT = {
                '<div class="UeoHYs">')],
     # "Visionary&nbsp;&&nbsp;Fashion" is one unbreakable word, too wide below ~1400px: it broke as "FASHIO / N"
     'sa-ra': [('>Visionary</span></span>&nbsp;&amp;</span>', '>Visionary</span></span> &amp;</span>')],
+    'asetan': [('Welcome to our virtual showroom! Aṣetan, derived from the Yoruba word for "masterpiece", embodies our '
+                '"Fashion for Empowerment" initiative, spearheaded by SA-RA, drawing from his rich experience in fashion. '
+                'These selection of high quality images are&nbsp;a celebration where style is elevated to fine art, intertwining '
+                'craftsmanship with tradition and body positivity. Each image has been thoughtfully selected to capture the '
+                'essence of its location, mood, texture, and the rich storytelling traditions of the Motherland, resonating '
+                'globally. Explore with us as we showcase fashion as a form of cultural expression and empowerment.',
+                ASETAN_INTRO)],
     'about': [('<title>WE ARE | CULCHA</title>', '<title>Who We Are | CULCHA</title>'),
               ('content="WE ARE | CULCHA"', 'content="Who We Are | CULCHA"')],
 }
 
 # Pages that load the painted design elements (culcha-art.css).
-ART_PAGES = ('', 'space', 'video', 'about', 'festival', 'music', 'eznira', 'ove', 'asha', 'podcast', 'volunteer', 'donate')
+ART_PAGES = ('', 'asetan', 'space', 'video', 'about', 'festival', 'music', 'eznira', 'ove', 'asha', 'podcast', 'volunteer', 'donate')
 # Brush strokes paint themselves in (culcha-art.css/js). This runs first thing in <head> so the strokes start
 # unpainted instead of flashing; without culcha-art.js (or with reduced motion) they simply stay painted.
 # Every page: words and headlines fade in as they come into view (culcha-header.css/js). This runs first thing in
@@ -770,6 +782,35 @@ PAGE_LAYERS = {
     'ove': {'comp-l1gylxoo': '<div class="culcha-paint" aria-hidden="true"><i></i><i></i><i></i></div>'},
     'asha': {'comp-l1gylxoo': '<div class="culcha-paint" aria-hidden="true"><i></i><i></i><i></i></div>'},
 }
+
+# Theme classes put on Wix elements, by page folder and element id (styled in culcha-art.css, drawn in by culcha-art.js):
+# culcha-uline = a brush underline under a title (culcha-uline-left: under a left-aligned one); culcha-swash = a paint
+# swash behind a section's photos. Each element's colours are set by its id in culcha-art.css.
+PAGE_CLASSES = {
+    'asetan': {
+        'comp-l5poqz0q': 'culcha-uline',                    # E KAABO
+        'comp-lilps3x01': 'culcha-uline',                   # FASHION
+        'comp-lg05v37z3': 'culcha-uline',                   # ART
+        'comp-lilkswv22': 'culcha-uline culcha-uline-left',  # Nadia Balogou
+        'comp-lg05v35x': 'culcha-swash',                    # ART photos (FASHION's sit on the ASETAN pattern)
+    },
+}
+
+
+THEME_CLASSES = ('culcha-uline', 'culcha-uline-left', 'culcha-swash')
+
+
+def add_classes(doc, page_dir):
+    # drop the theme classes first, so an element taken out of PAGE_CLASSES loses them on the next run
+    doc = re.sub(r'(?<= class=")[^"]*\bculcha-(?:uline|swash)\b[^"]*(?=")',
+                 lambda m: ' '.join(c for c in m.group(0).split() if c not in THEME_CLASSES), doc)
+    for cid, cls in PAGE_CLASSES.get(page_dir, {}).items():
+        def put(m):
+            have = m.group(2).split()
+            return m.group(1) + ' '.join(have + [c for c in cls.split() if c not in have]) + '"'
+        doc = re.sub(r'(<[a-z-]+ id="' + re.escape(cid) + r'"[^>]*? class=")([^"]*)"', put, doc, count=1)
+    return doc
+
 
 # Downloaded asset folders, named after Wix's CDN hosts -> neutral names.
 HOST_DIRS = {
@@ -1349,6 +1390,7 @@ def main():
         doc = remove_elements(doc)
         doc = remove_elements(doc, PAGE_REMOVE.get(page_dir, {}), exact=True)
         doc = add_layers(doc, page_dir)
+        doc = add_classes(doc, page_dir)
         doc = insert_sections(doc, page_dir)
         doc = native_videos(doc, page_dir)
         doc = insert_player(doc, page_dir)

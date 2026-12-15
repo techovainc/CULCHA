@@ -73,7 +73,7 @@
     '#comp-l1gyjn2k, #comp-lxn4k55r, #comp-l1gyjpl8, #comp-lf1mpnlo, #comp-lszmcmng,' +
     '.culcha-timeline h2, #comp-lgtw6txl .r72D1C, .culcha-paint i, .culcha-brush, .culcha-brush-left,' +
     '.culcha-podcast h1, .culcha-vpage h1, .vp-list-title, .culcha-about h1, .ab-text h2, .ab-programs h2, .vo-head h2, .gv-give-text h2, #comp-lszmyppq, #comp-l1gymiaq3, #comp-lxnb7sr6, #comp-lyd5nxpm, #comp-ltnfgcui, #comp-lxkxpft1, #comp-lsyair3s,' +
-    '#comp-lsyaxf2q3, #comp-lsy8eftt, .culcha-vinyls h2, .vinyl'));
+    '#comp-lsyaxf2q3, #comp-lsy8eftt, .culcha-vinyls h2, .vinyl, .culcha-uline, .culcha-swash'));
   // A stroke that is itself clipped (.culcha-paint i, .culcha-brush...) starts with no visible area, which some browsers
   // never report as in view, so those are watched through their parent element.
   var own = function (el) { return el.matches('.culcha-paint i, .culcha-brush, .culcha-brush-left'); };
