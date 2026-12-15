@@ -213,6 +213,7 @@
   function close(fromHistory) {
     if (!open) return;
     play(false);
+    [].forEach.call(open.querySelectorAll('video'), function (v) { v.pause(); });   // the S.E.X video
     open.hidden = true; open = null;
     document.documentElement.style.overflow = '';
     if (back) back.focus();
@@ -255,11 +256,12 @@
   addEventListener('popstate', function () { close(true); });
   document.addEventListener('keydown', function (ev) {
     if (!open) return;
+    if (ev.key !== 'Escape' && ev.key !== 'Tab' && ev.target.closest && ev.target.closest('.vp-stage')) return;   // the video's own keys
     if (ev.key === 'Escape') close(false);
     else if (ev.key === 'ArrowLeft') step(-1);
     else if (ev.key === 'ArrowRight') step(1);
     else if (ev.key === 'Tab') {   // keep focus inside the portal
-      var b = [].slice.call(open.querySelectorAll('button, a[href]')), k = b.indexOf(document.activeElement);
+      var b = [].slice.call(open.querySelectorAll('button, a[href], video')), k = b.indexOf(document.activeElement);
       ev.preventDefault();
       b[(k + (ev.shiftKey ? b.length - 1 : 1)) % b.length].focus();
     }

@@ -1160,8 +1160,13 @@ html.cd-js .vinyl.cd-on:hover .vinyl-disc, html.cd-js .vinyl.cd-on:focus-visible
 .culcha-avids .vp-t { font-size: 19px; }
 /* Chris OVE: black and gold */
 .culcha-avids.av-ove { background: #000; color: #c99813; }
-/* Art page: Wellness Massage, after the Virtual Showroom (the next grid row) */
-.culcha-avids.av-art { grid-area: 5 / 1 / 6 / 2; pointer-events: auto; padding-top: 10px; background: #fff; }
+/* Art page: Wellness Massage, in the S.E.X portal after Nadia Balogou: white on the portal's black */
+.culcha-avids.av-art { grid-area: auto; padding: 10px 24px 120px; background: #000; color: #fff; }
+.av-art .culcha-paint { opacity: .1; }
+.av-art .vp-list-title { color: #fff; text-shadow: none; }
+.av-art .av-now .vp-now { color: #fff; }
+.av-art .av-now .vp-now-d { color: rgba(255, 255, 255, .6); }
+.av-art .vp-stage { box-shadow: 0 0 0 1px rgba(255, 255, 255, .12), 0 26px 50px -18px rgba(0, 0, 0, .9); }
 .av-ove .culcha-paint { opacity: .22; }
 .av-ove .vp-list-title { color: #c99813; text-shadow: none; }
 .av-ove .av-now .av-label { color: #E8BE4D; }
