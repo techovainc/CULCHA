@@ -324,12 +324,14 @@ if __name__ == '__main__':
     # Vision, EORAURA section: the camera operator photo in a stroke that lands left and frays right
     broad_stroke('broad-stroke-l-mask.svg', 1440, 580, seed=85, thick=520, angle=-4, core=0.7, mirror=False)
     broad_stroke('broad-stroke-lm-mask.svg', 400, 480, seed=87, thick=420, angle=-6, core=0.86, mirror=False, start=0.08, corner=0.16, ragged=0.6, reach=0.96)
-    swash('swash-mask.svg', 1440, 1024, angle=-24, length=1750, thick=300, wave=40, seed=13)
-    swash('swash-v-mask.svg', 390, 1300, angle=-72, length=1500, thick=250, wave=26, seed=17)
     # CULCHA Space, the sanctuary section: the swash behind the photos, running off the page at both ends
     # (level under the text, then up behind the photos and off the right edge)
     swash_through('swash-off-mask.svg', 1526, 667, (0.865, 0.2, 0.4, 1.0), thick=0.16, seed=13)
     swash_through('swash-v-off-mask.svg', 421, 593, (0.93, 0.45, 0.15, 1.0), thick=0.11, seed=17, pad=0.04)
+    # the big swashes behind photos (homepage, Art page, Festival video): they run in from the left edge and off the
+    # right one, so no start or end shows (the boxes are as wide as the screen)
+    swash_through('swash-thru-mask.svg', 1440, 1024, (0.8, 0.2, 0.0, 1.0), thick=0.3, seed=13, pad=0)
+    swash_through('swash-thru-v-mask.svg', 390, 1200, (0.9, 0.1, 0.0, 1.0), thick=0.13, seed=17, pad=0)
     torn_edge()
     dots()
     timeline_line()

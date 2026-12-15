@@ -55,7 +55,8 @@
   inset: 0;
   z-index: 0;
   opacity: .92;
-  -webkit-mask-image: url(art/swash-mask.svg?v=7183a22d92); mask-image: url(art/swash-mask.svg?v=7183a22d92);
+  /* runs in from the left edge and off the right one: no start or end in view */
+  -webkit-mask-image: url(art/swash-thru-mask.svg?v=fe9502b6d1); mask-image: url(art/swash-thru-mask.svg?v=fe9502b6d1);
 }
 #comp-l4kh7075::after { background: linear-gradient(120deg, var(--art-purple), var(--art-red)); transform: scaleX(-1); } /* under MUSIC */
 #comp-lep3b53k::after { background: linear-gradient(120deg, var(--art-blue), var(--art-purple)); }                     /* under ART */
@@ -86,7 +87,7 @@
   .culcha-paint i:nth-child(2) { top: 35%; height: 37%; --c: var(--art-red);    transform: scaleX(-1) rotate(-1deg); }
   .culcha-paint i:nth-child(3) { top: 63%; height: 37%; --c: var(--art-blue);   transform: rotate(-0.8deg); }
   #comp-l4kh7075::after, #comp-lep3b53k::after, #comp-lep38opl::after {
-    -webkit-mask-image: url(art/swash-v-mask.svg?v=ab593af7eb); mask-image: url(art/swash-v-mask.svg?v=ab593af7eb);
+    -webkit-mask-image: url(art/swash-thru-v-mask.svg?v=2f702a4b39); mask-image: url(art/swash-thru-v-mask.svg?v=2f702a4b39);
   }
   #comp-lsqkfv6i::after, #comp-lewgt4wd::after, #comp-lndgo347::after, #comp-lewh1mt6::after { height: 16px; bottom: -12px; }
   #comp-lsqkfv6i::after { --u: 230px; }
@@ -830,10 +831,6 @@ html.cd-js :is(.culcha-paint i, .culcha-brush, .culcha-brush-left).cd-on {
 .culcha-paint i { --cd-t: 1.1s; }
 .culcha-paint i:nth-child(2) { --cd-d: .45s; }
 .culcha-paint i:nth-child(3) { --cd-d: .8s; }
-@media (max-width: 1000px) {
-  /* on phones the swashes run top to bottom */
-  #comp-l4kh7075, #comp-lep3b53k, #comp-lep38opl { --cd-from: inset(-50% -50% 100% -50%); }
-}
 
 /* ---------- Dot ornaments fall in as paint drops ----------
  * The dot ornament appears once per page, as a divider on the top edge of the footer (culcha-header.css). On the design
@@ -877,9 +874,9 @@ footer[id] > .culcha-drops {  /* same box as the footer's dot divider (culcha-he
 #comp-lyd5nxpm { isolation: isolate; }
 #comp-lyd5nxpm > :not([id^="bgLayers"]) { position: relative; z-index: 1; }
 #comp-lyd5nxpm::after {
-  content: ""; position: absolute; inset: -2% -3% 4% -3%; z-index: 0; pointer-events: none; opacity: .9;
+  content: ""; position: absolute; inset: -2% 0 4% 0; z-index: 0; pointer-events: none; opacity: .9;
   background: linear-gradient(120deg, var(--art-purple), var(--art-red) 55%, var(--art-gold));
-  -webkit-mask: url(art/swash-mask.svg?v=7183a22d92) center / 100% 100% no-repeat; mask: url(art/swash-mask.svg?v=7183a22d92) center / 100% 100% no-repeat;
+  -webkit-mask: url(art/swash-thru-mask.svg?v=fe9502b6d1) center / 100% 100% no-repeat; mask: url(art/swash-thru-mask.svg?v=fe9502b6d1) center / 100% 100% no-repeat;
 }
 
 /* ===== Music page: site theme ===== */
@@ -1098,7 +1095,7 @@ html.cd-js .vinyl.cd-on:hover .vinyl-disc, html.cd-js .vinyl.cd-on:focus-visible
 .culcha-swash::after {
   inset: 8% 0; z-index: 0; opacity: .9;
   background: var(--g, linear-gradient(120deg, var(--art-purple), var(--art-red)));
-  -webkit-mask-image: url(art/swash-mask.svg?v=7183a22d92); mask-image: url(art/swash-mask.svg?v=7183a22d92);
+  -webkit-mask-image: url(art/swash-thru-mask.svg?v=fe9502b6d1); mask-image: url(art/swash-thru-mask.svg?v=fe9502b6d1);
 }
 
 /* ===== Art page (/asetan): site theme ===== */
@@ -1111,12 +1108,9 @@ html.cd-js .vinyl.cd-on:hover .vinyl-disc, html.cd-js .vinyl.cd-on:focus-visible
 
 @media (max-width: 1000px) {
   .culcha-uline::after { height: 16px; }
-  .culcha-swash::after { inset: 0 -4%; -webkit-mask-image: url(art/swash-v-mask.svg?v=ab593af7eb); mask-image: url(art/swash-v-mask.svg?v=ab593af7eb); }
+  .culcha-swash::after { inset: 0; -webkit-mask-image: url(art/swash-thru-v-mask.svg?v=2f702a4b39); mask-image: url(art/swash-thru-v-mask.svg?v=2f702a4b39); }
   #comp-l5poqz0q, #comp-lilps3x01 { --u: 240px; }
   #comp-lg05v37z3 { --u: 150px; }
   #comp-lilkswv22 { --u: 190px; }
   #comp-l5por2wg { translate: 0 18px; }  /* room for the E KAABO underline */
-}
-@media (max-width: 1000px) {
-  .culcha-swash { --cd-from: inset(-50% -50% 100% -50%); }
 }
