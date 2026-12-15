@@ -474,6 +474,7 @@ SHOWROOM = [
         ('vs3', 'A woman reclining in shadow', ''),
         ('stripe', 'A woman in a red top and striped skirt lying on the floor, looking up', ''),
         ('lace', 'A hand lifting the black lace edge of underwear over a hip, in warm light', ''),
+        ('figure', 'Black-and-white study of a nude woman from behind, hands clasped at her back, lit against black', ''),
     ]),
 ]
 SHOWROOM_SEX_TEXT = ('S.E.X is an acronym that translate to Sacred Energy Xchange*; developed as a photo series and a '
