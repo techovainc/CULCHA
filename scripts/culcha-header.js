@@ -19,7 +19,6 @@
   [].forEach.call(document.querySelectorAll('[data-culcha-player]'), function (pl) {
     var audio = pl.querySelector('audio'), tracks = [].slice.call(pl.querySelectorAll('.cp-track'));
     var lyr = [].slice.call(pl.querySelectorAll('.cp-lyr')), lyrBox = pl.querySelector('.cp-lyrics');
-    var lnk = pl.querySelectorAll('.cp-lnk'), lnkBox = pl.querySelector('.cp-links');
     var play = pl.querySelector('.cp-play'), seek = pl.querySelector('.cp-seek'), cover = pl.querySelector('.cp-cover');
     var cur = pl.querySelector('.cp-cur'), dur = pl.querySelector('.cp-dur'), title = pl.querySelector('.cp-now-title');
     var i = 0, dragging = false;
@@ -37,7 +36,6 @@
       var text = lyr[i] ? lyr[i].innerHTML.trim() : '';
       lyrBox.hidden = !text;
       lyrBox.querySelector('pre').innerHTML = text;
-      if (lnk[i]) { lnkBox.querySelector('.cp-lk').innerHTML = lnk[i].innerHTML.trim(); lnkBox.hidden = !lnk[i].innerHTML.trim(); }
       if (go) audio.play();
     }
     // nothing loads until the first play: the album cover shows, track 1 is selected
