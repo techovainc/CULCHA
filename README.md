@@ -101,6 +101,8 @@ Always run it after a fresh clone, or the edits are lost.
 
 The festival and Royally Speaking videos were too big to clone directly. They are compressed 720p copies in `site/assets/video/<id>.mp4`, and `customize.py` points the pages at them when they are present.
 
+The Video page's own videos are listed in `VIDEOS` in `customize.py`: YouTube ids, or files in `scripts/assets/video/` with posters in `scripts/assets/`. Underground Spiritual, This is Guyana, Chio X Century and Views come from the Wix video channel. Wix protects those files, so they were captured from its player's stream and compressed to 720p H.264 (about 700 kb/s, AAC 128k; Views stays 360p, as on Wix).
+
 Environment variables:
 
 - `CHROME_PATH`: the Chrome or Chromium binary to use (default `/opt/pw-browsers/chromium`).

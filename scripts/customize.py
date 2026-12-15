@@ -415,6 +415,11 @@ VIDEOS = [
     ('WAX Makossa', 'video-wax-makossa.mp4', '00:46', 'video-wax-makossa.jpg'),
     ('OG Theory Annual Derby Party : Gents Of NY Edition', 'video-og-theory.mp4', '01:52', 'video-og-theory.jpg'),
     ('FWBK', 'video-fwbk.mp4', '00:55', 'video-fwbk.jpg'),
+    # from the Wix video channel (compressed 720p copies; Views was 360p on Wix)
+    ('Underground Spiritual', 'video-underground-spiritual.mp4', '01:48', 'video-underground-spiritual.jpg'),
+    ('This is Guyana', 'video-this-is-guyana.mp4', '03:11', 'video-this-is-guyana.jpg'),
+    ('Chio X Century', 'video-chio-x-century.mp4', '01:11', 'video-chio-x-century.jpg'),
+    ('Views', 'video-views.mp4', '01:07', 'video-views.jpg'),
 ]
 ARROW_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.4 4.6 8 12l7.4 7.4 1.6-1.6L11.2 12l5.8-5.8z"/></svg>'
 NEXT_STYLE = '<svg style="transform:scaleX(-1)" '  # the same arrow, pointing right
