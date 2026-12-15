@@ -252,7 +252,7 @@ VINYLS = [
     ('ASHA', 'Trinidad', 'asha', 'vinyl-asha.jpg', '#0E9AA7', '#F2A814'),
     ('Chris Ove', 'Guyana', 'ove', 'vinyl-ove.jpg', '#1A2EDC', '#8F1FD0'),
 ]
-VINYL_TITLE = 'ORIJIN Artists'
+VINYL_TITLE = 'Artists'
 
 
 def vinyls_html(page_dir):
