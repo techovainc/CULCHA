@@ -1250,13 +1250,15 @@ html.cd-js .vinyl.cd-on:hover .vinyl-disc, html.cd-js .vinyl.cd-on:focus-visible
 .sr-cover:hover .sr-open, .sr-cover:focus-visible .sr-open { background: #fff; color: #141414; }
 
 /* the gallery portal: a full-screen slideshow over the project's backdrop */
-.sr-portal { position: fixed; inset: 0; z-index: 9999; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; grid-template-columns: minmax(0, 1fr);
-  background: #000; color: #fff; overflow: hidden; animation: sr-open .45s ease; }
+.sr-portal { position: fixed; inset: 0; z-index: 9999; display: block; background: #000; color: #fff;
+  overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; animation: sr-open .45s ease; }
+/* the slideshow fills the screen; anything below it (Nadia Balogou in S.E.X) is reached by scrolling */
+.sr-stage { height: 100%; display: grid; grid-template-rows: auto minmax(0, 1fr) auto auto; grid-template-columns: minmax(0, 1fr); }
 .sr-portal[hidden] { display: none; }
 @keyframes sr-open { from { opacity: 0; transform: scale(1.02); } }
-.sr-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
+.sr-bg { position: fixed; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
 .sr-bg-blur { filter: blur(28px) saturate(1.2); transform: scale(1.15); opacity: .55; }
-.sr-veil { position: absolute; inset: 0; z-index: 0; background: radial-gradient(ellipse at 50% 55%, rgba(0, 0, 0, .35), rgba(0, 0, 0, .82)); }
+.sr-veil { position: fixed; inset: 0; z-index: 0; background: radial-gradient(ellipse at 50% 55%, rgba(0, 0, 0, .35), rgba(0, 0, 0, .82)); }
 .sr-portal-sex .sr-veil { background: linear-gradient(180deg, rgba(0, 0, 0, .55), rgba(0, 0, 0, .35) 40%, rgba(0, 0, 0, .75)); }
 .sr-portal > :not(.sr-bg):not(.sr-veil) { position: relative; z-index: 1; }
 .sr-pt-head { padding: 26px 80px 10px; text-align: center; }
@@ -1273,7 +1275,7 @@ html.cd-js .vinyl.cd-on:hover .vinyl-disc, html.cd-js .vinyl.cd-on:focus-visible
 .sr-prev, .sr-next, .sr-x { position: absolute; border: 0; background: none; color: #fff; cursor: pointer; opacity: .8; font: 300 60px/1 serif; padding: 8px 18px; }
 .sr-prev { left: 10px; top: 50%; transform: translateY(-50%); }
 .sr-next { right: 10px; top: 50%; transform: translateY(-50%); }
-.sr-x { position: absolute !important; top: 14px; right: 18px; font-size: 46px; z-index: 2 !important; }
+.sr-x { position: fixed !important; top: 14px; right: 18px; font-size: 46px; z-index: 2 !important; }
 .sr-prev:hover, .sr-next:hover, .sr-x:hover, .sr-prev:focus-visible, .sr-next:focus-visible, .sr-x:focus-visible { opacity: 1; color: #E8BE4D; }
 .sr-bar { display: flex; align-items: center; justify-content: center; gap: 18px; padding: 10px 24px 22px; min-width: 0; }
 .sr-count { flex: none; min-width: 56px; font: 400 13px/1 'playfair display', serif; letter-spacing: .14em; color: rgba(255, 255, 255, .8); font-variant-numeric: tabular-nums; }
@@ -1290,6 +1292,33 @@ html.cd-js .vinyl.cd-on:hover .vinyl-disc, html.cd-js .vinyl.cd-on:focus-visible
 .sr-auto[aria-pressed="false"]::before { left: 13px; top: 10px; width: 0; height: 0; background: none; border-style: solid; border-width: 6px 0 6px 10px; border-color: transparent transparent transparent #fff; }
 .sr-auto[aria-pressed="false"]::after { display: none; }
 .sr-auto:hover, .sr-auto:focus-visible { border-color: #E8BE4D; }
+.sr-more { justify-self: center; margin: -10px 0 16px; padding: 4px 10px; font: italic 400 14px/1.4 'playfair display', serif; letter-spacing: .06em;
+  color: rgba(255, 255, 255, .8); text-decoration: none; }
+.sr-more span { display: inline-block; margin-left: 4px; animation: sr-nudge 2s ease-in-out infinite; }
+.sr-more:hover, .sr-more:focus-visible { color: #E8BE4D; }
+@keyframes sr-nudge { 50% { transform: translateY(4px); } }
+@media (prefers-reduced-motion: reduce) { .sr-more span { animation: none; } }
+/* Nadia Balogou, below the S.E.X slideshow, as on Cul: name and bio on the left, three cards stepping up */
+.sr-nadia { display: grid; grid-template-columns: minmax(0, 346px) minmax(0, 900px); justify-content: space-between; gap: 50px;
+  max-width: 1440px; margin: 0 auto; padding: 115px 72px 120px; background: #000; text-align: left; }
+.sr-portal > .sr-nadia::before { content: ""; position: absolute; inset: 0 calc(50% - 50vw); background: #000; z-index: -1; }
+.sr-nd-text h4 { position: relative; display: inline-block; margin: 0; font: 400 44px/1.4 wfont_03c09f_8d2c0bd37bbe487c8e850c4c90b0af44, wf_8d2c0bd37bbe487c8e850c4c9, orig_cinzel_decorative_bold, serif;
+  color: #fff; --u: 230px; --ub: -14px; --g: linear-gradient(90deg, var(--art-blue), var(--art-purple)); }
+.sr-nd-text p { margin: 34px 0 0; font: 400 20px/36px wfont_03c09f_13689686e44942f982c8c273e94d2a57, wf_13689686e44942f982c8c273e, orig_cinzel_decorative_regular, serif; color: #fff; }
+.sr-nd-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: start; }
+.sr-nd-card { position: relative; margin: 0; aspect-ratio: 289 / 380; border-radius: 10px; overflow: hidden; background: #29b6d8; }
+.sr-nd-card:nth-child(1) { margin-top: 231px; }
+.sr-nd-card:nth-child(2) { margin-top: 115px; }
+.sr-nd-card img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.sr-nd-card figcaption { position: absolute; left: 20px; bottom: 20px; font: 400 20px/28px wfont_03c09f_8d2c0bd37bbe487c8e850c4c90b0af44, wf_8d2c0bd37bbe487c8e850c4c9, orig_cinzel_decorative_bold, serif;
+  color: #fff; text-shadow: 0 1px 8px rgba(0, 0, 0, .35); }
+@media (max-width: 1000px) {
+  .sr-nadia { grid-template-columns: minmax(0, 1fr); gap: 60px; padding: 70px 31px 90px; }
+  .sr-nd-text h4 { font-size: 34px; --u: 190px; }
+  .sr-nd-text p { font-size: 18px; line-height: 32px; }
+  .sr-nd-cards { grid-template-columns: minmax(0, 1fr); gap: 40px; max-width: 420px; }
+  .sr-nd-card:nth-child(n) { margin-top: 0; }
+}
 @media (max-width: 1000px) {
   .culcha-showroom { padding: 60px 18px 90px; }
   .culcha-showroom h2 { font-size: 30px; margin-bottom: 40px; --u: 180px; }

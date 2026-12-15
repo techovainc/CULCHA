@@ -462,9 +462,9 @@ SHOWROOM = [
     ('fashion', 'Project 01', 'Fashion',
      ('wrap', 'A woman in a wrap dress of bold blue, orange and pink African print, with beaded necklaces and bracelets'),
      None, 'A masterpiece exquisitely crafted by traditional artisans exclusively in Guyana and West Africa.', [
+        ('corset', 'A woman in an orange draped dress with a beaded green collar and a black corset beaded with a face and red flowers, a bronze shawl over one shoulder', ''),
         ('goddess', 'A woman in an orange dress and beaded collar seated on grass, a patterned shawl over one shoulder', ''),
         ('ear', 'A woman in a patterned head wrap among green leaves, an ear cuff at her ear', ''),
-        ('corset', 'A woman in an orange draped dress with a beaded green collar and a black corset beaded with a face and red flowers, a bronze shawl over one shoulder', ''),
         ('profile', 'A woman in profile in a tall red and brown print head wrap, beaded collar and bronze shawl, chin on her hand by a river', ''),
         ('waist', 'Strands of gold and white waist beads tied over a white gathered skirt', ''),
         ('rings', 'A hand wearing a large red-stone ring, a carved brass ring and a beaded bracelet resting on wet green leaves', ''),
@@ -487,7 +487,7 @@ SHOWROOM = [
         ('lace', 'A hand lifting the black lace edge of underwear over a hip, in warm light', ''),
     ]),
 ]
-# Nadia Balogou closes the S.E.X slideshow: her three photos (Wix's "01. Visionary" etc.), her bio under them
+# Nadia Balogou: her section sits below the S.E.X slideshow in its portal (scroll down, or "Nadia Balogou ↓"), as on Wix
 SHOWROOM_NADIA = ('Nadia Balogou',
                   'Born on the shores of Togo, West Africa and nurtured in the suburbs of Connecticut, USA. Nadia has paved '
                   'her way as a multi-disciplinary creative and strategist with an incessant passion and vision for the arts.',
@@ -501,10 +501,16 @@ def showroom_html(page_dir):
     covers, portals = [], []
     for key, num, name, (ck, calt), bg, text, photos in SHOWROOM:
         slides = [(k, alt, cap, '') for k, alt, cap in photos]
-        if key == 'sex':
+        extra = ''
+        if key == 'sex':  # Nadia Balogou: below the slideshow, laid out as on Wix (bio left, three cards stepping up)
             nname, bio, nphotos = SHOWROOM_NADIA
-            slides += [(k, f'{nname}, {lab[4:]}: a figure posed on a sky-blue ground', f'{nname} \u00b7 {lab}', bio)
-                       for k, lab in nphotos]
+            cards = ''.join(
+                f'<figure class="sr-nd-card"><img src="{m(k, True)}" alt="{e(nname)}, {e(lab[4:])}: a figure posed '
+                f'on a sky-blue ground" loading="lazy"><figcaption>{lab[:3]}&nbsp; {lab[4:]}</figcaption></figure>'
+                for k, lab in nphotos)
+            extra = (f'<div class="sr-nadia" id="sr-nadia" role="region" aria-labelledby="sr-nd-name"><div class="sr-nd-text">'
+                     f'<h4 id="sr-nd-name" class="culcha-uline culcha-uline-left">{e(nname)}</h4><p>{e(bio)}</p></div>'
+                     f'<div class="sr-nd-cards">{cards}</div></div>')  # a div: a </section> here would end the showroom early
         covers.append(
             f'<button type="button" class="sr-cover sr-{key}" aria-haspopup="dialog" aria-controls="sr-{key}">'
             f'<span class="sr-cover-img"><img src="{m(ck, True)}" alt="{e(calt)}"></span>'
@@ -523,7 +529,7 @@ def showroom_html(page_dir):
             for n, (k, *_r) in enumerate(slides))
         portals.append(
             f'<div class="sr-portal sr-portal-{key}" id="sr-{key}" role="dialog" aria-modal="true" '
-            f'aria-label="{e(num)} : {e(name)} gallery" hidden>{back}<div class="sr-veil"></div>'
+            f'aria-label="{e(num)} : {e(name)} gallery" hidden>{back}<div class="sr-veil"></div><div class="sr-stage">'
             f'<div class="sr-pt-head"><p class="sr-num">{num}</p><h3>{name}</h3>'
             + (f'<p class="sr-text">{e(text)}</p>' if text else '') + '</div>'
             f'<div class="sr-show" aria-roledescription="carousel">{slide_html}'
@@ -532,6 +538,8 @@ def showroom_html(page_dir):
             f'<div class="sr-bar"><span class="sr-count" aria-live="polite">1 / {len(slides)}</span>'
             f'<div class="sr-thumbs">{thumbs}</div>'
             '<button type="button" class="sr-auto" aria-pressed="true" aria-label="Pause slideshow"></button></div>'
+            + (f'<a class="sr-more" href="#sr-nadia">{e(SHOWROOM_NADIA[0])} <span aria-hidden="true">&#8595;</span></a>'
+               if extra else '') + f'</div>{extra}'
             '<button type="button" class="sr-x" aria-label="Close gallery">&times;</button></div>')
     return ('<section id="culcha-showroom" class="culcha-showroom" aria-labelledby="sr-title" data-showroom>'
             '<div class="sr-inner"><h2 id="sr-title" class="culcha-uline">Virtual Showroom</h2>'

@@ -223,6 +223,7 @@
       open = document.getElementById(c.getAttribute('aria-controls'));
       back = c;
       open.hidden = false;
+      open.scrollTop = 0;
       document.documentElement.style.overflow = 'hidden';
       [].forEach.call(open.querySelectorAll('.sr-bg[loading]'), function (b) { b.removeAttribute('loading'); });
       show(0);
@@ -237,12 +238,17 @@
     pt.querySelector('.sr-next').addEventListener('click', function () { step(1); });
     pt.querySelector('.sr-auto').addEventListener('click', function () { play(this.getAttribute('aria-pressed') !== 'true'); });
     parts(pt).thumbs.forEach(function (t, k) { t.addEventListener('click', function () { show(k); if (timer) play(true); }); });
-    var x0 = null;
-    pt.addEventListener('touchstart', function (ev) { x0 = ev.touches[0].clientX; }, { passive: true });
-    pt.addEventListener('touchend', function (ev) {
+    var more = pt.querySelector('.sr-more');   // "Nadia Balogou ↓": scroll the portal down to her section
+    if (more) more.addEventListener('click', function (ev) {
+      ev.preventDefault();   // no #hash: it would count as a Back step and close the portal
+      pt.querySelector(more.getAttribute('href')).scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+    });
+    var x0 = null, y0 = 0, stage = pt.querySelector('.sr-stage');   // swipe the slideshow, not the section below
+    stage.addEventListener('touchstart', function (ev) { x0 = ev.touches[0].clientX; y0 = ev.touches[0].clientY; }, { passive: true });
+    stage.addEventListener('touchend', function (ev) {
       if (x0 === null) return;
-      var dx = ev.changedTouches[0].clientX - x0;
-      if (Math.abs(dx) > 40) step(dx < 0 ? 1 : -1);
+      var dx = ev.changedTouches[0].clientX - x0, dy = ev.changedTouches[0].clientY - y0;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) step(dx < 0 ? 1 : -1);
       x0 = null;
     });
   });
@@ -253,7 +259,7 @@
     else if (ev.key === 'ArrowLeft') step(-1);
     else if (ev.key === 'ArrowRight') step(1);
     else if (ev.key === 'Tab') {   // keep focus inside the portal
-      var b = [].slice.call(open.querySelectorAll('button')), k = b.indexOf(document.activeElement);
+      var b = [].slice.call(open.querySelectorAll('button, a[href]')), k = b.indexOf(document.activeElement);
       ev.preventDefault();
       b[(k + (ev.shiftKey ? b.length - 1 : 1)) % b.length].focus();
     }
