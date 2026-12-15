@@ -372,7 +372,7 @@
   });
 })();
 
-/* Pages marked data-letter-fade (LETTER_FADE_PAGES in customize.py: the Art page with its project portals, and Music):
+/* Pages marked data-letter-fade (LETTER_FADE_PAGES in customize.py: the Art page with its project portals, Music and Video):
  * every title comes in letter by letter, and longer text word by word, as it comes into view (the look is in
  * culcha-header.css; off with reduced motion, as .cf-js is). Inside a portal it plays again each time the portal opens,
  * along with the brush strokes under its titles. */
@@ -380,7 +380,7 @@
   var root = document.documentElement;
   if (!root.classList.contains('cf-js') || !root.hasAttribute('data-letter-fade') || !('IntersectionObserver' in window)) return;
   var sel = 'main h1, main h2, main h3, main h4, main h5, main h6, main p, .sr-cover .sr-num, .sr-cover .sr-name, .sr-open,' +
-            '.sr-nd-card figcaption, .sr-more, .vinyl-name, .vinyl-from';
+            '.sr-nd-card figcaption, .sr-more, .vinyl-name, .vinyl-from, .vp-kicker, .vp-t';
   function span(cls, text, i) {
     var s = document.createElement('span');
     s.className = cls; s.textContent = text; s.style.setProperty('--i', i);

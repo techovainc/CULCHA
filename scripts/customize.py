@@ -1240,9 +1240,9 @@ def set_images(doc, page_dir):
     return doc
 
 
-# Pages whose titles fade in letter by letter and text word by word (culcha-header.js, styles in culcha-header.css);
+# Pages whose titles fade in letter by letter and text word by word (and the video titles in the Video page's list) (culcha-header.js, styles in culcha-header.css);
 # every other page keeps the site-wide fade of whole headings and paragraphs. The page is marked on its <html> tag.
-LETTER_FADE_PAGES = ('art', 'music')
+LETTER_FADE_PAGES = ('art', 'music', 'video')
 
 
 def letter_fade(doc, page_dir):
