@@ -586,7 +586,8 @@ ABOUT_ROWS = [
     # (key 'activities' keeps the row's styling; the row is now Programs/Projects)
     ('activities', 'Programs/<wbr>Projects', [
         'Supported by thousands of volunteers worldwide, CULCHA Foundation runs impactful projects, programs and events '
-        'every quarter: Music (ORIJIN), the Art &amp; Social Outreach Initiative, #ForTheCULCHA and our annual CULCHA Fest.',
+        'every quarter: <a href="../music/">Music</a>, <a href="../art/">Art &amp; Social Outreach Initiative</a>, and our '
+        'annual <a href="../festival/">CULCHA Fest</a>.',
         'These activities embrace ethical creativity and democratize access to cultural richness, using technology to '
         'preserve and promote traditional practices in all their depth and glory.',
         'At the core of everything CULCHA Foundation does is expert leadership, guided by core values that reflect our '

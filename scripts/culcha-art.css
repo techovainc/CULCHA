@@ -193,7 +193,7 @@
   font-size: clamp(18px, 1.5vw, 21px); line-height: 1.75; color: #333;
 }
 .gv-lead2 em { font-family: 'playfair display', serif; font-style: italic; color: #8F1FD0; }
-.culcha-give .ab-text a:not(.ab-btn), .gv-give-text a:not(.ab-btn) { color: #8F1FD0; text-decoration: underline; text-underline-offset: 3px; }
+#culcha-about .ab-text a:not(.ab-btn), .culcha-give .ab-text a:not(.ab-btn), .gv-give-text a:not(.ab-btn) { color: #8F1FD0; text-decoration: underline; text-underline-offset: 3px; }
 .culcha-give .ab-btn { margin-right: 12px; }
 .gv-tag {
   position: absolute; z-index: 2; top: -14px; right: 6%; margin: 0; padding: 8px 18px; border-radius: 30px;
