@@ -483,7 +483,6 @@ SHOWROOM = [
         ('vs2', 'A woman lying on an orange sofa, her face hidden by her hair', ''),
         ('body1', 'Hands resting on bare skin in warm, low light', ''),
         ('vs1', 'A woman in silhouette by a sunlit window', ''),
-        ('vs3', 'A woman reclining in shadow', ''),
         ('lace', 'A hand lifting the black lace edge of underwear over a hip, in warm light', ''),
     ]),
 ]
