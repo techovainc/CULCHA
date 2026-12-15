@@ -461,7 +461,7 @@ def episodes_html(page_dir):
 SHOWROOM = [
     ('fashion', 'Project 01', 'Fashion',
      ('wrap', 'A woman in a wrap dress of bold blue, orange and pink African print, with beaded necklaces and bracelets'),
-     None, '', [
+     None, 'A Masterpiece exquisitely crafted by traditional artisans in Guyana and West Africa, exclusively curated by SA-RA.', [
         ('goddess', 'A woman in an orange dress and beaded collar seated on grass, a patterned shawl over one shoulder', ''),
         ('waist', 'Strands of gold and white waist beads tied over a white gathered skirt', ''),
         ('ear', 'A woman in a patterned head wrap among green leaves, an ear cuff at her ear', ''),
@@ -471,8 +471,7 @@ SHOWROOM = [
         ('corset', 'A woman in an orange draped dress with a beaded green collar and a black corset beaded with a face and red flowers, a bronze shawl over one shoulder', ''),
         ('profile', 'A woman in profile in a tall red and brown print head wrap, beaded collar and bronze shawl, chin on her hand by a river', ''),
         ('anklets', 'Beaded anklets in bold colours above patterned blue slip-on shoes on red earth', ''),
-        ('master', 'Hands with gold rings holding a mudcloth wrap, a green stone necklace above',
-         'A Masterpiece exquisitely crafted by traditional artisans in Guyana and West Africa, exclusively curated by SA-RA.'),
+        ('master', 'Hands with gold rings holding a mudcloth wrap, a green stone necklace above', ''),
     ]),
     ('sex', 'Project 02', 'S.E.X',
      ('spa', 'A painterly spa scene: women in head wraps lounging by a pool, one having her foot massaged'),
