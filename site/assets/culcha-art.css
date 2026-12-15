@@ -1211,6 +1211,8 @@ html.cd-js .vinyl.cd-on:hover .vinyl-disc, html.cd-js .vinyl.cd-on:focus-visible
 
 /* ===== Art page (/art): site theme ===== */
 #comp-l5poqz0q { --u: 200px; --g: linear-gradient(90deg, var(--art-gold), var(--art-red)); }     /* Art (the intro's title) */
+/* Art: the site's title font (Cul set its patterned Art-page font on the text itself) */
+#comp-l5poqz0q h2, #comp-l5poqz0q h2 span { font-family: wfont_03c09f_8d2c0bd37bbe487c8e850c4c90b0af44, wf_8d2c0bd37bbe487c8e850c4c9, orig_cinzel_decorative_bold, serif !important; font-weight: 700 !important; }
 /* the intro without its photos (they lead the Virtual Showroom now): just the title and the text */
 #comp-l5pojuu0 { min-height: 0 !important; height: auto !important; grid-template-rows: minmax(300px, max-content) 0 0 !important; }
 #comp-l5por2wg { margin-bottom: 30px !important; }   /* clear of the title's underline */
@@ -1230,9 +1232,10 @@ html.cd-js .vinyl.cd-on:hover .vinyl-disc, html.cd-js .vinyl.cd-on:focus-visible
   padding: 90px 24px 120px; background: #fff; color: #141414; text-align: center;
 }
 .sr-inner { max-width: 1160px; margin: 0 auto; }
-.culcha-showroom h2 { position: relative; display: table; margin: 0 auto 70px;
-  font: 400 54px/1.15 wfont_118bc9_49b63127bfd44b7eb1eb1ee30e096025, wf_49b63127bfd44b7eb1eb1ee30, orig_zilap_geometrik, anton, sans-serif;
-  color: #000; --u: 300px; --g: linear-gradient(90deg, var(--art-purple), var(--art-blue)); }
+/* Virtual Showroom: the site's title font (as Artists, FOR THE CULCHA™ ...), not Cul's patterned Art-page font */
+#sr-title { position: relative; display: table; margin: 0 auto 70px;
+  font: 700 clamp(30px, 3.4vw, 48px)/1.15 wfont_03c09f_8d2c0bd37bbe487c8e850c4c90b0af44, wf_8d2c0bd37bbe487c8e850c4c9, orig_cinzel_decorative_bold, serif;
+  color: #111; text-shadow: rgba(0, 0, 0, .25) 0 4px 5px; --u: 300px; --g: linear-gradient(90deg, var(--art-purple), var(--art-blue)); }
 .sr-covers { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 420px)); justify-content: center; gap: 64px; padding: 40px 0;
   --g: linear-gradient(120deg, var(--art-blue), var(--art-purple)); }
 .sr-covers::after { inset: 18% -24px 30%; }
@@ -1326,7 +1329,7 @@ html.cd-js .vinyl.cd-on:hover .vinyl-disc, html.cd-js .vinyl.cd-on:focus-visible
 }
 @media (max-width: 1000px) {
   .culcha-showroom { padding: 60px 18px 90px; }
-  .culcha-showroom h2 { font-size: 30px; margin-bottom: 40px; --u: 180px; }
+  #sr-title { margin-bottom: 40px; --u: 180px; }
   .sr-covers { grid-template-columns: minmax(0, 360px); gap: 54px; padding: 20px 0; }
   .sr-covers::after { inset: 0 -18px; }
   .sr-name { font-size: 28px; }
