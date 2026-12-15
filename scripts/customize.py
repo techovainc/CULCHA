@@ -120,6 +120,7 @@ PAGE_REMOVE = {
         'comp-l1gyl2fq3': 'arrow under "Shaping CULCHA" (the dot ornament sits there now, see culcha-art.css)',
         'comp-ldip2x7n': 'the big logo over the guitar photo (the medallion shows on the loading screen instead, see LOADER_*)',
     },
+    'asetan': {'comp-lxq3c1cv': 'gold "A" badge at the top left of the hero'},
     'ove': {'comp-l1gylzd3': 'section holding only the Wix "Bio" button (now in the hero, see ARTIST_BIOS)'},
     'eznira': {'comp-lxlsmp8p': 'section holding only the Wix "Bio" button (now in the hero, see ARTIST_BIOS)'},
     'podcast': {
