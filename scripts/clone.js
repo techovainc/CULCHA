@@ -12,6 +12,8 @@ const CHROME = process.env.CHROME_PATH || '/opt/pw-browsers/chromium';
 const origin = new URL(START).origin;
 const basePath = new URL(START).pathname.replace(/\/$/, ''); // e.g. /culcha2
 
+// ONLY=asetan,space: clone just these pages (page slugs) into the existing site, following no links.
+const ONLY = (process.env.ONLY || '').split(',').map((x) => x.trim().replace(/^\/|\/$/g, '')).filter(Boolean);
 const MAX_ASSET_BYTES = Number(process.env.MAX_ASSET_MB || 25) * 1024 * 1024;
 const ASSET_TYPES = new Set(['image', 'stylesheet', 'font', 'media']);
 const assets = new Map(); // absolute url -> local path relative to OUT
@@ -72,7 +74,7 @@ async function autoScroll(page) {
     args: ['--no-sandbox', '--disable-dev-shm-usage', ...(proxy ? [`--proxy-server=${proxy}`] : [])],
   });
 
-  const queue = [normalize(START)];
+  const queue = ONLY.length ? ONLY.map((slug) => normalize(`${origin}${basePath}/${slug}`)) : [normalize(START)];
   const seen = new Set(queue);
   const pages = [];
 
@@ -122,7 +124,7 @@ async function autoScroll(page) {
     await page.close();
 
     for (const l of links) {
-      if (!isInternalPage(l)) continue;
+      if (ONLY.length || !isInternalPage(l)) continue;
       const n = normalize(l);
       if (!seen.has(n)) { seen.add(n); queue.push(n); }
     }
@@ -208,7 +210,8 @@ async function autoScroll(page) {
     html = html.replace(/href="([^"]+)"/g, (m, href) => {
       const decoded = href.replace(/&amp;/g, '&');
       if (!isInternalPage(decoded)) return m;
-      const target = pageMap.get(normalize(decoded));
+      // with ONLY, links to pages not cloned this run still point at their local folder
+      const target = pageMap.get(normalize(decoded)) || (ONLY.length ? pageFile(normalize(decoded)) : null);
       if (!target) return m;
       const hash = new URL(decoded).hash;
       return `href="${path.relative(dir, target) || 'index.html'}${hash}"`;
@@ -218,7 +221,7 @@ async function autoScroll(page) {
     fs.writeFileSync(file, html);
   }
 
-  fs.writeFileSync(path.join(OUT, 'manifest.json'), JSON.stringify({
+  if (!ONLY.length) fs.writeFileSync(path.join(OUT, 'manifest.json'), JSON.stringify({
     source: START, clonedAt: new Date().toISOString(),
     pages: pages.map(({ url, file, title }) => ({ url, file, title })), assets: assets.size,
   }, null, 2));

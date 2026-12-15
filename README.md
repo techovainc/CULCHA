@@ -44,6 +44,12 @@ npm run clone        # or: node scripts/clone.js <startUrl> <outDir>
 npm run customize    # re-apply CULCHA's edits (see below)
 ```
 
+To re-clone only some pages into the existing site (for example after publishing a page on Wix), name them:
+
+```bash
+ONLY=asetan node scripts/clone.js && npm run customize
+```
+
 ### Site edits on top of the clone
 
 `scripts/customize.py` applies our changes to the cloned pages. It is safe to run more than once:

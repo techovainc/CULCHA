@@ -77,7 +77,7 @@ FOOTER = [
 
 SITE_URL = 'https://culcha.org'
 # Pages that are Wix's "403 Forbidden" page on the live site -> label for the placeholder.
-PLACEHOLDERS = {'asetan': 'ART', 'forum': 'ACADEMY'}
+PLACEHOLDERS = {'forum': 'ACADEMY'}
 PLACEHOLDER_TEMPLATE = 'space'  # page whose header, menu and footer the placeholder reuses
 PLACEHOLDER_TEXT = 'This page is coming soon. Please check back later.'
 FAVICON_SOURCE = 'culcha-medallion'  # start of the logo image's file name in assets/media
