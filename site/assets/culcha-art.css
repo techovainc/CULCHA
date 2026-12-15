@@ -1072,6 +1072,42 @@ html.cd-js .vinyl.cd-on:hover .vinyl-disc, html.cd-js .vinyl.cd-on:focus-visible
   .pc-sub { font-size: 15px; }
 }
 
+/* ===== Artist pages (Chris OVE, EZNIRA): Videos section =====
+ * artist_videos_html() in customize.py: the Video page's player and row of videos (culcha-header.js), after the
+ * music player. Chris OVE's sits on black with gold, like his player; EZNIRA's on white with faint paint. */
+.culcha-avids { padding: 84px 24px 104px; text-align: center; }
+.culcha-avids .av-inner { position: relative; z-index: 2; max-width: 1040px; margin: 0 auto; }
+.culcha-avids .culcha-paint { z-index: 0; opacity: .14; }
+.culcha-avids .culcha-paint i { top: 8%; bottom: 8%; width: 42%; }
+.culcha-avids .culcha-paint i:nth-child(1) { left: 2%; }
+.culcha-avids .culcha-paint i:nth-child(2) { left: 29%; }
+.culcha-avids .culcha-paint i:nth-child(3) { left: 56%; }
+.culcha-avids .vp-list-title { margin-bottom: 52px; }
+.culcha-avids .vp-stage { max-width: 960px; margin: 0 auto; }
+.av-now { margin: 22px 0 48px; font-size: 20px; line-height: 1.4; }
+.av-now .av-label { display: block; margin-bottom: 4px; font: 700 12px/1.3 'playfair display', serif; letter-spacing: .22em; text-transform: uppercase; color: #8F1FD0; }
+.av-now .vp-now-d { margin-left: 8px; font-size: 14px; letter-spacing: .08em; color: #777; }
+.culcha-avids .vp-rail { padding: 0 8px; }
+.culcha-avids .vp-list { grid-auto-columns: calc((100% - 2 * 28px) / 3); gap: 28px; justify-content: center; }
+.culcha-avids .vp-t { font-size: 19px; }
+/* Chris OVE: black and gold */
+.culcha-avids.av-ove { background: #000; color: #c99813; }
+.av-ove .culcha-paint { opacity: .22; }
+.av-ove .vp-list-title { color: #c99813; text-shadow: none; }
+.av-ove .av-now .av-label { color: #E8BE4D; }
+.av-ove .av-now .vp-now { color: #fff; }
+.av-ove .av-now .vp-now-d { color: #b08a2a; }
+.av-ove .vp-t { color: #c99813; }
+.av-ove .vp-item[aria-current="true"] .vp-t { color: #fff; }
+.av-ove .vp-stage { box-shadow: 0 0 0 1px rgba(201, 152, 19, .35), 0 26px 50px -18px rgba(0, 0, 0, .9); }
+@media (max-width: 1000px) {
+  .culcha-avids { padding: 60px 16px 76px; }
+  .culcha-avids .vp-list-title { margin-bottom: 36px; }
+  .av-now { margin: 16px 0 32px; font-size: 18px; }
+  .culcha-avids .vp-rail { padding: 0; }
+  .culcha-avids .vp-list { grid-auto-columns: 78%; gap: 16px; justify-content: start; }
+}
+
 /* ===== Shared theme classes (PAGE_CLASSES in customize.py) ===== */
 /* .culcha-uline: hand-painted brush underline under a section title; --u width, --g gradient (set per title) */
 .culcha-uline::after, .culcha-swash::after {

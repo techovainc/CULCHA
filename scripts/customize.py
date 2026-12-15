@@ -383,6 +383,8 @@ PAGE_INSERT = {
     'video': [(':start', lambda page_dir: video_html(page_dir))],
     'about': [(':start', lambda page_dir: about_html(page_dir))],
     'donate': [(':start', lambda page_dir: give_html(page_dir))],
+    'ove': [('after:comp-l1gylxoo', lambda page_dir: artist_videos_html(page_dir))],     # after the music player
+    'eznira': [('after:comp-lh9d1fv3', lambda page_dir: artist_videos_html(page_dir))],
 }
 
 
@@ -425,18 +427,62 @@ ARROW_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.4 4.6 8 12
 NEXT_STYLE = '<svg style="transform:scaleX(-1)" '  # the same arrow, pointing right
 
 
-def video_html(page_dir):
-    base = '../' * len(page_dir.split('/')) if page_dir else ''
+def vp_items(videos, base):
+    """The row of videos (thumbnail buttons) under a player: the Video page and the artist pages."""
     esc = lambda t: html.escape(t, quote=True)
     src = lambda v: v if v.startswith('yt:') else f'{base}assets/video/{v}'
-    first = VIDEOS[0]
-    items = ''.join(
+    return ''.join(
         f'<li><button type="button" class="vp-item" data-src="{esc(src(v))}" data-title="{esc(t)}" data-d="{d}" '
         f'data-poster="{base}assets/media/{p}"' + (' aria-current="true"' if i == 0 else '') + '>'
         f'<span class="vp-thumb"><img src="{base}assets/media/{p}" alt="" width="1280" height="720" loading="lazy">'
         f'<span class="vp-ico"></span><span class="vp-d">{d}</span><span class="vp-on">Now playing</span></span>'
         f'<span class="vp-t">{esc(t)}</span></button></li>'
-        for i, (t, v, d, p) in enumerate(VIDEOS))
+        for i, (t, v, d, p) in enumerate(videos))
+
+
+# Artist pages: their own music videos (YouTube, from the Wix video channel), in a Videos section after the music
+# player: a large player, the title playing, and the videos in a row (same player as the Video page). Not on the
+# Video page. (title, source, duration, poster in scripts/assets), as in VIDEOS.
+ARTIST_VIDEOS = {
+    'ove': [
+        ('Chris OVE - No Where (Official Lyric Video)', 'yt:ZzmuENhyBrY', '03:06', 'video-ove-no-where.jpg'),
+        ('Chris OVE - Another Lover', 'yt:nodjZ6VjYOo', '02:33', 'video-ove-another-lover.jpg'),
+        ('Chris OVE - 4BLOCK Freestyle', 'yt:BfUE8H0M6Cg', '02:57', 'video-ove-4block.jpg'),
+    ],
+    'eznira': [
+        ('Eznira - Makoo', 'yt:bdnOiTBMWzM', '03:38', 'video-eznira-makoo.jpg'),
+        ('EZNIRA - IYE', 'yt:0kNRiD8VA6g', '03:04', 'video-iye.jpg'),
+    ],
+}
+
+
+def artist_videos_html(page_dir):
+    videos = ARTIST_VIDEOS[page_dir]
+    base = '../' * len(page_dir.split('/'))
+    esc = lambda t: html.escape(t, quote=True)
+    t, _, d, p = videos[0]
+    arrows = len(videos) > 3
+    return (
+        f'<section id="culcha-avids" class="culcha-vpage culcha-avids av-{page_dir}" aria-labelledby="culcha-avids-title" data-vpage>'
+        '<div class="culcha-paint" aria-hidden="true"><i></i><i></i><i></i></div><div class="av-inner">'
+        '<h2 id="culcha-avids-title" class="vp-list-title">Videos</h2>'
+        f'<div class="vp-stage" data-vp-stage><img src="{base}assets/media/{p}" alt="" width="1280" height="720" loading="lazy">'
+        f'<button type="button" class="culcha-video-play" aria-label="Play {esc(t)}"></button></div>'
+        f'<p class="av-now"><span class="av-label">Now playing</span> <span class="vp-now">{esc(t)}</span> '
+        f'<span class="vp-now-d">{d}</span></p>'
+        '<div class="vp-rail">'
+        + (f'<button type="button" class="vp-arrow vp-prev" aria-label="Previous videos" disabled>{ARROW_SVG}</button>' if arrows else '')
+        + f'<ul class="vp-list" aria-label="Videos">{vp_items(videos, base)}</ul>'
+        + (f'<button type="button" class="vp-arrow vp-next" aria-label="More videos">{ARROW_SVG.replace("<svg ", NEXT_STYLE)}</button>' if arrows else '')
+        + '</div></div></section>')
+
+
+def video_html(page_dir):
+    base = '../' * len(page_dir.split('/')) if page_dir else ''
+    esc = lambda t: html.escape(t, quote=True)
+    src = lambda v: v if v.startswith('yt:') else f'{base}assets/video/{v}'
+    first = VIDEOS[0]
+    items = vp_items(VIDEOS, base)
     loop, poster = VIDEO_HERO
     return (
         f'<section id="culcha-video" class="culcha-vpage" aria-labelledby="culcha-video-title" data-vpage>'
@@ -1334,6 +1380,8 @@ def make_asha(ove_doc):
     doc = div_inner(doc, 'comp-l1gylxjp1', '<h1 class="culcha-hero-name">ASHA</h1>')
     # no social links yet: keep the bar (the Bio button hangs from it), empty
     doc = re.sub(r'<ul class="tDHQQD" aria-label="Social Bar">.*?</ul>', '', doc, count=1, flags=re.S)
+    # Chris Ove's videos are his own (ARTIST_VIDEOS)
+    doc = remove_elements(doc, {'culcha-avids': ''}, exact=True)
     return doc
 
 

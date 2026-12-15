@@ -92,11 +92,10 @@
   });
 })();
 
-/* Video page: the featured player plays the video picked in the row below it. A YouTube video gets its player only
- * when played (youtube-nocookie); the others play in a plain <video>. The arrows scroll the row a page at a time. */
-(function () {
-  var page = document.querySelector('[data-vpage]');
-  if (!page) return;
+/* Video page and the artist pages' Videos sections: the player plays the video picked in the row below it. A YouTube
+ * video gets its player only when played (youtube-nocookie); the others play in a plain <video>. The arrows (when
+ * there are any) scroll the row a page at a time. */
+[].forEach.call(document.querySelectorAll('[data-vpage]'), function (page) {
   var stage = page.querySelector('[data-vp-stage]');
   var poster = stage.querySelector('img');
   var play = stage.querySelector('.culcha-video-play');
@@ -136,8 +135,8 @@
     item.setAttribute('aria-current', 'true');
     stop();
     poster.src = item.dataset.poster;
-    now.textContent = item.dataset.title;
-    nowD.textContent = item.dataset.d;
+    if (now) now.textContent = item.dataset.title;
+    if (nowD) nowD.textContent = item.dataset.d;
     play.setAttribute('aria-label', 'Play ' + item.dataset.title);
     if (andPlay) start(item);
   }
@@ -152,16 +151,18 @@
     });
   });
 
-  function arrows() {
-    prev.disabled = list.scrollLeft < 8;
-    next.disabled = list.scrollLeft + list.clientWidth > list.scrollWidth - 8;
+  if (prev && next) {
+    var arrows = function () {
+      prev.disabled = list.scrollLeft < 8;
+      next.disabled = list.scrollLeft + list.clientWidth > list.scrollWidth - 8;
+    };
+    var scrollRow = function (dir) { list.scrollBy({ left: dir * list.clientWidth, behavior: 'smooth' }); };
+    prev.addEventListener('click', function () { scrollRow(-1); });
+    next.addEventListener('click', function () { scrollRow(1); });
+    list.addEventListener('scroll', arrows, { passive: true });
+    window.addEventListener('resize', arrows);
+    arrows();
   }
-  function scrollRow(dir) { list.scrollBy({ left: dir * list.clientWidth, behavior: 'smooth' }); }
-  prev.addEventListener('click', function () { scrollRow(-1); });
-  next.addEventListener('click', function () { scrollRow(1); });
-  list.addEventListener('scroll', arrows, { passive: true });
-  window.addEventListener('resize', arrows);
-  arrows();
 
   // the hero loop: still for visitors who prefer less motion, and paused while scrolled away
   if (hero) {
@@ -175,7 +176,7 @@
       }).observe(hero);
     }
   }
-})();
+});
 
 /* Who We Are page: the hero's silent film loop stays still for visitors who prefer less motion, and pauses while scrolled away. */
 (function () {
