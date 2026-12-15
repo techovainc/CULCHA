@@ -412,7 +412,6 @@ VIDEO_CONTACT = 'Info@Culcha.org'
 VIDEO_HERO = ('video-hero-loop.mp4', 'video-hero.jpg')
 VIDEOS = [
     ('Dapo DaVinci : The Weekend Wave Interview | Nigerian WAX Radio', 'yt:Om1iQbP_VMU', '01:16', 'video-dapo.jpg'),
-    ('EZNIRA - IYE', 'yt:0kNRiD8VA6g', '03:04', 'video-iye.jpg'),
     ('Watching You', 'yt:lcK3VdXglFw', '00:49', 'video-watching.jpg'),
     ('WAX Makossa', 'video-wax-makossa.mp4', '00:46', 'video-wax-makossa.jpg'),
     ('OG Theory Annual Derby Party : Gents Of NY Edition', 'video-og-theory.mp4', '01:52', 'video-og-theory.jpg'),
