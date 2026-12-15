@@ -601,7 +601,7 @@ ARTIST_VIDEOS = {
         ('EZNIRA - IYE', 'yt:0kNRiD8VA6g', '03:04', 'video-iye.jpg'),
     ],
     # Art page: after the Virtual Showroom (from the Wix video channel; a single video, so no row under it)
-    'art': [('Wellness Massage', 'video-wellness-massage.mp4', '02:05', 'video-wellness-massage.jpg')],
+    'art': [('Wellness Massage', 'video-wellness-massage.mp4', '01:33', 'video-wellness-massage.jpg')],
 }
 
 
