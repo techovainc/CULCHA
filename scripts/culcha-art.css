@@ -1098,8 +1098,8 @@ html.cd-js .vinyl.cd-on:hover .vinyl-disc, html.cd-js .vinyl.cd-on:focus-visible
   -webkit-mask-image: url(art/swash-thru-mask.svg); mask-image: url(art/swash-thru-mask.svg);
 }
 
-/* ===== Art page (/asetan): site theme ===== */
-#comp-l5poqz0q { --u: 380px; --g: linear-gradient(90deg, var(--art-gold), var(--art-red)); }     /* E KAABO */
+/* ===== Art page (/art): site theme ===== */
+#comp-l5poqz0q { --u: 200px; --g: linear-gradient(90deg, var(--art-gold), var(--art-red)); }     /* Art (the intro's title) */
 #comp-lilps3x01 { --u: 380px; --g: linear-gradient(90deg, var(--art-red), var(--art-purple)); }   /* FASHION */
 #comp-lg05v37z3 { --u: 200px; --g: linear-gradient(90deg, var(--art-purple), var(--art-blue)); }  /* ART */
 #comp-lilkswv22 { --u: 230px; --ub: -14px; --g: linear-gradient(90deg, var(--art-blue), var(--art-purple)); }  /* Nadia Balogou */
@@ -1109,8 +1109,9 @@ html.cd-js .vinyl.cd-on:hover .vinyl-disc, html.cd-js .vinyl.cd-on:focus-visible
 @media (max-width: 1000px) {
   .culcha-uline::after { height: 16px; }
   .culcha-swash::after { inset: 0; -webkit-mask-image: url(art/swash-thru-v-mask.svg); mask-image: url(art/swash-thru-v-mask.svg); }
-  #comp-l5poqz0q, #comp-lilps3x01 { --u: 240px; }
+  #comp-lilps3x01 { --u: 240px; }
+  #comp-l5poqz0q { --u: 120px; }
   #comp-lg05v37z3 { --u: 150px; }
   #comp-lilkswv22 { --u: 190px; }
-  #comp-l5por2wg { translate: 0 18px; }  /* room for the E KAABO underline */
+  #comp-l5por2wg { translate: 0 18px; }  /* room for the title's underline */
 }

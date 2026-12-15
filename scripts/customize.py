@@ -35,7 +35,7 @@ COPYRIGHT_YEAR = '2027'
 MENU = [
     ('', 'Home', None),
     ('music', 'MUSIC', [('podcast', 'Podcast')]),
-    ('asetan', 'ART', [('video', 'Vision')]),
+    ('art', 'ART', [('video', 'Vision')]),
     (None, 'CULCHA', [
         ('about', 'Who We Are'),
         ('space', 'CULCHA Space'),
@@ -48,7 +48,7 @@ MENU = [
 
 # Pages served at a new address: Wix folder -> our folder. The script renames the folder and rewrites links;
 # nginx.conf redirects the old address.
-PAGE_MOVES = {'oju': 'video', 'weare': 'about'}
+PAGE_MOVES = {'oju': 'video', 'weare': 'about', 'asetan': 'art'}
 
 # Footer on every page: logo, then these columns left to right (stacked on phones), then the copyright.
 # Each column: (heading, link target or None, lines). A link target is a page folder plus optional #anchor,
@@ -120,7 +120,7 @@ PAGE_REMOVE = {
         'comp-l1gyl2fq3': 'arrow under "Shaping CULCHA" (the dot ornament sits there now, see culcha-art.css)',
         'comp-ldip2x7n': 'the big logo over the guitar photo (the medallion shows on the loading screen instead, see LOADER_*)',
     },
-    'asetan': {'comp-lxq3c1cv': 'gold "A" badge at the top left of the hero'},
+    'art': {'comp-lxq3c1cv': 'gold "A" badge at the top left of the hero'},
     'ove': {'comp-l1gylzd3': 'section holding only the Wix "Bio" button (now in the hero, see ARTIST_BIOS)'},
     'eznira': {'comp-lxlsmp8p': 'section holding only the Wix "Bio" button (now in the hero, see ARTIST_BIOS)'},
     'podcast': {
@@ -723,19 +723,23 @@ PAGE_TEXT = {
                '<div class="UeoHYs">')],
     # "Visionary&nbsp;&&nbsp;Fashion" is one unbreakable word, too wide below ~1400px: it broke as "FASHIO / N"
     'sa-ra': [('>Visionary</span></span>&nbsp;&amp;</span>', '>Visionary</span></span> &amp;</span>')],
-    'asetan': [('Welcome to our virtual showroom! Aṣetan, derived from the Yoruba word for "masterpiece", embodies our '
+    'art': [('>E KAABO</span>', '>Art</span>'),  # the intro's title
+            ('ART | CULCHA', 'Art | CULCHA'),  # page title, og:title, twitter:title
+            ('A Spiritual process unleasing RAW expression', 'A Spiritual process unleashing RAW expression'),
+            ('Welcome to our virtual showroom! Aṣetan, derived from the Yoruba word for "masterpiece", embodies our '
                 '"Fashion for Empowerment" initiative, spearheaded by SA-RA, drawing from his rich experience in fashion. '
                 'These selection of high quality images are&nbsp;a celebration where style is elevated to fine art, intertwining '
                 'craftsmanship with tradition and body positivity. Each image has been thoughtfully selected to capture the '
                 'essence of its location, mood, texture, and the rich storytelling traditions of the Motherland, resonating '
                 'globally. Explore with us as we showcase fashion as a form of cultural expression and empowerment.',
                 ASETAN_INTRO)],
+    'video': [('Oju-iTan | CULCHA Foundation', 'Video | CULCHA Foundation')],  # page title, og:title, twitter:title
     'about': [('<title>WE ARE | CULCHA</title>', '<title>Who We Are | CULCHA</title>'),
               ('content="WE ARE | CULCHA"', 'content="Who We Are | CULCHA"')],
 }
 
 # Pages that load the painted design elements (culcha-art.css).
-ART_PAGES = ('', 'asetan', 'space', 'video', 'about', 'festival', 'music', 'eznira', 'ove', 'asha', 'podcast', 'volunteer', 'donate')
+ART_PAGES = ('', 'art', 'space', 'video', 'about', 'festival', 'music', 'eznira', 'ove', 'asha', 'podcast', 'volunteer', 'donate')
 # Brush strokes paint themselves in (culcha-art.css/js). This runs first thing in <head> so the strokes start
 # unpainted instead of flashing; without culcha-art.js (or with reduced motion) they simply stay painted.
 # Every page: words and headlines fade in as they come into view (culcha-header.css/js). This runs first thing in
@@ -787,8 +791,8 @@ PAGE_LAYERS = {
 # culcha-uline = a brush underline under a title (culcha-uline-left: under a left-aligned one); culcha-swash = a paint
 # swash behind a section's photos. Each element's colours are set by its id in culcha-art.css.
 PAGE_CLASSES = {
-    'asetan': {
-        'comp-l5poqz0q': 'culcha-uline',                    # E KAABO
+    'art': {
+        'comp-l5poqz0q': 'culcha-uline',                    # Art (the intro's title, E KAABO on Wix)
         'comp-lilps3x01': 'culcha-uline',                   # FASHION
         'comp-lg05v37z3': 'culcha-uline',                   # ART
         'comp-lilkswv22': 'culcha-uline culcha-uline-left',  # Nadia Balogou

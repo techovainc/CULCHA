@@ -433,7 +433,7 @@ button[id$="_r_comp-l5k54zpu"] svg { fill: #141414 !important; }
   div[id^="container-"][id$="_r_comp-l5k52qk8"] > .qINwWP::before { top: 2%; height: 11%; }
 }
 
-/* Art page (/asetan): centre the hero photo's figure on phones and tablets (Wix anchored it at 40%). */
+/* Art page (/art): centre the hero photo's figure on phones and tablets (Wix anchored it at 40%). */
 @media (max-width: 1000px) {
   #bgMedia_comp-l1gyj580 img { object-position: 51.5% 0% !important; }
 }
