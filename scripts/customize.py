@@ -122,7 +122,16 @@ PAGE_REMOVE = {
     },
     'art': {
         'comp-lxq3c1cv': 'gold "A" badge at the top left of the hero',
-        'comp-lp8wndye': '"View More" over the Virtual Showroom photos (it only linked to OnlyFans, see UNLINK)',
+        'comp-l5pojv9q': "the intro's three photos (they lead the Virtual Showroom's galleries now, see SHOWROOM)",
+        # the rest of the page is now the Virtual Showroom (SHOWROOM / showroom_html()): its two project galleries hold
+        # these sections' photos
+        'comp-lilps3sd': 'FASHION and its three photos (Project 01 : Fashion gallery)',
+        'comp-lxq4h0t8': 'Masterpiece: its photo is in the Fashion gallery; the other four were Wix stock mock-ups',
+        'comp-lg05v35x': 'the old Virtual Showroom title and its three photos (Project 02 : S.E.X gallery)',
+        'comp-lxq416n1': 'S.E.X text and "Project 01-05": the text and the first photo are in the S.E.X gallery; the rest were Wix stock',
+        'comp-l5r3qx3b': 'dark figure study background (its photo was already off)',
+        'comp-lilkswub': 'Nadia Balogou (her bio and three photos close the S.E.X gallery)',
+        'comp-lilkp2fj': 'spa scene background (the photo is now the S.E.X cover)',
     },
     'ove': {'comp-l1gylzd3': 'section holding only the Wix "Bio" button (now in the hero, see ARTIST_BIOS)'},
     'eznira': {'comp-lxlsmp8p': 'section holding only the Wix "Bio" button (now in the hero, see ARTIST_BIOS)'},
@@ -369,6 +378,7 @@ def insert_bio(doc, page_dir):
 # 'after:<id>' inserts after that section instead.
 # A section added by an earlier run (same id) is replaced.
 PAGE_INSERT = {
+    'art': [('after:comp-l5pojuu0', lambda page_dir: showroom_html(page_dir))],   # after the intro
     'festival': [('comp-l1gymia0', lambda page_dir: timeline_html())],
     'music': [('after:comp-lpasxmfo', vinyls_html)],   # after ORIJIN, where the artist photo strip was (see PAGE_REMOVE)
     'podcast': [(':start', lambda page_dir: podcast_html(page_dir)),   # ':start' = first section of the page
@@ -441,6 +451,80 @@ def episodes_html(page_dir):
             f'<h2 id="pe-title" class="culcha-uline">{show}<sup>\u2122</sup></h2>'
             '<p class="pe-kicker">Podcast Episodes</p>'
             f'<ol class="pe-list">{"".join(items)}</ol><audio class="pe-audio" preload="none"></audio></div></section>')
+
+# Art page: the Virtual Showroom, after the intro. Two project covers; clicking one opens its gallery under them
+# (one at a time), and a photo there opens full size (culcha-header.js). Photos are Wix's originals, fetched at 1600 px
+# (scripts/assets/showroom-<key>.jpg, with an 800 px copy, -800.jpg, for the covers and the grid). The first photo of
+# each project is its cover. (key, alt text, caption)
+SHOWROOM = [
+    ('fashion', 'Project 01', 'Fashion', '', [
+        ('wrap', 'A woman in a wrap dress of bold blue, orange and pink African print, with beaded necklaces and bracelets', ''),
+        ('goddess', 'A woman in an orange dress and beaded collar seated on grass, a patterned shawl over one shoulder', ''),
+        ('waist', 'Strands of gold and white waist beads tied over a white gathered skirt', ''),
+        ('ear', 'A woman in a patterned head wrap among green leaves, an ear cuff at her ear', ''),
+        ('august', 'A figure in a striped kaftan against trees and evening light', ''),
+        ('master', 'Hands with gold rings holding a mudcloth wrap, a green stone necklace above',
+         'A Masterpiece exquisitely crafted by traditional artisans in Guyana and West Africa, exclusively curated by SA-RA.'),
+    ]),
+    ('sex', 'Project 02', 'S.E.X', '(Sacred Energy Xchange)', [
+        ('spa', 'A painterly spa scene: women in head wraps lounging by a pool, one having her foot massaged', ''),
+        ('body1', 'Hands resting on bare skin in warm, low light', ''),
+        ('vs1', 'A woman in silhouette by a sunlit window', ''),
+        ('vs2', 'A woman lying on an orange sofa, her face hidden by her hair', ''),
+        ('vs3', 'A woman reclining in shadow', ''),
+        ('stripe', 'A woman in a red top and striped skirt lying on the floor, looking up', ''),
+        ('lace', 'A hand lifting the black lace edge of underwear over a hip, in warm light', ''),
+    ]),
+]
+SHOWROOM_SEX_TEXT = ('S.E.X is an acronym that translate to Sacred Energy Xchange*; developed as a photo series and a '
+                     'intimate safe space where the Divine Feminine is honored, in her wholeness.')
+# Nadia Balogou closes the S.E.X gallery: her bio and her three photos (Wix's "01. Visionary" etc.)
+SHOWROOM_NADIA = ('Nadia Balogou',
+                  'Born on the shores of Togo, West Africa and nurtured in the suburbs of Connecticut, USA. Nadia has paved '
+                  'her way as a multi-disciplinary creative and strategist with an incessant passion and vision for the arts.',
+                  [('nadia', '01. Visionary'), ('nadia1', '02. Creator'), ('nadia2', '03. Strategist')])
+
+
+def showroom_html(page_dir):
+    base = '../' * len(page_dir.split('/')) if page_dir else ''
+    m = lambda k, small=False: f'{base}assets/media/showroom-{k}{"-800" if small else ""}.jpg'
+    e = lambda t: html.escape(t, quote=True)
+
+    def tile(k, alt, cap, label=''):
+        figcap = f'<figcaption>{e(cap)}</figcaption>' if cap else ''
+        return (f'<figure class="sr-photo"><a href="{m(k)}" data-sr-full aria-label="{e(label or alt)}, full size">'
+                f'<img src="{m(k, True)}" alt="{e(alt)}" loading="lazy"></a>{figcap}</figure>')
+
+    covers, panels = [], []
+    for key, num, name, sub, photos in SHOWROOM:
+        ck, calt, _ = photos[0]
+        title = f'{num} : {name}' + (f' {sub}' if sub else '')
+        covers.append(
+            f'<button type="button" class="sr-cover sr-{key}" aria-expanded="false" aria-controls="sr-{key}">'
+            f'<span class="sr-cover-img"><img src="{m(ck, True)}" alt="{e(calt)}"></span>'
+            f'<span class="sr-cover-text"><span class="sr-num">{num}</span><span class="sr-name">{name}</span>'
+            + (f'<span class="sr-sub">{sub}</span>' if sub else '') +
+            '<span class="sr-open">View gallery</span></span></button>')
+        extra, intro = '', ''
+        if key == 'sex':
+            intro = f'<p class="sr-text">{e(SHOWROOM_SEX_TEXT)}</p>'
+            nname, bio, nphotos = SHOWROOM_NADIA
+            extra = (f'<div class="sr-nadia"><div class="sr-nadia-text"><h4 class="culcha-uline culcha-uline-left">{nname}</h4>'
+                     f'<p>{e(bio)}</p></div><div class="sr-nadia-photos">'
+                     + ''.join(tile(k, f'{nname}, {lab[4:]}: a figure posed on a sky-blue ground', lab, f'{nname}, {lab}')
+                               for k, lab in nphotos) + '</div></div>')
+        panels.append(
+            f'<div class="sr-panel" id="sr-{key}" role="region" aria-label="{e(title)} gallery" hidden>'
+            f'<h3>{num} : {name}' + (f' <span>{sub}</span>' if sub else '') + '</h3>'
+            f'{intro}<div class="sr-grid">{"".join(tile(k, alt, cap) for k, alt, cap in photos)}</div>{extra}</div>')
+    return ('<section id="culcha-showroom" class="culcha-showroom" aria-labelledby="sr-title" data-showroom>'
+            '<div class="sr-inner"><h2 id="sr-title" class="culcha-uline">Virtual Showroom</h2>'
+            f'<div class="sr-covers culcha-swash">{"".join(covers)}</div>{"".join(panels)}</div>'
+            '<div class="sr-lb" hidden role="dialog" aria-modal="true" aria-label="Photo, full size">'
+            '<button type="button" class="sr-lb-x" aria-label="Close">&times;</button>'
+            '<button type="button" class="sr-lb-prev" aria-label="Previous photo">&#8249;</button>'
+            '<figure><img alt=""><figcaption></figcaption></figure>'
+            '<button type="button" class="sr-lb-next" aria-label="Next photo">&#8250;</button></div></section>')
 
 # Video page (/video; the Wix page was /oju, "Oju-iTan"): laid out like the Royally Speaking channel page, with this
 # page's own content. A silent loop from WAX Makossa in the hero, the channel beside its round logo, the featured
@@ -849,9 +933,7 @@ def unlink(doc):
 
 
 # Text changed inside one element only, by page folder and element id: (old, new), first match inside the element.
-ELEMENT_TEXT = {
-    'art': {'comp-lg05v37z3': ('>Art</span>', '>Virtual Showroom</span>')},  # the lower title, above the gallery
-}
+ELEMENT_TEXT = {}
 
 
 def element_text(doc, page_dir):
@@ -919,10 +1001,6 @@ PAGE_LAYERS = {
 PAGE_CLASSES = {
     'art': {
         'comp-l5poqz0q': 'culcha-uline',                    # Art (the intro's title, E KAABO on Wix)
-        'comp-lilps3x01': 'culcha-uline',                   # FASHION
-        'comp-lg05v37z3': 'culcha-uline',                   # ART
-        'comp-lilkswv22': 'culcha-uline culcha-uline-left',  # Nadia Balogou
-        'comp-lg05v35x': 'culcha-swash',                    # ART photos (FASHION's sit on the ASETAN pattern)
     },
 }
 

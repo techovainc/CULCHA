@@ -176,6 +176,78 @@
   }
 });
 
+/* Art page, Virtual Showroom: a project cover opens its gallery under the covers (one at a time; again closes it), and
+ * a photo there opens full size: arrows or the keyboard step through that gallery, Esc / the close button / a click
+ * on the backdrop close it, and a swipe steps on phones. */
+[].forEach.call(document.querySelectorAll('[data-showroom]'), function (sec) {
+  var covers = [].slice.call(sec.querySelectorAll('.sr-cover'));
+  var lb = sec.querySelector('.sr-lb'), lbImg = lb.querySelector('img'), lbCap = lb.querySelector('figcaption');
+  var list = [], at = 0, back = null;
+  covers.forEach(function (c) {
+    c.addEventListener('click', function () {
+      var open = c.getAttribute('aria-expanded') !== 'true';
+      covers.forEach(function (o) {
+        o.setAttribute('aria-expanded', 'false');
+        document.getElementById(o.getAttribute('aria-controls')).hidden = true;
+      });
+      if (!open) return;
+      var panel = document.getElementById(c.getAttribute('aria-controls'));
+      c.setAttribute('aria-expanded', 'true');
+      panel.hidden = false;
+      [].forEach.call(panel.querySelectorAll('.culcha-uline'), function (u) { u.classList.add('cd-on'); });
+      var top = panel.getBoundingClientRect().top;
+      if (top > innerHeight * .8) panel.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+    });
+  });
+  function show(i) {
+    at = (i + list.length) % list.length;
+    var a = list[at], img = a.querySelector('img'), cap = a.parentNode.querySelector('figcaption');
+    lbImg.src = a.getAttribute('href');
+    lbImg.alt = img.alt;
+    lbCap.textContent = cap ? cap.textContent : '';
+    lbCap.hidden = !cap;
+  }
+  function close() {
+    lb.hidden = true;
+    document.documentElement.style.overflow = '';
+    if (back) back.focus();
+  }
+  sec.addEventListener('click', function (ev) {
+    var a = ev.target.closest('[data-sr-full]');
+    if (!a) return;
+    ev.preventDefault();
+    list = [].slice.call(a.closest('.sr-panel').querySelectorAll('[data-sr-full]'));
+    back = a;
+    show(list.indexOf(a));
+    lb.hidden = false;
+    document.documentElement.style.overflow = 'hidden';
+    lb.querySelector('.sr-lb-x').focus();
+  });
+  lb.querySelector('.sr-lb-x').addEventListener('click', close);
+  lb.querySelector('.sr-lb-prev').addEventListener('click', function () { show(at - 1); });
+  lb.querySelector('.sr-lb-next').addEventListener('click', function () { show(at + 1); });
+  lb.addEventListener('click', function (ev) { if (ev.target === lb || ev.target.tagName === 'FIGURE') close(); });
+  document.addEventListener('keydown', function (ev) {
+    if (lb.hidden) return;
+    if (ev.key === 'Escape') close();
+    else if (ev.key === 'ArrowLeft') show(at - 1);
+    else if (ev.key === 'ArrowRight') show(at + 1);
+    else if (ev.key === 'Tab') {   // keep focus inside the view
+      var b = [].slice.call(lb.querySelectorAll('button')), k = b.indexOf(document.activeElement);
+      ev.preventDefault();
+      b[(k + (ev.shiftKey ? b.length - 1 : 1)) % b.length].focus();
+    }
+  });
+  var x0 = null;
+  lb.addEventListener('touchstart', function (ev) { x0 = ev.touches[0].clientX; }, { passive: true });
+  lb.addEventListener('touchend', function (ev) {
+    if (x0 === null) return;
+    var dx = ev.changedTouches[0].clientX - x0;
+    if (Math.abs(dx) > 40) show(at + (dx < 0 ? 1 : -1));
+    x0 = null;
+  });
+});
+
 /* Podcast page: the ORIJIN episodes. Clicking a cover plays that episode (streamed from SoundCloud) in one shared
  * <audio>, or pauses it; the playing row shows a seek bar with the time. */
 [].forEach.call(document.querySelectorAll('[data-episodes]'), function (sec) {
