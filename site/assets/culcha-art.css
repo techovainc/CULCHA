@@ -310,11 +310,11 @@
 .ev-head h2 { margin-bottom: 20px; }
 .ev-head h2::after { background: linear-gradient(90deg, var(--art-purple), var(--art-gold)); }
 .ev-past .culcha-paint i { --c: var(--art-gold); --m: url(art/paint-stroke-3-mask.svg?v=a327628192); }
-.ev-video { margin: 30px 0 0; }
-.ev-video video {
-  display: block; width: min(300px, 100%); aspect-ratio: 9 / 16; height: auto; background: #000; border-radius: 10px;
+.ev-video {
+  position: relative; margin: 30px 0 0; width: min(300px, 100%); aspect-ratio: 9 / 16; background: #000; border-radius: 10px;
   box-shadow: 0 0 0 3px #E8BE4D, 0 24px 44px -20px rgba(0, 0, 0, .55);
 }
+.ev-video video { border-radius: 10px; }
 /* a red rubber stamp pressed over the flyer at an angle: double border, worn ink (stamp-wear mask) */
 .ev-stamp {
   position: absolute; z-index: 2; left: 58%; top: 57%; transform: translate(-50%, -50%) rotate(-12deg);

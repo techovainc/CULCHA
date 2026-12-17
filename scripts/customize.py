@@ -925,8 +925,13 @@ def events_html(page_dir):
         if key not in EVENT_VIDEOS:
             return ''
         f, poster, label = EVENT_VIDEOS[key]
-        return (f'<figure class="ev-video"><video src="{base}assets/video/{f}" poster="{media(poster)}" controls '
-                f'controlsList="nodownload" playsinline preload="none" aria-label="{html.escape(label)}"></video></figure>')
+        # the site's video button (culcha-header.css): a play button in a pulsing gold ring; the browser's controls
+        # appear once it plays
+        return (f'<figure class="ev-video"><video class="culcha-video" src="{base}assets/video/{f}" poster="{media(poster)}" '
+                f'controlsList="nodownload" playsinline preload="none" aria-label="{html.escape(label)}" '
+                'onplay="this.classList.add(\'is-playing\');this.controls=true"></video>'
+                f'<button type="button" class="culcha-video-play" aria-label="Play {html.escape(label)}" '
+                'onclick="this.previousElementSibling.play()"></button></figure>')
     rows = ''.join(row(i, ev, False) for i, ev in enumerate(EVENTS))
     if JOURNEY:
         rows += (f'<div class="ev-head ab-text"><p class="ab-num">Past Events</p><h2 id="ev-journey">{JOURNEY_TITLE}</h2></div>'
