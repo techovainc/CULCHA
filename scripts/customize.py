@@ -877,15 +877,15 @@ EVENTS = [
 ]
 # An event's video, shown under its details: key -> (file in scripts/assets/video, poster in scripts/assets, label).
 EVENT_VIDEOS = {
-    'all-black-affair': ('event-all-black-affair.mp4', 'event-all-black-affair-poster.jpg', 'All Black Affair video'),
+    'all-black-affair': ('event-all-black-affair.mp4', 'event-all-black-affair-poster.jpg', '4th Annual All Black Affair video'),
 }
 JOURNEY_TITLE = 'Our Journey'
 JOURNEY = [
     ('all-black-affair', 'event-all-black-affair.jpg',
-     'Flyer: 6ixx Family Ent presents Sold Out Success, All Black Affair, Nov. 21st, at 178 Newport St. '
+     'Flyer: 6ixx Family Ent presents Sold Out Success, the 4th Annual All Black Affair, Nov. 21st, at 178 Newport St. '
      'Music by NYC top DJs. Admission $30 at the door.',
-     'November 21, 2026', 'All Black Affair', 'Sold Out Success',
-     '6ixx Family Ent’s All Black Affair: a sold-out night with music by NYC’s top DJs.',
+     'November 21, 2026', '4th Annual All Black Affair', 'Sold Out Success',
+     '6ixx Family Ent’s 4th Annual All Black Affair: a sold-out night with music by NYC’s top DJs.',
      [('Date', 'Saturday, November 21, 2026'), ('Location', '178 Newport St'), ('Music', 'NYC Top DJs'),
       ('Admission', '$30 at the door')],
      ''),
