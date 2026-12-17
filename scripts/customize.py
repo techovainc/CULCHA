@@ -875,6 +875,10 @@ EVENTS = [
      [('Date', 'Saturday, April 10, 2027'), ('Doors', '10 PM'), ('Music', 'NYC Top DJs'), ('Location', 'To be announced')],
      'For more info call <a href="tel:+19294202746">929-420-2746</a> or <a href="tel:+16466064077">646-606-4077</a>'),
 ]
+# An event's video, shown under its details: key -> (file in scripts/assets/video, poster in scripts/assets, label).
+EVENT_VIDEOS = {
+    'all-black-affair': ('event-all-black-affair.mp4', 'event-all-black-affair-poster.jpg', 'All Black Affair video'),
+}
 JOURNEY_TITLE = 'Our Journey'
 JOURNEY = [
     ('all-black-affair', 'event-all-black-affair.jpg',
@@ -902,7 +906,14 @@ def events_html(page_dir):
                 f'<div class="ab-text"><p class="ab-num">{kicker}</p><h2 id="ev-{key}">{title}</h2>'
                 f'<p class="ev-sub">{sub}</p><p>{lead}</p>'
                 '<dl class="ev-facts">' + ''.join(f'<div><dt>{k}</dt><dd>{v}</dd></div>' for k, v in details) + '</dl>'
-                + (f'<p class="ev-contact">{contact}</p>' if contact else '') + '</div></article>')
+                + (f'<p class="ev-contact">{contact}</p>' if contact else '') + video(key) + '</div></article>')
+
+    def video(key):
+        if key not in EVENT_VIDEOS:
+            return ''
+        f, poster, label = EVENT_VIDEOS[key]
+        return (f'<figure class="ev-video"><video src="{base}assets/video/{f}" poster="{media(poster)}" controls '
+                f'controlsList="nodownload" playsinline preload="none" aria-label="{html.escape(label)}"></video></figure>')
     rows = ''.join(row(i, ev, False) for i, ev in enumerate(EVENTS))
     if JOURNEY:
         rows += (f'<div class="ev-head ab-text"><p class="ab-num">Past Events</p><h2 id="ev-journey">{JOURNEY_TITLE}</h2></div>'
