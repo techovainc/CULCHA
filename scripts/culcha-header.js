@@ -475,3 +475,49 @@
     reveal();
   }
 })();
+
+/* Events page, Our Journey: a slideshow of the past events (arrows, the date buttons, swipe, arrow keys). The viewport
+ * takes the height of the slide on show; the others are inert, and a video pauses when its slide goes. */
+(function () {
+  [].forEach.call(document.querySelectorAll('[data-ev-show]'), function (show) {
+    var view = show.querySelector('.ev-viewport'), track = show.querySelector('.ev-track');
+    var slides = [].slice.call(show.querySelectorAll('.ev-slide')), n = slides.length;
+    if (n < 2) return;
+    var nav = show.querySelector('.ev-nav'), count = show.querySelector('.ev-count');
+    var dots = [].slice.call(show.querySelectorAll('.ev-dot')), cur = 0;
+    var fit = function () { view.style.height = slides[cur].offsetHeight + 'px'; };
+    var go = function (i) {
+      cur = (i + n) % n;
+      track.style.transform = 'translateX(' + (-100 * cur) + '%)';
+      slides.forEach(function (s, k) {
+        var on = k === cur;
+        s.inert = !on;
+        if (on) s.removeAttribute('aria-hidden'); else s.setAttribute('aria-hidden', 'true');
+        if (!on) [].forEach.call(s.querySelectorAll('video'), function (v) { v.pause(); });
+      });
+      dots.forEach(function (d, k) { if (k === cur) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); });
+      count.textContent = (cur + 1) + ' / ' + n;
+      fit();
+    };
+    show.classList.add('is-ready');
+    nav.hidden = false; count.hidden = false;
+    show.querySelector('.ev-prev').addEventListener('click', function () { go(cur - 1); });
+    show.querySelector('.ev-next').addEventListener('click', function () { go(cur + 1); });
+    dots.forEach(function (d, k) { d.addEventListener('click', function () { go(k); }); });
+    show.addEventListener('keydown', function (e) {
+      if (e.target.closest('video')) return;
+      if (e.key === 'ArrowLeft') { go(cur - 1); e.preventDefault(); }
+      if (e.key === 'ArrowRight') { go(cur + 1); e.preventDefault(); }
+    });
+    var x0 = null, y0 = 0;
+    view.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+    view.addEventListener('touchend', function (e) {
+      if (x0 === null) return;
+      var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+      x0 = null;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) go(cur + (dx < 0 ? 1 : -1));
+    }, { passive: true });
+    if ('ResizeObserver' in window) new ResizeObserver(fit).observe(track); else addEventListener('resize', fit);
+    go(0);
+  });
+})();

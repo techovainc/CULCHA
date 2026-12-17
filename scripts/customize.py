@@ -932,10 +932,37 @@ def events_html(page_dir):
                 'onplay="this.classList.add(\'is-playing\');this.controls=true"></video>'
                 f'<button type="button" class="culcha-video-play" aria-label="Play {html.escape(label)}" '
                 'onclick="this.previousElementSibling.play()"></button></figure>')
+    def slide(i, ev):
+        # Our Journey: one slide per past event: its flyer with its own details under it, its video beside them
+        key, flyer, alt, kicker, title, sub, lead, details, contact = ev
+        w, h = sizes(flyer)
+        return (f'<article class="ev-slide ev-past ev-{key}" role="group" aria-roledescription="slide" '
+                f'aria-label="{i + 1} of {len(JOURNEY)}: {html.escape(re.sub("<[^>]+>", "", title))}">'
+                '<div class="ev-slide-main">'
+                f'<figure class="ab-photo ev-flyer"><div class="culcha-paint" aria-hidden="true"><i></i></div>'
+                f'<img src="{media(flyer)}" alt="{alt}" width="{w}" height="{h}" loading="lazy">'
+                + (f'<span class="ev-stamp" aria-hidden="true"><b>{EVENT_STAMPS[key][0]}</b>{EVENT_STAMPS[key][1]}</span>'
+                   if key in EVENT_STAMPS else '') + '</figure>'
+                f'<div class="ab-text"><p class="ab-num">{kicker}</p><h2 id="ev-{key}">{title}</h2>'
+                f'<p class="ev-sub">{sub}</p><p>{lead}</p>'
+                '<dl class="ev-facts">' + ''.join(f'<div><dt>{k}</dt><dd>{v}</dd></div>' for k, v in details) + '</dl>'
+                + (f'<p class="ev-contact">{contact}</p>' if contact else '') + '</div></div>'
+                + video(key) + '</article>')
+
     rows = ''.join(row(i, ev, False) for i, ev in enumerate(EVENTS))
     if JOURNEY:
+        # a slideshow (culcha-header.js: arrows, the dates, swipe, arrow keys); without JavaScript the slides stack
+        dots = ''.join(f'<button type="button" class="ev-dot" data-i="{i}" aria-label="{html.escape(re.sub("<[^>]+>", "", ev[4]))}, '
+                       f'{ev[3]}"' + (' aria-current="true"' if i == 0 else '') + f'>{re.sub(r"^(\w{3})\w*", r"\1", ev[3])}</button>'
+                       for i, ev in enumerate(JOURNEY))
         rows += (f'<div class="ev-head ab-text"><p class="ab-num">Past Events</p><h2 id="ev-journey">{JOURNEY_TITLE}</h2></div>'
-                 + ''.join(row(i + 1, ev, True) for i, ev in enumerate(JOURNEY)))
+                 '<div class="ev-show" data-ev-show role="region" aria-roledescription="carousel" aria-labelledby="ev-journey">'
+                 '<div class="ev-nav" hidden><button type="button" class="ev-arrow ev-prev" aria-label="Previous event"></button>'
+                 f'<div class="ev-dots">{dots}</div>'
+                 '<button type="button" class="ev-arrow ev-next" aria-label="Next event"></button></div>'
+                 '<div class="ev-viewport"><div class="ev-track">'
+                 + ''.join(slide(i, ev) for i, ev in enumerate(JOURNEY)) + '</div></div>'
+                 '<p class="ev-count" aria-live="polite" hidden></p></div>')
     hero = EVENTS[0][1]
     return (
         '<section id="culcha-events" class="culcha-about culcha-events" aria-labelledby="culcha-events-title">'

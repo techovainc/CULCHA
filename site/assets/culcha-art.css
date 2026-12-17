@@ -328,6 +328,45 @@
 }
 .ev-stamp b { font-size: 2em; letter-spacing: .04em; text-indent: .04em; line-height: 1; }
 .ev-past h2::after { background: linear-gradient(90deg, var(--art-gold), var(--art-purple)); }
+/* Our Journey slideshow: a slide per past event, its flyer with its own details under it and its video beside them.
+ * culcha-header.js adds .is-ready (without JavaScript the slides simply stack). */
+.ev-show { position: relative; padding: 10px 0 30px; }
+.ev-slide {
+  display: grid; grid-template-columns: minmax(0, 640px) minmax(0, 320px); gap: clamp(40px, 6vw, 90px);
+  align-items: start; justify-content: center; padding: 40px 0;
+}
+.ev-slide .ev-flyer { margin: 0 auto 70px; max-width: 520px; }
+.ev-slide .ev-flyer img { width: 100%; }
+.ev-slide .ab-text { max-width: 620px; margin: 0 auto; }
+.ev-slide h2 { margin-bottom: 30px; }
+.ev-slide .ev-video { margin: 0 auto; position: sticky; top: 110px; }
+.ev-show.is-ready .ev-viewport { overflow: hidden; transition: height .45s ease; }
+.ev-show.is-ready .ev-track { display: flex; align-items: flex-start; transition: transform .6s cubic-bezier(.3, .7, .3, 1); }
+.ev-show.is-ready .ev-slide { flex: 0 0 100%; width: 100%; }
+.ev-show.is-ready .ev-slide .ev-video { position: relative; top: auto; }
+.ev-nav { display: flex; align-items: center; justify-content: center; gap: 18px; margin: 10px 0 0; }
+.ev-nav[hidden] { display: none; }
+.ev-dots { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.ev-dot {
+  padding: 10px 18px; border: 2px solid #E8BE4D; border-radius: 40px; background: #fff; color: #111; cursor: pointer;
+  font: 700 13px/1 'playfair display', serif; letter-spacing: .16em; text-transform: uppercase;
+  transition: background-color .2s ease, box-shadow .2s ease;
+}
+.ev-dot[aria-current="true"] { background: #E8BE4D; box-shadow: 0 0 0 4px rgba(232, 190, 77, .22); }
+.ev-dot:hover, .ev-dot:focus-visible { box-shadow: 0 0 0 4px rgba(232, 190, 77, .35); }
+.ev-arrow {
+  position: relative; flex: none; width: 50px; height: 50px; border: 2px solid #E8BE4D; border-radius: 50%;
+  background: #fff; cursor: pointer; transition: background-color .2s ease;
+}
+.ev-arrow::before {
+  content: ""; position: absolute; left: 50%; top: 50%; width: 12px; height: 12px; margin: -6px 0 0 -4px;
+  border: solid #111; border-width: 0 0 2.5px 2.5px; transform: rotate(45deg);
+}
+.ev-next::before { margin-left: -8px; transform: rotate(-135deg); }
+.ev-arrow:hover, .ev-arrow:focus-visible { background: #E8BE4D; }
+.ev-count { margin: 6px 0 0; text-align: center; font: italic 400 15px/1 'playfair display', serif; letter-spacing: .2em; color: #c99813; }
+.ev-count[hidden] { display: none; }
+@media (prefers-reduced-motion: reduce) { .ev-show.is-ready .ev-track, .ev-show.is-ready .ev-viewport { transition: none; } }
 .ev-contact a { color: #111; text-decoration: underline; text-decoration-color: #E8BE4D; text-underline-offset: 4px; white-space: nowrap; }
 @media (max-width: 900px) {
   .culcha-events .ab-hero { height: 46vh; min-height: 320px; }
@@ -338,6 +377,13 @@
   .ev-tall .ev-flyer img { width: 76%; }
   .ev-stamp { font-size: clamp(13px, 4vw, 19px); }
   .ev-head { margin-top: 30px; padding-top: 50px; }
+  .ev-slide { grid-template-columns: minmax(0, 1fr); gap: 44px; padding: 30px 0; }
+  .ev-slide .ev-flyer { margin-bottom: 50px; max-width: 420px; }
+  .ev-slide .ev-flyer img { width: 86%; }
+  .ev-slide .ev-video { position: relative; top: auto; }
+  .ev-nav { gap: 10px; }
+  .ev-arrow { width: 42px; height: 42px; }
+  .ev-dot { padding: 9px 12px; font-size: 11px; letter-spacing: .1em; }
 }
 
 /* ===== Video page (/video, formerly the Vision page /oju) =====
