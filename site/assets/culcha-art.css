@@ -289,6 +289,29 @@
   .culcha-volunteer .ab-rows { padding-bottom: 60px; }
 }
 
+/* ===== Events page (/events): the Who We Are layout (.culcha-about / .ab-*). The hero is the upcoming event's flyer,
+ * blurred and darkened; each event is a row: its flyer on a stroke of paint, beside the title, details and contact. */
+.culcha-events .ab-hero { height: min(62vh, 620px); min-height: 400px; }
+.culcha-events .ab-hero-bg { filter: blur(22px) brightness(.55) saturate(1.2); transform: scale(1.2); }
+.culcha-events .ab-rows { padding-top: 40px; padding-bottom: 90px; }
+.ev-flyer img { width: 88%; margin: 0 auto; }
+.ev-row .culcha-paint i { --c: var(--art-red); --m: url(art/paint-stroke-2-mask.svg?v=f00849b873); }
+.ev-row h2 { margin-bottom: 30px; }
+.ev-row h2::after { background: linear-gradient(90deg, var(--art-red), var(--art-gold)); }
+.ab-text .ev-sub { margin: 0 0 20px; font: italic 400 clamp(22px, 2vw, 28px)/1.3 'playfair display', serif; color: #c99813; }
+.ev-facts { margin: 26px 0 24px; padding: 0; border-top: 1px solid rgba(201, 152, 19, .35); }
+.ev-facts > div { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 16px; padding: 12px 0; border-bottom: 1px solid rgba(201, 152, 19, .35); }
+.ev-facts dt { font: 700 13px/1.9 'playfair display', serif; letter-spacing: .22em; text-transform: uppercase; color: #c99813; }
+.ev-facts dd { margin: 0; font-size: 19px; line-height: 1.5; color: #111; }
+.ab-text .ev-contact { font-size: 17px; }
+.ev-contact a { color: #111; text-decoration: underline; text-decoration-color: #E8BE4D; text-underline-offset: 4px; white-space: nowrap; }
+@media (max-width: 900px) {
+  .culcha-events .ab-hero { height: 46vh; min-height: 320px; }
+  .culcha-events .ab-rows { padding-top: 10px; padding-bottom: 60px; }
+  .ev-facts > div { grid-template-columns: 96px minmax(0, 1fr); gap: 12px; }
+  .ev-facts dd { font-size: 17px; }
+}
+
 /* ===== Video page (/video, formerly the Vision page /oju) =====
  * Laid out like the Royally Speaking channel page: a full-width video hero, the channel's name beside its round logo,
  * the featured player with About / Channel Description / Details beside it, then the channel's videos in a row.

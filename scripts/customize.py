@@ -39,6 +39,7 @@ MENU = [
     (None, 'CULCHA', [
         ('about', 'Who We Are'),
         ('space', 'CULCHA Space'),
+        ('events', 'Events'),
         ('donate', 'Contribute'),
         ('volunteer', 'Volunteer'),
         ('forum', 'ACADEMY'),
@@ -387,6 +388,7 @@ PAGE_INSERT = {
     'video': [(':start', lambda page_dir: video_html(page_dir))],
     'about': [(':start', lambda page_dir: about_html(page_dir))],
     'donate': [(':start', lambda page_dir: give_html(page_dir))],
+    'events': [(':start', lambda page_dir: events_html(page_dir))],
     'ove': [('after:comp-l1gylxoo', lambda page_dir: artist_videos_html(page_dir))],     # after the music player
     'eznira': [('after:comp-lh9d1fv3', lambda page_dir: artist_videos_html(page_dir))],
 }
@@ -857,6 +859,62 @@ def give_html(page_dir):
         '</div></div></section>')
 
 
+# Events page (/events): no Wix original; made from the finished ACADEMY page (make_events) with its message taken
+# out, then built in the Who We Are style (.culcha-about / .ab-* in culcha-art.css, plus .ev-*). The hero is the
+# first upcoming event's flyer, blurred. Upcoming events: (key, flyer in scripts/assets, flyer alt text, kicker,
+# title, subtitle, lead, details [(label, value)], contact line).
+EVENTS_TITLE = 'Events'
+EVENTS_DESCRIPTION = 'Upcoming CULCHA events: music, art and culture.'
+EVENTS = [
+    ('rich-6ixx', 'event-rich-6ixx-vol2.jpg',
+     'Flyer: 6ixx Ent presents Rich 6ixx Vol. 2, Arises Edition. Travis &amp; 6ixx Boss official birthday celebration, '
+     'April 10th. Music by NYC top DJs. Doors open at 10 PM. Location to be announced.',
+     'Upcoming', 'Rich 6ixx Vol. 2', 'Arises Edition',
+     '6ixx Ent presents <strong>Travis &amp; 6ixx Boss</strong>’ official birthday celebration, with music by NYC’s top DJs.',
+     [('Date', 'Saturday, April 10, 2027'), ('Doors', '10 PM'), ('Music', 'NYC Top DJs'), ('Location', 'To be announced')],
+     'For more info call <a href="tel:+19294202746">929-420-2746</a> or <a href="tel:+16466064077">646-606-4077</a>'),
+]
+
+
+def events_html(page_dir):
+    base = '../' * len(page_dir.split('/')) if page_dir else ''
+    media = lambda n: f'{base}assets/media/{n}'
+    sizes = lambda n: Image.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'assets', n)).size
+    rows = ''
+    for i, (key, flyer, alt, kicker, title, sub, lead, details, contact) in enumerate(EVENTS):
+        w, h = sizes(flyer)
+        rows += (f'<article class="ab-row ev-row ev-{key}' + (' ab-flip' if i % 2 else '') + f'" aria-labelledby="ev-{key}">'
+                 f'<figure class="ab-photo ev-flyer"><div class="culcha-paint" aria-hidden="true"><i></i></div>'
+                 f'<img src="{media(flyer)}" alt="{alt}" width="{w}" height="{h}"' + (' loading="lazy"' if i else '') + '></figure>'
+                 f'<div class="ab-text"><p class="ab-num">{kicker}</p><h2 id="ev-{key}">{title}</h2>'
+                 f'<p class="ev-sub">{sub}</p><p>{lead}</p>'
+                 '<dl class="ev-facts">' + ''.join(f'<div><dt>{k}</dt><dd>{v}</dd></div>' for k, v in details) + '</dl>'
+                 f'<p class="ev-contact">{contact}</p></div></article>')
+    hero = EVENTS[0][1]
+    return (
+        '<section id="culcha-events" class="culcha-about culcha-events" aria-labelledby="culcha-events-title">'
+        f'<div class="ab-hero"><img class="ab-hero-bg" src="{media(hero)}" alt="" fetchpriority="high">'
+        f'<div class="ab-hero-text"><p class="ab-kicker">CULCHA</p><h1 id="culcha-events-title">{EVENTS_TITLE}</h1></div>'
+        '<span class="ab-edge" aria-hidden="true"></span></div>'
+        f'<div class="ab-rows">{rows}</div></section>')
+
+
+def make_events(forum_doc):
+    """The Events page has no Wix original: it is the (processed) ACADEMY page, with its title, addresses and
+    description changed and its "coming soon" message taken out; events_html fills it (PAGE_INSERT)."""
+    doc = forum_doc
+    for a, b in (('ACADEMY | CULCHA', f'{EVENTS_TITLE} | CULCHA'), ('https://culcha.org/forum/', 'https://culcha.org/events/')):
+        doc = doc.replace(a, b)
+    doc = re.sub(r'<section data-culcha-placeholder.*?</section>', '', doc, count=1, flags=re.S)
+    d = html.escape(EVENTS_DESCRIPTION)
+    doc = doc.replace('<meta property="og:title"', f'<meta name="description" content="{d}"><meta property="og:description" '
+                      f'content="{d}"><meta property="og:title"', 1)
+    img = f'https://culcha.org/assets/media/{EVENTS[0][1]}'
+    doc = re.sub(r'(<meta (?:property="og:image"|name="twitter:image") content=")[^"]*(")', lambda m: m.group(1) + img + m.group(2), doc)
+    doc = re.sub(r'<meta property="og:image:(width|height)" content="\d+">', lambda m: f'<meta property="og:image:{m.group(1)}" content="1254">', doc)
+    return doc
+
+
 # CULCHA Space, third section: the gathering (the group around the guitarist) beside the space's description, no
 # heading; the sound bowl as a small round accent. Replaces the Wix collage inside the section (the section itself
 # keeps its place and its gold-red swash, culcha-art.css). The collage's arch-framed SA-RA photo is now the Founder
@@ -975,7 +1033,7 @@ def element_text(doc, page_dir):
 
 
 # Pages that load the painted design elements (culcha-art.css).
-ART_PAGES = ('', 'art', 'space', 'video', 'about', 'festival', 'music', 'eznira', 'ove', 'asha', 'podcast', 'volunteer', 'donate')
+ART_PAGES = ('', 'art', 'space', 'video', 'about', 'festival', 'music', 'eznira', 'ove', 'asha', 'podcast', 'volunteer', 'donate', 'events')
 # Brush strokes paint themselves in (culcha-art.css/js). This runs first thing in <head> so the strokes start
 # unpainted instead of flashing; without culcha-art.js (or with reduced motion) they simply stay painted.
 # Every page: words and headlines fade in as they come into view (culcha-header.css/js). This runs first thing in
@@ -1242,7 +1300,7 @@ def set_images(doc, page_dir):
 
 # Pages whose titles fade in letter by letter and text word by word (and the video titles in the Video page's list) (culcha-header.js, styles in culcha-header.css);
 # every other page keeps the site-wide fade of whole headings and paragraphs. The page is marked on its <html> tag.
-LETTER_FADE_PAGES = ('art', 'music', 'video', 'podcast', 'about', 'festival')
+LETTER_FADE_PAGES = ('art', 'music', 'video', 'podcast', 'about', 'festival', 'events')
 
 
 def letter_fade(doc, page_dir):
@@ -1623,14 +1681,19 @@ def main():
             continue
         page_dir = os.path.relpath(root, SITE)
         page_dir = '' if page_dir == '.' else page_dir
-        if page_dir != 'asha':
+        if page_dir not in ('asha', 'events'):
             pages.append((os.path.join(root, 'index.html'), page_dir))
     pages.append((os.path.join(SITE, 'asha', 'index.html'), 'asha'))  # last: it is made from the finished Chris Ove page
+    pages.append((os.path.join(SITE, 'events', 'index.html'), 'events'))  # made from the finished ACADEMY page
     for path, page_dir in pages:
         if page_dir == 'asha':
             os.makedirs(os.path.dirname(path), exist_ok=True)
             orig = open(path, encoding='utf-8').read() if os.path.exists(path) else ''
             doc = make_asha(open(os.path.join(SITE, 'ove', 'index.html'), encoding='utf-8').read())
+        elif page_dir == 'events':
+            os.makedirs(os.path.dirname(path), exist_ok=True)
+            orig = open(path, encoding='utf-8').read() if os.path.exists(path) else ''
+            doc = make_events(open(os.path.join(SITE, 'forum', 'index.html'), encoding='utf-8').read())
         else:
             doc = orig = open(path, encoding='utf-8').read()
 
