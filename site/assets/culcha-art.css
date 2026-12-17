@@ -304,12 +304,22 @@
 .ev-facts dt { font: 700 13px/1.9 'playfair display', serif; letter-spacing: .22em; text-transform: uppercase; color: #c99813; }
 .ev-facts dd { margin: 0; font-size: 19px; line-height: 1.5; color: #111; }
 .ab-text .ev-contact { font-size: 17px; }
+.ev-tall .ev-flyer img { width: 68%; }
+/* Our Journey: the past events under their own heading */
+.ev-head { position: relative; margin: 50px 0 0; padding-top: 70px; text-align: center; border-top: 1px solid rgba(201, 152, 19, .3); }
+.ev-head h2 { margin-bottom: 20px; }
+.ev-head h2::after { background: linear-gradient(90deg, var(--art-purple), var(--art-gold)); }
+.ev-past .culcha-paint i { --c: var(--art-gold); --m: url(art/paint-stroke-3-mask.svg?v=a327628192); }
+.ev-past h2::after { background: linear-gradient(90deg, var(--art-gold), var(--art-purple)); }
 .ev-contact a { color: #111; text-decoration: underline; text-decoration-color: #E8BE4D; text-underline-offset: 4px; white-space: nowrap; }
 @media (max-width: 900px) {
   .culcha-events .ab-hero { height: 46vh; min-height: 320px; }
   .culcha-events .ab-rows { padding-top: 10px; padding-bottom: 60px; }
-  .ev-facts > div { grid-template-columns: 96px minmax(0, 1fr); gap: 12px; }
+  .ev-facts > div { grid-template-columns: 112px minmax(0, 1fr); gap: 10px; }
+  .ev-facts dt { letter-spacing: .16em; }
   .ev-facts dd { font-size: 17px; }
+  .ev-tall .ev-flyer img { width: 76%; }
+  .ev-head { margin-top: 30px; padding-top: 50px; }
 }
 
 /* ===== Video page (/video, formerly the Vision page /oju) =====

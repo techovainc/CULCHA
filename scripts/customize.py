@@ -861,8 +861,9 @@ def give_html(page_dir):
 
 # Events page (/events): no Wix original; made from the finished ACADEMY page (make_events) with its message taken
 # out, then built in the Who We Are style (.culcha-about / .ab-* in culcha-art.css, plus .ev-*). The hero is the
-# first upcoming event's flyer, blurred. Upcoming events: (key, flyer in scripts/assets, flyer alt text, kicker,
-# title, subtitle, lead, details [(label, value)], contact line).
+# first upcoming event's flyer, blurred. EVENTS are the upcoming ones, JOURNEY the past ones (newest first), shown
+# under an "Our Journey" heading: (key, flyer in scripts/assets, flyer alt text, kicker, title, subtitle, lead,
+# details [(label, value)], contact line or '').
 EVENTS_TITLE = 'Events'
 EVENTS_DESCRIPTION = 'Upcoming CULCHA events: music, art and culture.'
 EVENTS = [
@@ -874,22 +875,38 @@ EVENTS = [
      [('Date', 'Saturday, April 10, 2027'), ('Doors', '10 PM'), ('Music', 'NYC Top DJs'), ('Location', 'To be announced')],
      'For more info call <a href="tel:+19294202746">929-420-2746</a> or <a href="tel:+16466064077">646-606-4077</a>'),
 ]
+JOURNEY_TITLE = 'Our Journey'
+JOURNEY = [
+    ('all-black-affair', 'event-all-black-affair.jpg',
+     'Flyer: 6ixx Family Ent presents Sold Out Success, All Black Affair, Nov. 21st, at 178 Newport St. '
+     'Music by NYC top DJs. Admission $30 at the door.',
+     'November 21, 2026', 'All Black Affair', 'Sold Out Success',
+     '6ixx Family Ent’s All Black Affair: a sold-out night with music by NYC’s top DJs.',
+     [('Date', 'Saturday, November 21, 2026'), ('Location', '178 Newport St'), ('Music', 'NYC Top DJs'),
+      ('Admission', '$30 at the door')],
+     ''),
+]
 
 
 def events_html(page_dir):
     base = '../' * len(page_dir.split('/')) if page_dir else ''
     media = lambda n: f'{base}assets/media/{n}'
     sizes = lambda n: Image.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'assets', n)).size
-    rows = ''
-    for i, (key, flyer, alt, kicker, title, sub, lead, details, contact) in enumerate(EVENTS):
+    def row(i, ev, past):
+        key, flyer, alt, kicker, title, sub, lead, details, contact = ev
         w, h = sizes(flyer)
-        rows += (f'<article class="ab-row ev-row ev-{key}' + (' ab-flip' if i % 2 else '') + f'" aria-labelledby="ev-{key}">'
-                 f'<figure class="ab-photo ev-flyer"><div class="culcha-paint" aria-hidden="true"><i></i></div>'
-                 f'<img src="{media(flyer)}" alt="{alt}" width="{w}" height="{h}"' + (' loading="lazy"' if i else '') + '></figure>'
-                 f'<div class="ab-text"><p class="ab-num">{kicker}</p><h2 id="ev-{key}">{title}</h2>'
-                 f'<p class="ev-sub">{sub}</p><p>{lead}</p>'
-                 '<dl class="ev-facts">' + ''.join(f'<div><dt>{k}</dt><dd>{v}</dd></div>' for k, v in details) + '</dl>'
-                 f'<p class="ev-contact">{contact}</p></div></article>')
+        return (f'<article class="ab-row ev-row ev-{key}' + (' ev-past' if past else '') + (' ab-flip' if i % 2 else '')
+                + (' ev-tall' if h > w * 1.2 else '') + f'" aria-labelledby="ev-{key}">'
+                f'<figure class="ab-photo ev-flyer"><div class="culcha-paint" aria-hidden="true"><i></i></div>'
+                f'<img src="{media(flyer)}" alt="{alt}" width="{w}" height="{h}"' + (' loading="lazy"' if i or past else '') + '></figure>'
+                f'<div class="ab-text"><p class="ab-num">{kicker}</p><h2 id="ev-{key}">{title}</h2>'
+                f'<p class="ev-sub">{sub}</p><p>{lead}</p>'
+                '<dl class="ev-facts">' + ''.join(f'<div><dt>{k}</dt><dd>{v}</dd></div>' for k, v in details) + '</dl>'
+                + (f'<p class="ev-contact">{contact}</p>' if contact else '') + '</div></article>')
+    rows = ''.join(row(i, ev, False) for i, ev in enumerate(EVENTS))
+    if JOURNEY:
+        rows += (f'<div class="ev-head ab-text"><p class="ab-num">Past Events</p><h2 id="ev-journey">{JOURNEY_TITLE}</h2></div>'
+                 + ''.join(row(i + 1, ev, True) for i, ev in enumerate(JOURNEY)))
     hero = EVENTS[0][1]
     return (
         '<section id="culcha-events" class="culcha-about culcha-events" aria-labelledby="culcha-events-title">'
