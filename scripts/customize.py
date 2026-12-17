@@ -878,6 +878,7 @@ EVENTS = [
 # An event's video, shown under its details: key -> (file in scripts/assets/video, poster in scripts/assets, label).
 EVENT_VIDEOS = {
     'all-black-affair': ('event-all-black-affair.mp4', 'event-all-black-affair-poster.jpg', '4th Annual All Black Affair video'),
+    'mute': ('event-mute.mp4', 'event-mute-poster.jpg', 'Mute Black and Darkkk video'),
 }
 JOURNEY_TITLE = 'Our Journey'
 JOURNEY = [
@@ -889,7 +890,17 @@ JOURNEY = [
      [('Date', 'Saturday, November 21, 2026'), ('Location', '178 Newport St'), ('Music', 'NYC Top DJs'),
       ('Admission', '$30 at the door')],
      ''),
+    ('mute', 'event-mute.jpg',
+     'Flyer: 6ixxBoss presents Mute Black and Darkkk, Saturday Nov 22. Food and hookah will be on sale. Admission $20, '
+     'more at the door. Doors open 10 PM to 4 AM. Brooklyn, New York.',
+     'November 22, 2025', 'Mute Black and Darkkk', 'Sold Out Success',
+     '6ixxBoss presents Mute Black and Darkkk: a sold-out night in Brooklyn, with food and hookah.',
+     [('Date', 'Saturday, November 22, 2025'), ('Location', 'Brooklyn, New York'), ('Doors', '10 PM – 4 AM'),
+      ('Admission', '$20, more at the door')],
+     ''),
 ]
+# A rubber stamp over an event's flyer (its words; the subtitle says the same for screen readers): key -> lines.
+EVENT_STAMPS = {'mute': ('Sold Out', 'Success')}   # (big line, small line)
 
 
 def events_html(page_dir):
@@ -902,7 +913,9 @@ def events_html(page_dir):
         return (f'<article class="ab-row ev-row ev-{key}' + (' ev-past' if past else '') + (' ab-flip' if i % 2 else '')
                 + (' ev-tall' if h > w * 1.2 else '') + f'" aria-labelledby="ev-{key}">'
                 f'<figure class="ab-photo ev-flyer"><div class="culcha-paint" aria-hidden="true"><i></i></div>'
-                f'<img src="{media(flyer)}" alt="{alt}" width="{w}" height="{h}"' + (' loading="lazy"' if i or past else '') + '></figure>'
+                f'<img src="{media(flyer)}" alt="{alt}" width="{w}" height="{h}"' + (' loading="lazy"' if i or past else '') + '>'
+                + (f'<span class="ev-stamp" aria-hidden="true">{'<b>' + EVENT_STAMPS[key][0] + '</b>' + EVENT_STAMPS[key][1]}</span>'
+                   if key in EVENT_STAMPS else '') + '</figure>'
                 f'<div class="ab-text"><p class="ab-num">{kicker}</p><h2 id="ev-{key}">{title}</h2>'
                 f'<p class="ev-sub">{sub}</p><p>{lead}</p>'
                 '<dl class="ev-facts">' + ''.join(f'<div><dt>{k}</dt><dd>{v}</dd></div>' for k, v in details) + '</dl>'
