@@ -891,7 +891,8 @@ JOURNEY = [
       ('Admission', '$30 at the door')],
      ''),
     ('mute', 'event-mute.jpg',
-     'Flyer: 6ixxBoss presents Mute Black and Darkkk, Saturday Nov 22. Food and hookah will be on sale. Admission $20, '
+     'Flyer: 6ixxBoss presents Mute Black and Darkkk, a sold-out success, Saturday Nov 22. Food and hookah will be on sale. '
+     'Admission $20, '
      'more at the door. Doors open 10 PM to 4 AM. Brooklyn, New York.',
      'November 22, 2025', 'Mute Black and Darkkk', 'Sold Out Success',
      '6ixxBoss presents Mute Black and Darkkk: a sold-out night in Brooklyn, with food and hookah.',
@@ -899,8 +900,6 @@ JOURNEY = [
       ('Admission', '$20, more at the door')],
      ''),
 ]
-# A rubber stamp over an event's flyer (its words; the subtitle says the same for screen readers): key -> lines.
-EVENT_STAMPS = {'mute': ('Sold Out', 'Success')}   # (big line, small line)
 
 
 def events_html(page_dir):
@@ -914,8 +913,7 @@ def events_html(page_dir):
                 + (' ev-tall' if h > w * 1.2 else '') + f'" aria-labelledby="ev-{key}">'
                 f'<figure class="ab-photo ev-flyer"><div class="culcha-paint" aria-hidden="true"><i></i></div>'
                 f'<img src="{media(flyer)}" alt="{alt}" width="{w}" height="{h}"' + (' loading="lazy"' if i or past else '') + '>'
-                + (f'<span class="ev-stamp" aria-hidden="true">{'<b>' + EVENT_STAMPS[key][0] + '</b>' + EVENT_STAMPS[key][1]}</span>'
-                   if key in EVENT_STAMPS else '') + '</figure>'
+                + '</figure>'
                 f'<div class="ab-text"><p class="ab-num">{kicker}</p><h2 id="ev-{key}">{title}</h2>'
                 f'<p class="ev-sub">{sub}</p><p>{lead}</p>'
                 '<dl class="ev-facts">' + ''.join(f'<div><dt>{k}</dt><dd>{v}</dd></div>' for k, v in details) + '</dl>'
@@ -941,8 +939,7 @@ def events_html(page_dir):
                 '<div class="ev-slide-main">'
                 f'<figure class="ab-photo ev-flyer"><div class="culcha-paint" aria-hidden="true"><i></i></div>'
                 f'<img src="{media(flyer)}" alt="{alt}" width="{w}" height="{h}" loading="lazy">'
-                + (f'<span class="ev-stamp" aria-hidden="true"><b>{EVENT_STAMPS[key][0]}</b>{EVENT_STAMPS[key][1]}</span>'
-                   if key in EVENT_STAMPS else '') + '</figure>'
+                + '</figure>'
                 f'<div class="ab-text"><p class="ab-num">{kicker}</p><h2 id="ev-{key}">{title}</h2>'
                 f'<p class="ev-sub">{sub}</p><p>{lead}</p>'
                 '<dl class="ev-facts">' + ''.join(f'<div><dt>{k}</dt><dd>{v}</dd></div>' for k, v in details) + '</dl>'

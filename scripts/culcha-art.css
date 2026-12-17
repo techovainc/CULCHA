@@ -315,18 +315,6 @@
   box-shadow: 0 0 0 3px #E8BE4D, 0 24px 44px -20px rgba(0, 0, 0, .55);
 }
 .ev-video video { border-radius: 10px; }
-/* a red rubber stamp pressed over the flyer at an angle: double border, worn ink (stamp-wear mask) */
-.ev-stamp {
-  position: absolute; z-index: 2; left: 58%; top: 57%; transform: translate(-50%, -50%) rotate(-12deg);
-  display: flex; flex-direction: column; align-items: center; gap: .1em;
-  padding: .3em .55em .34em; border: .12em solid currentColor; border-radius: .18em; outline: .05em solid currentColor; outline-offset: .12em;
-  font: 700 clamp(18px, 1.75vw, 25px)/1 wfont_03c09f_8d2c0bd37bbe487c8e850c4c90b0af44, wf_8d2c0bd37bbe487c8e850c4c9, orig_cinzel_decorative_bold, serif;
-  letter-spacing: .32em; text-indent: .32em; text-transform: uppercase; white-space: nowrap; color: #E8141B;
-  background: rgba(0, 0, 0, .28); -webkit-text-stroke: .03em currentColor; pointer-events: none;
-  -webkit-mask: url(art/stamp-wear.svg) center / 160px 160px; mask: url(art/stamp-wear.svg) center / 160px 160px;
-  filter: drop-shadow(0 0 1px rgba(0, 0, 0, .5)) drop-shadow(0 3px 8px rgba(0, 0, 0, .45));
-}
-.ev-stamp b { font-size: 2em; letter-spacing: .04em; text-indent: .04em; line-height: 1; }
 .ev-past h2::after { background: linear-gradient(90deg, var(--art-gold), var(--art-purple)); }
 /* Our Journey slideshow: a slide per past event, its flyer with its own details under it and its video beside them.
  * culcha-header.js adds .is-ready (without JavaScript the slides simply stack). */
@@ -375,7 +363,6 @@
   .ev-facts dt { letter-spacing: .16em; }
   .ev-facts dd { font-size: 17px; }
   .ev-tall .ev-flyer img { width: 76%; }
-  .ev-stamp { font-size: clamp(13px, 4vw, 19px); }
   .ev-head { margin-top: 30px; padding-top: 50px; }
   .ev-slide { grid-template-columns: minmax(0, 1fr); gap: 44px; padding: 30px 0; }
   .ev-slide .ev-flyer { margin-bottom: 50px; max-width: 420px; }
