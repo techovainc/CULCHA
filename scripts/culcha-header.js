@@ -14,7 +14,8 @@
 })();
 
 /* Artist music player (EZNIRA and Chris Ove pages): one <audio> for the album; the track list picks the track, the bar plays,
- * skips and seeks; the cover shows the playing track's art and its lyrics open under the list. */
+ * skips and seeks; the cover shows the playing track's art, the words being sung scroll under it in time with the song
+ * (synced lyrics), and its full lyrics open under the list. */
 (function () {
   [].forEach.call(document.querySelectorAll('[data-culcha-player]'), function (pl) {
     var audio = pl.querySelector('audio'), tracks = [].slice.call(pl.querySelectorAll('.cp-track'));
@@ -22,6 +23,29 @@
     var play = pl.querySelector('.cp-play'), seek = pl.querySelector('.cp-seek'), cover = pl.querySelector('.cp-cover');
     var cur = pl.querySelector('.cp-cur'), dur = pl.querySelector('.cp-dur'), title = pl.querySelector('.cp-now-title');
     var i = 0, dragging = false;
+    // synced lyrics under the cover: the line being sung in the middle, the one before and after it faint
+    var sync = pl.querySelector('.cp-sync'), syncIn = sync.querySelector('.cp-sync-in'), lines = [], times = [], on = -1;
+    function setSync(n) {
+      var data = [];
+      try { data = JSON.parse(lyr[n] && lyr[n].getAttribute('data-sync') || '[]'); } catch (err) {}
+      times = data.map(function (l) { return l[0]; });
+      syncIn.innerHTML = '';
+      lines = data.map(function (l) { var p = document.createElement('cp-l'); p.textContent = l[1]; syncIn.appendChild(p); return p; });
+      on = -1; sync.hidden = !lines.length; syncIn.style.transform = '';
+    }
+    function showLine() {
+      if (!lines.length) return;
+      var t = audio.currentTime + 0.12, k = -1;
+      while (k + 1 < times.length && times[k + 1] <= t) k++;
+      if (k === on) return;
+      if (on >= 0 && lines[on]) lines[on].classList.remove('is-on');
+      on = k;
+      var ref = lines[Math.max(k, 0)];
+      if (k >= 0) ref.classList.add('is-on');
+      syncIn.style.transform = 'translateY(' + (sync.clientHeight / 2 - ref.offsetTop - ref.offsetHeight / 2) + 'px)';
+    }
+    var raf = 0;
+    function tick() { showLine(); raf = audio.paused ? 0 : requestAnimationFrame(tick); }
     var fmt = function (s) { s = Math.max(0, Math.floor(s || 0)); return Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); };
     function load(n, go) {
       i = (n + tracks.length) % tracks.length;
@@ -36,6 +60,7 @@
       var text = lyr[i] ? lyr[i].innerHTML.trim() : '';
       lyrBox.hidden = !text;
       lyrBox.querySelector('pre').innerHTML = text;
+      setSync(i); showLine();
       if (go) audio.play();
     }
     // nothing loads until the first play: the album cover shows, track 1 is selected
@@ -51,6 +76,7 @@
     });
     audio.addEventListener('play', function () {
       pl.classList.add('is-playing'); play.setAttribute('aria-label', 'Pause');
+      if (!raf) raf = requestAnimationFrame(tick);
       [].forEach.call(document.querySelectorAll('audio, video'), function (m) { if (m !== audio) m.pause(); });
     });
     audio.addEventListener('pause', function () { pl.classList.remove('is-playing'); play.setAttribute('aria-label', 'Play'); });
@@ -71,6 +97,7 @@
       if (!audio.getAttribute('src')) load(i, false);
       var set = function () { audio.currentTime = seek.value / 1000 * audio.duration; };
       if (audio.duration) set(); else audio.addEventListener('loadedmetadata', set, { once: true });
+      audio.addEventListener('seeked', showLine, { once: true });
     });
   });
 })();

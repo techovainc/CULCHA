@@ -311,12 +311,15 @@ def player_html(page_dir):
         rows.append(f'<li><button type="button" class="cp-track" data-src="{a(t["audio"])}" data-cover="{a(t["cover"])}"{cur}>'
                     f'<span class="cp-n"><b>{i + 1}</b><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i></span>'
                     f'<span class="cp-t">{e(t["title"])}{bonus}</span><span class="cp-d">{mmss(t["duration"])}</span></button></li>')
-        lyrics.append(f'<template class="cp-lyr">{e(t["lyrics"])}</template>')
+        # synced lyrics (the line on show under the cover, culcha-header.js): [[start in seconds, line], ...]
+        sync = json.dumps(t.get('synced') or [], ensure_ascii=False, separators=(',', ':'))
+        lyrics.append(f'<template class="cp-lyr" data-sync="{e(sync)}">{e(t["lyrics"])}</template>')
     first = d['tracks'][0]
     return (
         f'<div class="culcha-player" data-culcha-player data-artist="{page_dir}">'
-        f'<div class="cp-art"><span class="cp-disc" aria-hidden="true"><span class="cp-disc-label"></span></span>'
+        f'<div class="cp-left"><div class="cp-art"><span class="cp-disc" aria-hidden="true"><span class="cp-disc-label"></span></span>'
         f'<img class="cp-cover" src="{a(d["cover"])}" data-album="{a(d["cover"])}" alt="{e(d["album"])} cover" loading="lazy"></div>'
+        '<div class="cp-sync" aria-hidden="true" hidden><div class="cp-sync-in"></div></div></div>'
         f'<div class="cp-main">'
         f'<p class="cp-kicker">{e(d["details"].replace(" from " + d["artist"], ""))}</p>'
         f'<h2 class="cp-title">{e(d["album"])}</h2>'

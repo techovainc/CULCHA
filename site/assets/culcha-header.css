@@ -194,7 +194,23 @@ footer [id$="_r_comp-l1gy3uxk"] > div[id*="_r_comp-"]:not([id^="bgLayers_"]) { d
   .culcha-player { grid-template-columns: 1fr; }
   .cp-art { width: min(500px, 70%); margin: 0 auto; }
 }
+@media (max-width: 1000px) { .cp-sync { margin-top: 22px; font-size: 17px; } }
 .cp-art { position: relative; aspect-ratio: 1; }
+/* synced lyrics under the cover (each line a <cp-l>, not a <p>, so the page's fade-in rules leave them alone): three lines tall, the line being sung in the middle, larger and dark (gold on Chris
+ * Ove's black), the ones around it faint; the column glides up as the song goes on */
+.cp-left { min-width: 0; }
+.cp-sync {
+  position: relative; height: 7.2em; margin-top: 30px; overflow: hidden; text-align: center;
+  font: italic 400 clamp(17px, 1.5vw, 21px)/1.4 'playfair display', serif;
+  -webkit-mask: linear-gradient(transparent, #000 28%, #000 72%, transparent); mask: linear-gradient(transparent, #000 28%, #000 72%, transparent);
+}
+.cp-sync[hidden] { display: none; }
+.cp-sync-in { transition: transform .5s cubic-bezier(.3, .7, .3, 1); will-change: transform; }
+.cp-sync cp-l { display: block; margin: 0; padding: .2em 4%; color: rgba(20, 20, 20, .38); transition: color .35s ease, transform .35s ease; transform: scale(.92); }
+.cp-sync cp-l.is-on { color: #141414; font-weight: 700; transform: none; }
+.culcha-player[data-artist="ove"] .cp-sync cp-l { color: rgba(201, 152, 19, .42); }
+.culcha-player[data-artist="ove"] .cp-sync cp-l.is-on { color: #E8BE4D; text-shadow: 0 0 14px rgba(232, 190, 77, .35); }
+@media (prefers-reduced-motion: reduce) { .cp-sync-in, .cp-sync cp-l { transition: none; } }
 .cp-cover { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; object-fit: cover; border-radius: 3px;
   box-shadow: 0 22px 40px -14px rgba(0, 0, 0, .5); }
 .cp-disc { position: absolute; inset: 3%; border-radius: 50%; transition: transform 1s cubic-bezier(.3, .7, .25, 1);
