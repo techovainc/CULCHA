@@ -868,9 +868,9 @@ EVENTS_TITLE = 'Events'
 EVENTS_DESCRIPTION = 'Upcoming CULCHA events: music, art and cultural affairs'
 EVENTS = [
     ('rich-6ixx', 'event-rich-6ixx-vol2.jpg',
-     'Flyer: 6ixx Ent presents Rich 6ixx Vol. 2, Arises Edition. Travis &amp; 6ixx Boss official birthday celebration, '
+     'Flyer: 6ixx Ent presents Rich 6ixx Vol. 2, Aries Edition. Travis &amp; 6ixx Boss’ official birthday celebration, '
      'April 10th. Music by NYC top DJs. Doors open at 10 PM. Location to be announced.',
-     'Upcoming', 'Rich 6ixx Vol. 2', 'Arises Edition',
+     'Upcoming', 'Rich 6ixx Vol. 2', 'Aries Edition',
      '6ixx Ent presents <strong>Travis &amp; 6ixx Boss</strong>’ official birthday celebration, with music by NYC’s top DJs.',
      [('Date', 'Saturday, April 10, 2027'), ('Doors', '10 PM'), ('Music', 'NYC Top DJs'), ('Location', 'To be announced')],
      'For more info call <a href="tel:+19294202746">929-420-2746</a> or <a href="tel:+16466064077">646-606-4077</a>'),
@@ -883,7 +883,7 @@ EVENT_VIDEOS = {
 JOURNEY_TITLE = 'Our Journey'
 JOURNEY = [
     ('all-black-affair', 'event-all-black-affair.jpg',
-     'Flyer: 6ixx Family Ent presents Sold Out Success, the 4th Annual All Black Affair, Nov. 21st, at 178 Newport St. '
+     'Flyer: 6ixx Family Ent presents the 4th Annual All Black Affair, a sold-out success, Nov. 21st, at 178 Newport St. '
      'Music by NYC top DJs. Admission $30 at the door.',
      'November 21, 2026', '4th Annual All Black Affair', 'Sold Out Success',
      '6ixx Family Ent’s 4th Annual All Black Affair: a sold-out night with music by NYC’s top DJs.',
