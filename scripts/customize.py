@@ -865,7 +865,7 @@ def give_html(page_dir):
 # under an "Our Journey" heading: (key, flyer in scripts/assets, flyer alt text, kicker, title, subtitle, lead,
 # details [(label, value)], contact line or '').
 EVENTS_TITLE = 'Events'
-EVENTS_DESCRIPTION = 'Upcoming CULCHA events: music, art and culture.'
+EVENTS_DESCRIPTION = 'Upcoming CULCHA events: music, art and cultural affairs'
 EVENTS = [
     ('rich-6ixx', 'event-rich-6ixx-vol2.jpg',
      'Flyer: 6ixx Ent presents Rich 6ixx Vol. 2, Arises Edition. Travis &amp; 6ixx Boss official birthday celebration, '
@@ -972,6 +972,26 @@ def events_html(page_dir):
         f'<div class="ab-rows">{rows}</div></section>')
 
 
+# Every page's title (the browser tab and search results; also og:title and twitter:title for shared links) ends with
+# " | CULCHA Foundation": the page's own name, then the site's. og:site_name says the same.
+SEO_SITE = 'CULCHA Foundation'
+
+
+def seo_title(doc, name=None):
+    """Give the page's <title>, og:title and twitter:title the form "<name> | CULCHA Foundation" (name: the page's own
+    name, by default its current title without any " | CULCHA" / " | Culcha Foundation" ending)."""
+    m = re.search(r'<title>(.*?)</title>', doc, re.S)
+    if not m:
+        return doc
+    if name is None:
+        name = re.sub(r'\s*\|\s*culcha(?:\s+foundation)?\s*$', '', html.unescape(m.group(1)).strip(), flags=re.I)
+    full = f'{name} | {SEO_SITE}'
+    doc = doc[:m.start()] + f'<title>{html.escape(full, quote=False)}</title>' + doc[m.end():]
+    doc = re.sub(r'(<meta (?:property="og:title"|name="twitter:title") content=")[^"]*(")',
+                 lambda x: x.group(1) + html.escape(full) + x.group(2), doc)
+    return re.sub(r'(<meta property="og:site_name" content=")[^"]*(")', lambda x: x.group(1) + SEO_SITE + x.group(2), doc)
+
+
 def make_events(forum_doc):
     """The Events page has no Wix original: it is the (processed) ACADEMY page, with its title, addresses and
     description changed and its "coming soon" message taken out; events_html fills it (PAGE_INSERT)."""
@@ -981,7 +1001,7 @@ def make_events(forum_doc):
     doc = re.sub(r'<section data-culcha-placeholder.*?</section>', '', doc, count=1, flags=re.S)
     d = html.escape(EVENTS_DESCRIPTION)
     doc = doc.replace('<meta property="og:title"', f'<meta name="description" content="{d}"><meta property="og:description" '
-                      f'content="{d}"><meta property="og:title"', 1)
+                      f'content="{d}"><meta name="twitter:description" content="{d}"><meta property="og:title"', 1)
     img = f'https://culcha.org/assets/media/{EVENTS[0][1]}'
     doc = re.sub(r'(<meta (?:property="og:image"|name="twitter:image") content=")[^"]*(")', lambda m: m.group(1) + img + m.group(2), doc)
     doc = re.sub(r'<meta property="og:image:(width|height)" content="\d+">', lambda m: f'<meta property="og:image:{m.group(1)}" content="1254">', doc)
@@ -1663,10 +1683,8 @@ def make_asha(ove_doc):
     hero, no social links yet, and "Stay Tuned.." for her bio and music (PLAYER_SOON, bios.json). The rest
     (hero photo, bio, player card, paint) is filled in by the normal page steps for 'asha'."""
     doc = ove_doc
-    for a, b in (('<title>Chris OVE</title>', '<title>ASHA</title>'),
-                 ('content="Chris OVE"', 'content="ASHA"'),
-                 ('https://culcha.org/ove/', 'https://culcha.org/asha/')):
-        doc = doc.replace(a, b)
+    doc = seo_title(doc, 'ASHA')   # (the Chris Ove page's title, with the site name: see seo_title)
+    doc = doc.replace('https://culcha.org/ove/', 'https://culcha.org/asha/')
     doc = re.sub(r'(<meta property="og:image" content=")[^"]*(")', r'\1https://culcha.org/assets/media/asha-hero.jpg\2', doc)
     doc = re.sub(r'<meta property="og:image:(width|height)" content="\d+">',
                  lambda m: f'<meta property="og:image:{m.group(1)}" content="{1920 if m.group(1) == "width" else 1120}">', doc)
@@ -1787,6 +1805,7 @@ def main():
         for a, b in PAGE_TEXT.get(page_dir, []):
             doc = doc.replace(a, b)
         doc = element_text(doc, page_dir)
+        doc = seo_title(doc)
         doc = unlink(doc)
         if '<header' in doc and 'culcha-header.css' not in doc:
             css = os.path.relpath(os.path.join('assets', 'culcha-header.css'), page_dir or '.')
