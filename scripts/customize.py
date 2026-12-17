@@ -507,7 +507,7 @@ def showroom_html(page_dir):
                 f'<figure class="sr-nd-card"><img src="{m(k, True)}" alt="{e(nname)}, {e(lab[4:])}: a figure posed '
                 f'on a sky-blue ground" loading="lazy"><figcaption>{lab[:3]}&nbsp; {lab[4:]}</figcaption></figure>'
                 for k, lab in nphotos)
-            # then the Wellness Massage video (ARTIST_VIDEOS['art'], the artist pages' player), with its own ids and
+            # then the Body Wellness video (ARTIST_VIDEOS['art'], the artist pages' player), with its own ids and
             # as a div, so PAGE_REMOVE's culcha-avids and the page build's </section> search leave it alone
             video = (artist_videos_html(page_dir).replace('<section id="culcha-avids"', '<div id="sr-video"', 1)
                      .replace('culcha-avids-title', 'sr-video-title'))
@@ -607,7 +607,7 @@ ARTIST_VIDEOS = {
         ('EZNIRA - IYE', 'yt:0kNRiD8VA6g', '03:04', 'video-iye.jpg'),
     ],
     # Art page: after the Virtual Showroom (from the Wix video channel; a single video, so no row under it)
-    'art': [('Wellness Massage', 'video-wellness-massage.mp4', '01:03', 'video-wellness-massage.jpg')],   # in the S.E.X portal
+    'art': [('Body Wellness', 'video-wellness-massage.mp4', '01:03', 'video-wellness-massage.jpg')],   # in the S.E.X portal
 }
 
 
