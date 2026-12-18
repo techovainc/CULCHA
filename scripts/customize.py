@@ -685,7 +685,7 @@ ABOUT_ROWS = [
         'meals for the children in the community and at the local orphanage.',
         'Rather than shying away from or stigmatizing integral practices of my <em>culcha</em>*, I embrace and enrich them.'],
      'about-founder.jpg', 'SA-RA in white robes, a white head wrap and a beaded necklace, standing on a sunlit road',  # square crop, shown round
-     ('sa-ra', 'Read More')),
+     None),   # (its Read More button to the SA-RA page was taken off)
     ('mission', 'Mission', [
         "Inspired to create a culture of giving within the community, CULCHA Foundation's mission is to harness the power "
         'of creativity as a catalyst for positive social change. By dedicating just 1% of business to philanthropic causes, '
