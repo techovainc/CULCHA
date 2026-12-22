@@ -42,9 +42,9 @@ MENU = [
         ('events', 'Events'),
         ('donate', 'Contribute'),
         ('volunteer', 'Volunteer'),
-        ('academy', 'ACADEMY'),
     ]),
     ('festival', 'FESTIVAL', None),
+    ('academy', 'ACADEMY', None),
 ]
 
 # Pages served at a new address: Wix folder -> our folder. The script renames the folder and rewrites links;
@@ -120,6 +120,7 @@ PAGE_REMOVE = {
         'comp-l4ih0vn7': 'sound bowl + singer photos above MUSIC (the singer is now the MUSIC background)',
         'comp-l1gyl2fq3': 'arrow under "Shaping CULCHA" (the dot ornament sits there now, see culcha-art.css)',
         'comp-ldip2x7n': 'the big logo over the guitar photo (the medallion shows on the loading screen instead, see LOADER_*)',
+        'comp-ldhif2d7': 'the VIDEO section (its camera gear photo is now the Photo & Video photo on the ACADEMY page)',
     },
     'art': {
         'comp-lxq3c1cv': 'gold "A" badge at the top left of the hero',
@@ -1072,7 +1073,8 @@ ACADEMY_TRACKS = [
      ]),
     ('photo-video', 'lens', 'Photo &amp; Video', 'Photographers · Videographers · Filmmakers',
      'How to see, light, shoot, edit and deliver, and how to run the business behind the lens.',
-     'about-vision.jpg', 'Smiling woman being filmed outdoors, a camera in the foreground', [
+     # the camera gear photo from the homepage's old VIDEO section
+     'academy-gear.jpg', 'Camera gear laid out on concrete: cameras, lenses, a slider, a clapperboard, microphones and cables', [
          ('Camera Fundamentals', [
              'Learn the exposure triangle: aperture (depth of field), shutter speed (motion) and ISO (sensitivity). '
              'Shoot in manual until it is second nature.',
