@@ -42,14 +42,14 @@ MENU = [
         ('events', 'Events'),
         ('donate', 'Contribute'),
         ('volunteer', 'Volunteer'),
-        ('forum', 'ACADEMY'),
+        ('academy', 'ACADEMY'),
     ]),
     ('festival', 'FESTIVAL', None),
 ]
 
 # Pages served at a new address: Wix folder -> our folder. The script renames the folder and rewrites links;
 # nginx.conf redirects the old address.
-PAGE_MOVES = {'oju': 'video', 'weare': 'about', 'asetan': 'art'}
+PAGE_MOVES = {'oju': 'video', 'weare': 'about', 'asetan': 'art', 'forum': 'academy'}
 
 # Footer on every page: logo, then these columns left to right (stacked on phones), then the copyright.
 # Each column: (heading, link target or None, lines). A link target is a page folder plus optional #anchor,
@@ -78,7 +78,7 @@ FOOTER = [
 
 SITE_URL = 'https://culcha.org'
 # Pages that are Wix's "403 Forbidden" page on the live site -> label for the placeholder.
-PLACEHOLDERS = {'forum': 'ACADEMY'}
+PLACEHOLDERS = {'academy': 'ACADEMY'}
 PLACEHOLDER_TEMPLATE = 'space'  # page whose header, menu and footer the placeholder reuses
 PLACEHOLDER_TEXT = 'This page is coming soon. Please check back later.'
 FAVICON_SOURCE = 'culcha-medallion'  # start of the logo image's file name in assets/media
@@ -392,6 +392,7 @@ PAGE_INSERT = {
     'about': [(':start', lambda page_dir: about_html(page_dir))],
     'donate': [(':start', lambda page_dir: give_html(page_dir))],
     'events': [(':start', lambda page_dir: events_html(page_dir))],
+    'academy': [(':start', lambda page_dir: academy_html(page_dir))],
     'ove': [('after:comp-l1gylxoo', lambda page_dir: artist_videos_html(page_dir))],     # after the music player
     'eznira': [('after:comp-lh9d1fv3', lambda page_dir: artist_videos_html(page_dir))],
 }
@@ -972,6 +973,278 @@ def events_html(page_dir):
         f'<div class="ab-rows">{rows}</div></section>')
 
 
+# M.A.C.A, the Music Art Culture Academy (/academy, menu ACADEMY): once Wix's members-only page (/forum, a "403
+# Forbidden" page, turned into a placeholder by make_placeholder); make_academy takes the placeholder's message out and
+# academy_html fills it in the Who We Are style (.culcha-about / .ab-* in culcha-art.css, plus .ac-*): a guide for
+# musicians, visual artists and photographers / videographers, then real funding programs (each checked on its official
+# site; no deadlines or amounts, which change every cycle) and grant-writing tips.
+ACADEMY_TITLE = 'M.A.C.A'
+ACADEMY_NAME = 'Music Art Culture Academy'
+ACADEMY_DESCRIPTION = ('M.A.C.A, the Music Art Culture Academy: in-depth guides for musicians, visual artists, '
+                       'photographers and videographers, plus funding and grant opportunities.')
+ACADEMY_HERO = ('space-gathering.jpg', 'Seen from above, a musician in white plays an acoustic guitar for friends in a bright studio')
+ACADEMY_MAIL = 'mailto:Info@Culcha.org?subject=M.A.C.A'
+ACADEMY_INTRO = ('<strong>M.A.C.A</strong>, the <strong>Music Art Culture Academy</strong>, is where musicians, painters, '
+                 'graphic artists, photographers and videographers come to go deeper: in-depth guides to the craft '
+                 '<em>and</em> the business of your art, and real funding and grant opportunities to help you make the work.')
+# Tracks: (anchor, css key, heading, who it is for, intro, photo, photo alt, [(module heading, [points])]).
+ACADEMY_TRACKS = [
+    ('musicians', 'music', 'Musicians', 'Songwriters · Producers · Performers · DJs',
+     'A career in music runs on two engines: the craft and the business. These guides cover both, from the first demo '
+     'to getting paid every time your music is played.',
+     'music-performer-650.jpg', 'A singer in a red and black head wrap raises her fist on stage, microphone in hand', [
+         ('Songwriting &amp; Composition', [
+             'Write often and finish songs, even imperfect ones: finishing is a skill of its own.',
+             'Study the songs you love. Map their structure (verse, pre-chorus, chorus, bridge), chords, melody and rhyme.',
+             'Build each hook around one clear idea; the title usually lives in the chorus.',
+             'Co-write to widen your range and your circle, and agree on the splits in writing, on a split sheet, before '
+             'the session ends.']),
+         ('Production &amp; Recording', [
+             'Learn one DAW deeply (Ableton Live, FL Studio, Logic Pro or Pro Tools) rather than several on the surface.',
+             'Treat your room before you buy gear: acoustic panels and good headphones beat an expensive microphone in a bad room.',
+             'Record with headroom, peaks around −10 to −6 dBFS, so nothing clips.',
+             'Compare your mix with professional tracks in your genre, at the same loudness, on several speakers.',
+             'Mixing and mastering are crafts of their own: when a release matters, work with an engineer.']),
+         ('Performance &amp; Live Shows', [
+             'Rehearse the full set, transitions included, until you can play it without thinking.',
+             'Shape the set like a story: open strong, move the energy in the middle, close with your best-known song.',
+             'Send the venue a stage plot and an input list before the show.',
+             'DJs: sort your library by key, BPM and energy, and read the room before you play your plan.']),
+         ('Rights, Royalties &amp; Registration', [
+             'Every release holds two copyrights: the composition (the song) and the sound recording (the master).',
+             'Join a performing rights organization (ASCAP, BMI or SESAC) as a writer and register every song: they '
+             'collect your public performance royalties.',
+             'Register with The MLC for U.S. streaming mechanical royalties, and with SoundExchange for the digital '
+             'performance royalties your recordings earn.',
+             'Give every recording an ISRC (your distributor can issue them) and keep writers, splits and credits the same everywhere.']),
+         ('Release &amp; Promotion', [
+             'A distributor puts your music on the streaming services: compare fees and terms before you choose one.',
+             'Plan each release four to six weeks ahead: artwork, credits, short video clips, and a pitch to editorial '
+             'playlists through Spotify for Artists at least a week before release day.',
+             'Build your own list: fans on your email or text list can be reached without an algorithm.',
+             'Keep an electronic press kit (EPK) ready: a short bio, good photos, your best songs and videos, press and contact.']),
+         ('Protect Your Work &amp; Career', [
+             'Read every contract before you sign it, and have a music lawyer review anything long-term: management, '
+             'label or publishing deals.',
+             'Keep session files, stems and lyric drafts dated and backed up in two places.',
+             'Register your important songs with the U.S. Copyright Office for the strongest legal protection.',
+             'Your hearing is your career: wear musicians’ earplugs at loud shows and rehearsals.']),
+     ]),
+    ('visual-artists', 'visual', 'Visual Artists', 'Painters · Illustrators · Graphic Artists',
+     'The fundamentals that make the work stronger, and the professional habits that get it seen, sold and protected.',
+     'about-fan-paint.jpg', 'Open cans of yellow and pink paint splattered with colour, seen from above', [
+         ('Fundamentals &amp; Practice', [
+             'Draw from life every week: people, objects, places. Observation sharpens every other skill.',
+             'Study value, light to dark, before colour: a strong picture still reads in black and white.',
+             'Keep a sketchbook for ideas, studies and failures; it becomes the record of your growth.',
+             'Copy works by artists you admire to learn their decisions, then make your own.']),
+         ('Painting: Materials &amp; Technique', [
+             'Learn your medium’s rules: oils dry slowly and are layered “fat over lean”, acrylics dry fast, and '
+             'watercolour works from light to dark.',
+             'Buy a few colours of artist-grade paint rather than many of student grade: a limited palette teaches mixing.',
+             'Prime and prepare your surfaces properly so the work lasts.',
+             'Ventilate your studio, and handle solvents and pigments safely.']),
+         ('Graphic Design &amp; Digital Art', [
+             'Master the basics: typography, grids, hierarchy, contrast and colour.',
+             'Know your files: vector for logos, type and anything that scales; raster for photos and painting. CMYK for '
+             'print, RGB for screens, and 300 dpi at the final size for print.',
+             'Work in the industry tools (Adobe Illustrator, Photoshop, InDesign) or free ones such as Inkscape, Krita and GIMP.',
+             'Before you sketch, ask the client who the audience is, where the design will live and what it must do.']),
+         ('Portfolio &amp; Presentation', [
+             'Show 10 to 20 of your strongest, most consistent pieces, and edit hard.',
+             'Photograph work straight on, in even, diffused light, colour-corrected and cropped clean.',
+             'Write your artist statement in plain language: what you make, how, and why.',
+             'Keep a CV of exhibitions, commissions, awards and press, and update it after every show.']),
+         ('Selling, Pricing &amp; Commissions', [
+             'Price consistently, for example by size plus materials, and keep your online prices in line with your gallery’s.',
+             'Put every commission in writing: scope, rounds of changes, a deposit (often half up front), the deadline '
+             'and how the work may be used.',
+             'Galleries usually take a commission, often around half of the sale: read the consignment agreement for '
+             'pricing, insurance and when you get paid.',
+             'Prints reach more buyers: edition them honestly and number them.']),
+         ('Copyright &amp; Licensing', [
+             'In the U.S. you own the copyright in your work from the moment it is created; selling a painting does not '
+             'sell its copyright.',
+             'License each use (a book cover, a brand, merchandise) for a fee, a term and a territory, in writing.',
+             'Register key works with the U.S. Copyright Office: in the U.S. you need registration to sue, and timely '
+             'registration to claim statutory damages.',
+             'Post web-sized images online, and keep your originals and dated process files.']),
+     ]),
+    ('photo-video', 'lens', 'Photo &amp; Video', 'Photographers · Videographers · Filmmakers',
+     'How to see, light, shoot, edit and deliver, and how to run the business behind the lens.',
+     'about-vision.jpg', 'Smiling woman being filmed outdoors, a camera in the foreground', [
+         ('Camera Fundamentals', [
+             'Learn the exposure triangle: aperture (depth of field), shutter speed (motion) and ISO (sensitivity). '
+             'Shoot in manual until it is second nature.',
+             'Shoot photos in RAW for the most room when editing.',
+             'For video, set the shutter to about double the frame rate (1/50 at 24 or 25 fps) for natural motion blur.',
+             'Know your lenses: wide for context, standard for honesty, telephoto for portraits and compression.']),
+         ('Light &amp; Composition', [
+             'Light is the subject: study its direction, its quality (hard or soft) and its colour.',
+             'The golden hour gives warm, soft light; on harsh days, find open shade.',
+             'Start with three-point lighting (key, fill and back light), then learn when to break it.',
+             'Compose with thirds, leading lines and frames, and decide what to leave out.']),
+         ('Sound for Video', [
+             'Audiences forgive a soft image before bad sound: put a dedicated microphone (lavalier or shotgun) close to the speaker.',
+             'Monitor on headphones, and record 30 seconds of room tone at every location.',
+             'Set levels so dialogue peaks around −12 dBFS, with room for loud moments.']),
+         ('Editing &amp; Post-production', [
+             'Organize before you edit, and back up every card before you format it: three copies, on two kinds of '
+             'storage, one of them off-site.',
+             'Photo: Lightroom or Capture One. Video: DaVinci Resolve (free version), Premiere Pro or Final Cut Pro.',
+             'Cut for story and rhythm first, then colour, then the sound mix.',
+             'Calibrate your monitor, and correct colour before you grade it.']),
+         ('Storytelling &amp; Documentary', [
+             'Know your story in one sentence before you shoot.',
+             'Capture establishing shots, details, reactions and B-roll: the edit needs choices.',
+             'Earn trust: explain your project to the people in it and get their informed consent.',
+             'For music videos and short films, plan with a shot list and storyboard, and schedule around the light.']),
+         ('Business, Releases &amp; Rights', [
+             'Get signed model releases (and property releases where needed) when work is used commercially.',
+             'Contracts should cover deliverables, deadlines, revisions, usage, a kill fee and payment terms.',
+             'You own the copyright in your images unless you sign it away: license their use rather than selling it outright.',
+             'Check permit rules before filming in public: in New York City, permits come from the Mayor’s Office of Media '
+             'and Entertainment. Flying a drone for work in the U.S. needs an FAA Part 107 certificate.']),
+     ]),
+]
+# Funding programs: (group heading, [(name, what it funds and who for, official page)]).
+ACADEMY_FUNDING_NOTE = ('Each link goes to the program’s official site. Deadlines, amounts and eligibility change every '
+                        'cycle, so always read the current guidelines before you apply. CULCHA Foundation is not '
+                        'affiliated with these organizations.')
+ACADEMY_COMPASSION = ('CULCHA Compassion',
+                      'Our own giving initiative. As we receive, we share: each year, individuals commencing projects that '
+                      'are impactful to the community and transcend the human experience of others receive a grant from '
+                      'donations or proceeds raised by CULCHA Foundation for that fiscal year.')
+ACADEMY_FUNDING = [
+    ('For Musicians', [
+        ('New Music USA', 'The Creator Fund gives project grants to individual music creators across the U.S., for new '
+         'and existing work and collaborations.', 'https://newmusicusa.org/'),
+        ('BMI Foundation', 'Yearly songwriting and composition awards and scholarships, such as the John Lennon Award for '
+         'young songwriters.', 'https://bmifoundation.org/programs'),
+        ('The ASCAP Foundation', 'Scholarships, awards and workshops for songwriters and composers.',
+         'https://www.ascapfoundation.org/programs-and-grants'),
+        ('Jazz Road (South Arts)', 'Touring and creative residency grants for U.S.-based jazz musicians, from emerging to '
+         'established.', 'https://www.southarts.org/programs/jazz-road'),
+        ('MusiCares', 'Help for people who work in music: basic living costs, health care, mental health, addiction '
+         'recovery and disaster relief.', 'https://musicares.org/get-help/'),
+    ]),
+    ('For Visual Artists', [
+        ('Pollock-Krasner Foundation', 'Grants for painters, sculptors, printmakers and artists who work on paper, based '
+         'on artistic merit and financial need. Applications are open all year.', 'https://pkf.org/how-to-apply/'),
+        ('Adolph &amp; Esther Gottlieb Foundation', 'Individual Support Grants for painters, sculptors and printmakers '
+         'with a long career in mature work, and Emergency Grants after a fire, flood or medical emergency.',
+         'https://www.gottliebfoundation.org/'),
+        ('Foundation for Contemporary Arts', 'Emergency Grants: urgent, last-minute funding for a project with an '
+         'imminent opportunity, for visual and performing artists and poets.',
+         'https://www.foundationforcontemporaryarts.org/grants/emergency-grants'),
+        ('Creative Capital', 'Unrestricted awards for artists in the visual and performing arts, film, literature and '
+         'technology, through an open call.', 'https://creative-capital.org/'),
+    ]),
+    ('For Photographers &amp; Filmmakers', [
+        ('Sundance Institute Documentary Fund', 'Grants for feature-length documentaries, including hybrid, animated and '
+         'experimental work.', 'https://www.sundance.org/documentary-fund/'),
+        ('Firelight Media Documentary Lab', 'A fellowship with a project grant and mentorship for U.S. filmmakers of '
+         'color directing a first or second feature documentary.', 'https://www.firelightmedia.tv/programs/documentary-lab'),
+        ('Catapult Film Fund', 'Early-stage research and development grants for documentary films, with editorial '
+         'feedback and mentorship.', 'https://www.catapultfilmfund.org/'),
+        ('Magnum Foundation', 'Grants and fellowships for documentary photographers working on social justice and human '
+         'rights.', 'https://www.magnumfoundation.org/programs'),
+        ('En Foco', 'A yearly fellowship for photographers and lens-based artists of color, with a group show and a '
+         'feature in its journal, Nueva Luz.', 'https://enfoco.org/artist-fellowship/'),
+    ]),
+    ('In New York', [
+        ('New York Foundation for the Arts', 'Artist Fellowships for New York State artists across many disciplines, '
+         'and a national directory of grants and opportunities.', 'https://www.nyfa.org/'),
+        ('Rauschenberg Medical Emergency Grants', 'One-time help with recent, unexpected medical, dental and mental health '
+         'emergencies for artists in financial need, run by NYFA.', 'https://nyfa.org/awards-grants/rauschenberg-emergency-grants/'),
+        ('Brooklyn Arts Council', 'The Brooklyn Arts Fund supports Brooklyn-based artists and organizations making arts '
+         'projects for the public.', 'https://brooklynartscouncil.org/what-we-do/grants/brooklyn-arts-fund'),
+    ]),
+]
+ACADEMY_TIPS = [
+    ('Read the guidelines twice', 'Apply only where you clearly fit what the funder supports.'),
+    ('Start early', 'Gather work samples, a budget and your bio weeks before the deadline.'),
+    ('Lead with the project', 'Say what it is, why now, who it serves and what success looks like.'),
+    ('Budget honestly', 'Make the numbers match your story, and include a fee for yourself.'),
+    ('Show your best work', 'Choose strong, recent samples, clearly labelled.'),
+    ('Get a fresh reader', 'If someone outside your field understands your draft, a panel will too.'),
+    ('Find a fiscal sponsor', 'Many funders give only to nonprofits; a fiscal sponsor lets individual artists apply through one.'),
+    ('Keep going', 'Track deadlines, save your answers to reuse, and if you are turned down, ask for feedback and apply again.'),
+]
+ACADEMY_CLOSE = ('Grow With Us',
+                 'M.A.C.A is growing. Questions about your craft, a grant application or creating with CULCHA? '
+                 'Write to us at <a href="mailto:Info@Culcha.org?subject=M.A.C.A">Info@Culcha.org</a>.')
+
+
+def academy_html(page_dir):
+    base = '../' * len(page_dir.split('/')) if page_dir else ''
+    media = lambda n: f'{base}assets/media/{n}'
+    sizes = lambda n: Image.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'assets', n)).size
+    jump = ''.join(f'<a href="#{a}">{h}</a>' for a, _, h, *_ in ACADEMY_TRACKS) + '<a href="#funding">Funding &amp; Grants</a>'
+    tracks = ''
+    for i, (anchor, key, head, who, intro, photo, alt, mods) in enumerate(ACADEMY_TRACKS):
+        w, h = sizes(photo)
+        guide = ''.join(f'<div class="ac-mod"><h3>{mh}</h3><ul>' + ''.join(f'<li>{p}</li>' for p in pts) + '</ul></div>'
+                        for mh, pts in mods)
+        tracks += (f'<div class="ac-track ac-{key}" id="{anchor}">'
+                   f'<article class="ab-row' + (' ab-flip' if i % 2 else '') + f'" aria-labelledby="ac-{key}">'
+                   f'<figure class="ab-photo"><div class="culcha-paint" aria-hidden="true"><i></i></div>'
+                   f'<img src="{media(photo)}" alt="{html.escape(alt)}" width="{w}" height="{h}" loading="lazy"></figure>'
+                   f'<div class="ab-text"><p class="ab-num">{i + 1:02d}</p><h2 id="ac-{key}">{head}</h2>'
+                   f'<p class="ac-who">{who}</p><p>{intro}</p></div></article>'
+                   f'<div class="ac-guide">{guide}</div></div>')
+    groups = ''
+    for gh, items in ACADEMY_FUNDING:
+        cards = ''.join(f'<div class="ac-card"><h4>{n}</h4><p>{t}</p>'
+                        f'<a href="{u}" target="_blank" rel="noopener">Official site<span class="ac-visually-hidden">: '
+                        f'{n}</span></a></div>' for n, t, u in items)
+        groups += f'<h3 class="ac-group">{gh}</h3><div class="ac-fund">{cards}</div>'
+    ch, ctext = ACADEMY_COMPASSION
+    tips = ''.join(f'<li><h4>{t}</h4><p>{p}</p></li>' for t, p in ACADEMY_TIPS)
+    hero, halt = ACADEMY_HERO
+    n = len(ACADEMY_TRACKS) + 1
+    clh, cltext = ACADEMY_CLOSE
+    return (
+        '<section id="culcha-academy" class="culcha-about culcha-academy" aria-labelledby="culcha-academy-title">'
+        f'<div class="ab-hero"><img class="ab-hero-bg" src="{media(hero)}" alt="{html.escape(halt)}" fetchpriority="high">'
+        f'<div class="ab-hero-text"><p class="ab-kicker">{ACADEMY_NAME}</p><h1 id="culcha-academy-title">{ACADEMY_TITLE}</h1></div>'
+        '<span class="ab-edge" aria-hidden="true"></span></div>'
+        '<div class="ab-intro"><div class="culcha-paint" aria-hidden="true"><i></i><i></i><i></i></div>'
+        f'<img class="ab-mark" src="{base}{FOOTER_LOGO}" alt="" width="200" height="200">'
+        f'<p class="ab-kicker2">Learn the Craft · Fund the Work</p><p class="ab-lead">{ACADEMY_INTRO}</p>'
+        f'<nav class="ac-jump" aria-label="On this page">{jump}</nav></div>'
+        f'<div class="ab-rows">{tracks}'
+        '<div class="ac-funding" id="funding">'
+        f'<div class="ac-head ab-text"><p class="ab-num">{n:02d}</p><h2 id="ac-funding">Funding &amp; Grants</h2>'
+        f'<p>{ACADEMY_FUNDING_NOTE}</p></div>'
+        f'<div class="ac-feature"><p class="ac-feature-kicker">From CULCHA Foundation</p><h3>{ch}</h3><p>{ctext}</p>'
+        f'<a class="ab-btn" href="{page_href(page_dir, "donate")}">About CULCHA Compassion</a>'
+        f'<a class="ab-btn ac-btn2" href="{ACADEMY_MAIL}">Ask Us</a></div>'
+        f'{groups}'
+        '<h3 class="ac-group">Grant-Writing Tips</h3>'
+        f'<ol class="ac-tips">{tips}</ol></div></div>'
+        '<div class="ab-intro ac-close"><div class="culcha-paint" aria-hidden="true"><i></i><i></i><i></i></div>'
+        f'<div class="ab-text"><h2 id="ac-close">{clh}</h2><p>{cltext}</p></div>'
+        f'<a class="ab-btn" href="{ACADEMY_MAIL}">Email M.A.C.A</a></div>'
+        '</section>')
+
+
+def make_academy(doc):
+    """The ACADEMY page (M.A.C.A): the placeholder made from Wix's 403 page, with its "coming soon" message taken out and
+    its own name, description and share image; academy_html fills it (PAGE_INSERT)."""
+    doc = re.sub(r'<section data-culcha-placeholder.*?</section>', '', doc, count=1, flags=re.S)
+    doc = re.sub(r'<meta (?:name|property)="(?:description|og:description|twitter:description)"[^>]*>', '', doc)
+    d = html.escape(ACADEMY_DESCRIPTION)
+    doc = doc.replace('<meta property="og:title"', f'<meta name="description" content="{d}"><meta property="og:description" '
+                      f'content="{d}"><meta name="twitter:description" content="{d}"><meta property="og:title"', 1)
+    img = f'https://culcha.org/assets/media/{ACADEMY_HERO[0]}'
+    doc = re.sub(r'(<meta (?:property="og:image"|name="twitter:image") content=")[^"]*(")', lambda m: m.group(1) + img + m.group(2), doc)
+    w, h = Image.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'assets', ACADEMY_HERO[0])).size
+    doc = re.sub(r'<meta property="og:image:(width|height)" content="\d+">',
+                 lambda m: f'<meta property="og:image:{m.group(1)}" content="{w if m.group(1) == "width" else h}">', doc)
+    return seo_title(doc, ACADEMY_TITLE)
+
+
 # Every page's title (the browser tab and search results; also og:title and twitter:title for shared links) ends with
 # " | CULCHA Foundation": the page's own name, then the site's. og:site_name says the same.
 SEO_SITE = 'CULCHA Foundation'
@@ -992,12 +1265,12 @@ def seo_title(doc, name=None):
     return re.sub(r'(<meta property="og:site_name" content=")[^"]*(")', lambda x: x.group(1) + SEO_SITE + x.group(2), doc)
 
 
-def make_events(forum_doc):
+def make_events(academy_doc):
     """The Events page has no Wix original: it is the (processed) ACADEMY page, with its title, addresses and
-    description changed and its "coming soon" message taken out; events_html fills it (PAGE_INSERT)."""
-    doc = forum_doc
-    for a, b in (('ACADEMY | CULCHA', f'{EVENTS_TITLE} | CULCHA'), ('https://culcha.org/forum/', 'https://culcha.org/events/')):
-        doc = doc.replace(a, b)
+    description changed and its own content taken out; events_html fills it (PAGE_INSERT)."""
+    doc = seo_title(academy_doc, EVENTS_TITLE).replace('https://culcha.org/academy/', 'https://culcha.org/events/')
+    doc = re.sub(r'<section id="culcha-academy".*?</section>', '', doc, count=1, flags=re.S)
+    doc = re.sub(r'<meta (?:name|property)="(?:description|og:description|twitter:description)"[^>]*>', '', doc)
     doc = re.sub(r'<section data-culcha-placeholder.*?</section>', '', doc, count=1, flags=re.S)
     d = html.escape(EVENTS_DESCRIPTION)
     doc = doc.replace('<meta property="og:title"', f'<meta name="description" content="{d}"><meta property="og:description" '
@@ -1126,7 +1399,7 @@ def element_text(doc, page_dir):
 
 
 # Pages that load the painted design elements (culcha-art.css).
-ART_PAGES = ('', 'art', 'space', 'video', 'about', 'festival', 'music', 'eznira', 'ove', 'asha', 'podcast', 'volunteer', 'donate', 'events')
+ART_PAGES = ('', 'art', 'space', 'video', 'about', 'festival', 'music', 'eznira', 'ove', 'asha', 'podcast', 'volunteer', 'donate', 'events', 'academy')
 # Brush strokes paint themselves in (culcha-art.css/js). This runs first thing in <head> so the strokes start
 # unpainted instead of flashing; without culcha-art.js (or with reduced motion) they simply stay painted.
 # Every page: words and headlines fade in as they come into view (culcha-header.css/js). This runs first thing in
@@ -1393,7 +1666,7 @@ def set_images(doc, page_dir):
 
 # Pages whose titles fade in letter by letter and text word by word (and the video titles in the Video page's list) (culcha-header.js, styles in culcha-header.css);
 # every other page keeps the site-wide fade of whole headings and paragraphs. The page is marked on its <html> tag.
-LETTER_FADE_PAGES = ('art', 'music', 'video', 'podcast', 'about', 'festival', 'events')
+LETTER_FADE_PAGES = ('art', 'music', 'video', 'podcast', 'about', 'festival', 'events', 'academy')
 
 
 def letter_fade(doc, page_dir):
@@ -1784,11 +2057,13 @@ def main():
         elif page_dir == 'events':
             os.makedirs(os.path.dirname(path), exist_ok=True)
             orig = open(path, encoding='utf-8').read() if os.path.exists(path) else ''
-            doc = make_events(open(os.path.join(SITE, 'forum', 'index.html'), encoding='utf-8').read())
+            doc = make_events(open(os.path.join(SITE, 'academy', 'index.html'), encoding='utf-8').read())
         else:
             doc = orig = open(path, encoding='utf-8').read()
 
         doc = make_placeholder(doc, page_dir)
+        if page_dir == 'academy':
+            doc = make_academy(doc)
         doc = set_hero(doc, page_dir)
         doc = set_images(doc, page_dir)
         doc = remove_elements(doc)
