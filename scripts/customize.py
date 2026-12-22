@@ -70,7 +70,7 @@ FOOTER_SOCIAL = [
 ]
 FOOTER = [
     ('STAY CONNECTED', None, 'social'),
-    ('CONTACT', None, [('Info@Culcha.org', 'mailto:Tribe@Culcha.org?subject=Hail Tribe!')]),
+    ('CONTACT', None, [('Info@Culcha.org', 'mailto:Info@Culcha.org?subject=Hail Tribe!')]),
     ('DONATE', 'donate', [('Contribute', 'donate')]),
     ('HEADQUARTERS', None, [('16192 Coastal HWY', None), ('Lewes, DE', None)]),
     ('PRESS', 'festival#comp-lszmcmng', [('In the news', 'festival#comp-lszmcmng')]),
@@ -1924,6 +1924,8 @@ def clean_page(doc, page_dir):
     # Page links point at folders, without "index.html": "../music/index.html" -> "../music/".
     doc = re.sub(r'(href=")((?:\.\./|[\w-]+/)*)index\.html(?=["#?])',
                  lambda m: m.group(1) + (m.group(2) or './'), doc)
+    # Wix's links labelled Info@Culcha.org mailed Tribe@Culcha.org: Info@Culcha.org is the right address.
+    doc = doc.replace('mailto:Tribe@Culcha.org', 'mailto:Info@Culcha.org')
     # Links to pages' old addresses -> their new ones (PAGE_MOVES).
     for old, new in PAGE_MOVES.items():
         doc = re.sub(r'(href="(?:\.\./)*)' + old + '/', r'\g<1>' + new + '/', doc)
