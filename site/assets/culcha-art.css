@@ -411,6 +411,20 @@
 .ac-mod ul { margin: 0; padding: 0 0 0 1.15em; }
 .ac-mod li { margin: 0 0 11px; font-size: 16.5px; line-height: 1.6; color: #262626; overflow-wrap: break-word; }
 .ac-mod li::marker { color: var(--ac-c, #c99813); }
+.ac-culture { --ac-c: var(--art-gold); }
+.ac-culture .culcha-paint i { --c: var(--art-gold); --m: url(art/paint-stroke-2-mask.svg?v=f00849b873); }
+.ac-culture h2::after { background: linear-gradient(90deg, var(--art-gold), var(--art-purple)); }
+/* a short essay between a track's photo row and its guide (Cultural Ambassadors: what cultural capital is) */
+.ac-essay {
+  position: relative; max-width: 900px; margin: 0 auto 50px; padding: clamp(30px, 4vw, 52px) clamp(24px, 4vw, 56px);
+  border-left: 4px solid var(--ac-c, #E8BE4D); border-radius: 0 12px 12px 0;
+  background: linear-gradient(135deg, rgba(242, 168, 20, .09), rgba(143, 31, 208, .05));
+}
+.ac-essay .ab-text h2 { display: inline-block; margin: 0 0 36px; font-size: clamp(26px, 2.6vw, 38px); }
+.ac-essay > p { margin: 0 0 18px; font: 400 clamp(18px, 1.5vw, 21px)/1.75 'playfair display', serif; color: #1f1f1f; }
+.ac-essay > p:last-child { margin-bottom: 0; }
+.ac-essay strong { color: #000; }
+.ac-essay em { color: #c99813; }
 /* funding */
 .ac-funding { padding: 70px 0 40px; border-top: 1px solid rgba(201, 152, 19, .3); }
 .ac-head { max-width: 820px; margin: 0 auto 50px; text-align: center; }

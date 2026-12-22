@@ -982,11 +982,12 @@ def events_html(page_dir):
 ACADEMY_TITLE = 'M.A.C.A'
 ACADEMY_NAME = 'Music Art Culture Academy'
 ACADEMY_DESCRIPTION = ('M.A.C.A, the Music Art Culture Academy: in-depth guides for musicians, visual artists, '
-                       'photographers and videographers, plus funding and grant opportunities.')
+                       'photographers, videographers and cultural ambassadors, plus funding and grant opportunities.')
 ACADEMY_HERO = ('space-gathering.jpg', 'Seen from above, a musician in white plays an acoustic guitar for friends in a bright studio')
 ACADEMY_MAIL = 'mailto:Info@Culcha.org?subject=M.A.C.A'
 ACADEMY_INTRO = ('<strong>M.A.C.A</strong>, the <strong>Music Art Culture Academy</strong>, is where musicians, painters, '
-                 'graphic artists, photographers and videographers come to go deeper: in-depth guides to the craft '
+                 'graphic artists, photographers, videographers and cultural ambassadors come to go deeper: '
+                 'in-depth guides to the craft '
                  '<em>and</em> the business of your art, and real funding and grant opportunities to help you make the work.')
 # Tracks: (anchor, css key, heading, who it is for, intro, photo, photo alt, [(module heading, [points])]).
 ACADEMY_TRACKS = [
@@ -1108,7 +1109,54 @@ ACADEMY_TRACKS = [
              'Check permit rules before filming in public: in New York City, permits come from the Mayor’s Office of Media '
              'and Entertainment. Flying a drone for work in the U.S. needs an FAA Part 107 certificate.']),
      ]),
+    ('cultural-ambassadors', 'culture', 'Cultural Ambassadors', 'Culture Bearers · Artists · Community Leaders',
+     'A cultural ambassador carries a culture’s knowledge, art and values across communities and borders. Cultural '
+     'capital explains why that work matters, and how it opens doors.',
+     'about-fan-beads.jpg', 'Hands tying strands of black and gold waist beads above a patterned white wrap', [
+         ('Embodied Cultural Capital', [
+             'Lasting habits of mind and body: knowledge, skills, language, manners and taste.',
+             'It is gained over time, through upbringing, practice and education, and cannot be handed to someone else.',
+             'For an ambassador it is your mother tongue, your traditions, your craft and the way you carry them.']),
+         ('Objectified Cultural Capital', [
+             'Cultural goods: artworks, instruments, textiles, books, recordings and sacred objects.',
+             'They can be owned, given or sold, but understanding their meaning takes embodied capital.',
+             'Care for, document and credit the objects of your culture: they hold its stories.']),
+         ('Institutionalized Cultural Capital', [
+             'Recognition from institutions: degrees, certifications, awards and fellowships.',
+             'Credentials turn knowledge into standing that others can see and trust.',
+             'Seek the residencies, honors and programs listed under Funding &amp; Grants below.']),
+         ('Being a Cultural Ambassador', [
+             'Know your tradition deeply: its history, its meanings and its elders.',
+             'Ask permission before sharing sacred or community-held knowledge, and credit the people and places it comes from.',
+             'Tell the story behind the work: context turns art into understanding.',
+             'Listen as much as you share: exchange runs both ways.']),
+         ('Building Your Cultural Capital', [
+             'Keep learning: languages, history, craft and the arts of other cultures.',
+             'Document your practice with recordings, photos and writing, and keep an archive.',
+             'Build relationships with mentors, institutions and peers across communities.',
+             'Turn recognition into opportunity: list your honors, residencies and press in your bio and CV.']),
+         ('Cultural Exchange &amp; Travel', [
+             'Plan international work early: visas, work permits and taxes take time.',
+             'Partner with a host organization abroad; many exchange grants ask for one.',
+             'Instruments or artworks made with protected materials (some ivory, tortoiseshell or rosewood) may need '
+             'CITES permits to cross borders.',
+             'An ATA Carnet lets you take professional equipment abroad temporarily without paying import duties.']),
+     ]),
 ]
+# A short essay under a track's photo row: css key -> (heading, paragraphs).
+ACADEMY_ESSAYS = {
+    'culture': ('What Is Cultural Capital?', [
+        '<strong>Cultural capital</strong> refers to the social assets of an individual, such as education, knowledge, '
+        'style of speech, aesthetic preferences and credentials, that can promote social mobility within a stratified '
+        'society. It functions as a relational resource within systems of exchange and social recognition, encompassing '
+        'both material and symbolic goods that are considered valuable in a given social context. It has contributed to '
+        'the accumulation of social status and power, and plays a central role in processes of social evaluation and '
+        'legitimacy.',
+        'Pierre Bourdieu and Jean-Claude Passeron introduced the concept in the 1970s to explain persistent inequalities '
+        'in educational achievement. Bourdieu later elaborated the theory in <em>The Forms of Capital</em>, distinguishing '
+        'three forms: <strong>embodied</strong>, <strong>objectified</strong> and <strong>institutionalized</strong> '
+        'cultural capital.']),
+}
 # Funding programs: (group heading, [(name, what it funds and who for, official page)]).
 ACADEMY_FUNDING_NOTE = ('Each link goes to the program’s official site. Deadlines, amounts and eligibility change every '
                         'cycle, so always read the current guidelines before you apply. CULCHA Foundation is not '
@@ -1154,6 +1202,23 @@ ACADEMY_FUNDING = [
         ('En Foco', 'A yearly fellowship for photographers and lens-based artists of color, with a group show and a '
          'feature in its journal, Nueva Luz.', 'https://enfoco.org/artist-fellowship/'),
     ]),
+    ('For Cultural Ambassadors', [
+        ('USArtists International', 'Grants for U.S. performing artists and ensembles invited to international festivals '
+         'and arts marketplaces abroad, run by Mid Atlantic Arts with the National Endowment for the Arts.',
+         'https://www.midatlanticarts.org/'),
+        ('Fulbright U.S. Student Program', 'Grants to study, research or create abroad for a year, open to projects in '
+         'the creative and performing arts.', 'https://us.fulbrightonline.org/'),
+        ('Trust for Mutual Understanding', 'Grants to American nonprofits for direct exchange with artists abroad, '
+         'mainly in the visual and performing arts.', 'https://tmuny.org/'),
+        ('First Peoples Fund', 'The Cultural Capital Fellowship supports Native artists and culture bearers who pass on '
+         'ancestral knowledge and cultural practices in their communities.', 'https://www.firstpeoplesfund.org/fellowships'),
+        ('NEA National Heritage Fellowships', 'The nation’s highest honor in the folk and traditional arts, for master '
+         'artists; anyone may nominate.', 'https://www.arts.gov/honors/heritage'),
+        ('New York Folklore', 'Helps New York State folk and traditional artists find state funding, including '
+         'apprenticeship grants that pass a tradition from master to learner.', 'https://nyfolklore.org/'),
+        ('On the Move', 'A free guide to funding for artists traveling to and from the United States.',
+         'https://on-the-move.org/resources/funding/mobility-funding-guide-united-states-america'),
+    ]),
     ('In New York', [
         ('New York Foundation for the Arts', 'Artist Fellowships for New York State artists across many disciplines, '
          'and a national directory of grants and opportunities.', 'https://www.nyfa.org/'),
@@ -1178,6 +1243,14 @@ ACADEMY_CLOSE = ('Grow With Us',
                  'Write to us at <a href="mailto:Info@Culcha.org?subject=M.A.C.A">Info@Culcha.org</a>.')
 
 
+def essay_html(key):
+    if key not in ACADEMY_ESSAYS:
+        return ''
+    eh, paras = ACADEMY_ESSAYS[key]
+    return (f'<div class="ac-essay"><div class="ab-text"><h2 id="ac-{key}-essay">{eh}</h2></div>'
+            + ''.join(f'<p>{p}</p>' for p in paras) + '</div>')
+
+
 def academy_html(page_dir):
     base = '../' * len(page_dir.split('/')) if page_dir else ''
     media = lambda n: f'{base}assets/media/{n}'
@@ -1194,6 +1267,7 @@ def academy_html(page_dir):
                    f'<img src="{media(photo)}" alt="{html.escape(alt)}" width="{w}" height="{h}" loading="lazy"></figure>'
                    f'<div class="ab-text"><p class="ab-num">{i + 1:02d}</p><h2 id="ac-{key}">{head}</h2>'
                    f'<p class="ac-who">{who}</p><p>{intro}</p></div></article>'
+                   + essay_html(key) +
                    f'<div class="ac-guide">{guide}</div></div>')
     groups = ''
     for gh, items in ACADEMY_FUNDING:
