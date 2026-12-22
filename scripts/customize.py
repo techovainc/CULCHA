@@ -1110,8 +1110,8 @@ ACADEMY_TRACKS = [
              'and Entertainment. Flying a drone for work in the U.S. needs an FAA Part 107 certificate.']),
      ]),
     ('cultural-ambassadors', 'culture', 'Cultural Ambassadors', 'Culture Bearers · Artists · Community Leaders',
-     'A cultural ambassador carries a culture’s knowledge, art and values across communities and borders. Cultural '
-     'capital explains why that work matters, and how it opens doors.',
+     'Cultural ambassadors help people of one culture understand another, person to person. Here is what the role '
+     'asks, where it is practiced, and why cultural capital makes the work matter.',
      'about-fan-beads.jpg', 'Hands tying strands of black and gold waist beads above a patterned white wrap', [
          ('Embodied Cultural Capital', [
              'Lasting habits of mind and body: knowledge, skills, language, manners and taste.',
@@ -1143,19 +1143,45 @@ ACADEMY_TRACKS = [
              'An ATA Carnet lets you take professional equipment abroad temporarily without paying import duties.']),
      ]),
 ]
-# A short essay under a track's photo row: css key -> (heading, paragraphs).
+# Short essays under a track's photo row, in order: css key -> [(heading, paragraphs, tiles)]. Tiles (optional) are
+# (heading, line) pairs shown as a grid under the paragraphs.
 ACADEMY_ESSAYS = {
-    'culture': ('What Is Cultural Capital?', [
-        '<strong>Cultural capital</strong> refers to the social assets of an individual, such as education, knowledge, '
-        'style of speech, aesthetic preferences and credentials, that can promote social mobility within a stratified '
-        'society. It functions as a relational resource within systems of exchange and social recognition, encompassing '
-        'both material and symbolic goods that are considered valuable in a given social context. It has contributed to '
-        'the accumulation of social status and power, and plays a central role in processes of social evaluation and '
-        'legitimacy.',
-        'Pierre Bourdieu and Jean-Claude Passeron introduced the concept in the 1970s to explain persistent inequalities '
-        'in educational achievement. Bourdieu later elaborated the theory in <em>The Forms of Capital</em>, distinguishing '
-        'three forms: <strong>embodied</strong>, <strong>objectified</strong> and <strong>institutionalized</strong> '
-        'cultural capital.']),
+    'culture': [
+        ('The Role of a Cultural Ambassador', [
+            'A <strong>cultural ambassador</strong> is a person, or a group, trusted to help the people of one culture '
+            'understand another. Ambassadors stand for the ideas, values and traditions of their culture and bring out its '
+            'finer details through personal encounters and organized activities, building respect between peoples.',
+            'This is not the work of a political diplomat. There are no treaties or state negotiations: the work is person '
+            'to person, built on relationships, conversation and shared experience.',
+            'Much of the role is translation in the widest sense: making social ideas, history and a sense of beauty clear '
+            'to people who did not grow up with them. By showing a true and human picture of their society, ambassadors '
+            'break down stereotypes and assumptions, bring the unfamiliar within reach, and open a conversation grounded '
+            'in what all people have in common.'], None),
+        ('Where Cultural Ambassadors Operate', [
+            'Wherever cultures meet, there is room for an ambassador: on a festival stage abroad or at a neighborhood '
+            'block party.'], [
+            ('Stages &amp; Festivals', 'Performances, exhibitions and festivals, at home and abroad, where the art speaks first.'),
+            ('Exchange Programs', 'Residencies, fellowships, tours and study abroad that place artists inside another community.'),
+            ('Embassies &amp; Cultural Institutes', 'Governments and national cultural institutes host artists and events '
+             'to share their culture abroad.'),
+            ('Schools &amp; Universities', 'Workshops, talks and classroom visits that bring living culture to students.'),
+            ('Museums &amp; Cultural Centers', 'As guides, curators, teaching artists and keepers of collections.'),
+            ('Diaspora Communities', 'Keeping traditions alive far from home, and sharing them with new neighbors.'),
+            ('Online', 'Social media, podcasts and video carry a culture to audiences everywhere.'),
+            ('Everyday Life', 'Travel, food, fashion and language: every encounter is a chance to represent.'),
+        ]),
+        ('What Is Cultural Capital?', [
+            '<strong>Cultural capital</strong> refers to the social assets of an individual, such as education, knowledge, '
+            'style of speech, aesthetic preferences and credentials, that can promote social mobility within a stratified '
+            'society. It functions as a relational resource within systems of exchange and social recognition, encompassing '
+            'both material and symbolic goods that are considered valuable in a given social context. It has contributed to '
+            'the accumulation of social status and power, and plays a central role in processes of social evaluation and '
+            'legitimacy.',
+            'Pierre Bourdieu and Jean-Claude Passeron introduced the concept in the 1970s to explain persistent inequalities '
+            'in educational achievement. Bourdieu later elaborated the theory in <em>The Forms of Capital</em>, distinguishing '
+            'three forms: <strong>embodied</strong>, <strong>objectified</strong> and <strong>institutionalized</strong> '
+            'cultural capital.'], None),
+    ],
 }
 # Funding programs: (group heading, [(name, what it funds and who for, official page)]).
 ACADEMY_FUNDING_NOTE = ('Each link goes to the program’s official site. Deadlines, amounts and eligibility change every '
@@ -1244,11 +1270,13 @@ ACADEMY_CLOSE = ('Grow With Us',
 
 
 def essay_html(key):
-    if key not in ACADEMY_ESSAYS:
-        return ''
-    eh, paras = ACADEMY_ESSAYS[key]
-    return (f'<div class="ac-essay"><div class="ab-text"><h2 id="ac-{key}-essay">{eh}</h2></div>'
-            + ''.join(f'<p>{p}</p>' for p in paras) + '</div>')
+    out = ''
+    for n, (eh, paras, tiles) in enumerate(ACADEMY_ESSAYS.get(key, [])):
+        out += (f'<div class="ac-essay"><div class="ab-text"><h2 id="ac-{key}-essay{n + 1}">{eh}</h2></div>'
+                + ''.join(f'<p>{p}</p>' for p in paras)
+                + ('<div class="ac-where">' + ''.join(f'<div><h4>{t}</h4><p>{d}</p></div>' for t, d in tiles) + '</div>'
+                   if tiles else '') + '</div>')
+    return out
 
 
 def academy_html(page_dir):
