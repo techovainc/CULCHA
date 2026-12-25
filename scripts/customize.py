@@ -994,7 +994,8 @@ ACADEMY_TRACKS = [
     ('musicians', 'music', 'Musicians', 'Songwriters · Producers · Performers · DJs',
      'A career in music runs on two engines: the craft and the business. These guides cover both, from the first demo '
      'to getting paid every time your music is played.',
-     'music-performer-650.jpg', 'A singer in a red and black head wrap raises her fist on stage, microphone in hand', [
+     'academy-musicians.jpg', 'A singer in a shimmering gold gown and head scarf sings beside a violinist, on a stage '
+     'washed in purple light', [
          ('Songwriting &amp; Composition', [
              'Write often and finish songs, even imperfect ones: finishing is a skill of its own.',
              'Study the songs you love. Map their structure (verse, pre-chorus, chorus, bridge), chords, melody and rhyme.',
