@@ -85,7 +85,8 @@ FAVICON_SOURCE = 'culcha-medallion'  # start of the logo image's file name in as
 
 # Section background photos, by page folder ('' = homepage): each page's hero, plus the homepage MUSIC section.
 # Sized copies live in scripts/assets/<image>-<width>.jpg. focus is the point kept in view on every
-# screen size (x% y%). The guitar photo's focal point in Wix was 57% 41%. CULCHA Space uses a
+# screen size (x% y%); focus_phone (optional) replaces it on phones and tablets (culcha-header.css).
+# The guitar photo's focal point in Wix was 57% 41%. CULCHA Space uses a
 # photo of an evening there: guests gathered by the stage. shade (optional) dims the photo so the
 # white page title stays readable over busy or light backgrounds (1 = unchanged).
 HEROES = [
@@ -94,7 +95,7 @@ HEROES = [
     # MUSIC section background: the singer silhouette from the (removed) photo pair above it.
     {'page': '', 'section': 'comp-ldiopi02', 'image': 'music-bg', 'widths': (720, 1080), 'focus': '50% 15%',
      'alt': 'Silhouette of a singer with a microphone against a starry sky'},
-    {'page': 'space', 'section': 'comp-l1gyjn0u', 'image': 'space-hero', 'widths': (800, 1400, 2000), 'focus': '40% 45%', 'shade': 0.55,
+    {'page': 'space', 'section': 'comp-l1gyjn0u', 'image': 'space-hero', 'widths': (800, 1400, 2000), 'focus': '40% 45%', 'focus_phone': '22% 45%', 'shade': 0.55,
      'alt': 'Guests gather beside a velvet rope at the edge of a low stage set with a drum kit and a saxophone, under pink light'},
     # CULCHA Space, section after the hero ("where creativity is the rights of passage"): the dancer
     # photo on black that was the homepage's ART tile.
@@ -1753,6 +1754,7 @@ def set_hero(doc, page_dir):
                f'alt="{html.escape(hero["alt"])}"' + (' fetchpriority="high"' if first else ' loading="lazy"')
                + ' data-culcha-hero="1" '
                f'style="display:block;width:100%;height:100%;object-fit:cover;object-position:{hero["focus"]};'
+               + (f'--focus-phone:{hero["focus_phone"]};' if hero.get('focus_phone') else '')
                + (f'filter:brightness({hero["shade"]});' if hero.get('shade') else '') + '">')
         doc = doc[:img.start()] + tag + doc[img.end():]
     return doc

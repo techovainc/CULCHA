@@ -467,3 +467,8 @@ html.cf-js .cs-ww.cs-in .cs-c { animation-name: culcha-word; animation-duration:
   from { opacity: 0; translate: 0 .5em; filter: blur(3px); }
   to   { opacity: 1; translate: 0 0; filter: none; }
 }
+
+/* A section photo with its own focus point on phones and tablets (focus_phone in HEROES, customize.py) */
+@media (max-width: 1000px) {
+  img[data-culcha-hero][style*="--focus-phone"] { object-position: var(--focus-phone) !important; }
+}
