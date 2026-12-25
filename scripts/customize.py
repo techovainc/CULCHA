@@ -85,8 +85,8 @@ FAVICON_SOURCE = 'culcha-medallion'  # start of the logo image's file name in as
 
 # Section background photos, by page folder ('' = homepage): each page's hero, plus the homepage MUSIC section.
 # Sized copies live in scripts/assets/<image>-<width>.jpg. focus is the point kept in view on every
-# screen size (x% y%). The guitar photo's focal point in Wix was 57% 41%. CULCHA Space uses the
-# storefront photo from the homepage's third tile (CULCHA). shade (optional) dims the photo so the
+# screen size (x% y%). The guitar photo's focal point in Wix was 57% 41%. CULCHA Space uses a
+# photo of an evening there: guests gathered by the stage. shade (optional) dims the photo so the
 # white page title stays readable over busy or light backgrounds (1 = unchanged).
 HEROES = [
     {'page': '', 'section': 'comp-l4ihbx4f', 'image': 'home-hero', 'widths': (800, 1400, 2000), 'focus': '57% 41%',
@@ -94,8 +94,8 @@ HEROES = [
     # MUSIC section background: the singer silhouette from the (removed) photo pair above it.
     {'page': '', 'section': 'comp-ldiopi02', 'image': 'music-bg', 'widths': (720, 1080), 'focus': '50% 15%',
      'alt': 'Silhouette of a singer with a microphone against a starry sky'},
-    {'page': 'space', 'section': 'comp-l1gyjn0u', 'image': 'space-hero', 'widths': (800, 1400, 2000), 'focus': '50% 60%', 'shade': 0.55,
-     'alt': 'Storefront window reading Co-working, Co-creating, Community Space, Creative Hub, above a display of beaded jewelry'},
+    {'page': 'space', 'section': 'comp-l1gyjn0u', 'image': 'space-hero', 'widths': (800, 1400, 2000), 'focus': '40% 45%', 'shade': 0.55,
+     'alt': 'Guests gather beside a velvet rope at the edge of a low stage set with a drum kit and a saxophone, under pink light'},
     # CULCHA Space, section after the hero ("where creativity is the rights of passage"): the dancer
     # photo on black that was the homepage's ART tile.
     {'page': 'space', 'section': 'comp-leku7vvo', 'image': 'space-art', 'widths': (800, 1400, 1805), 'focus': '50% 45%',
