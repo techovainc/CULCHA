@@ -865,12 +865,15 @@ def give_html(page_dir):
 
 
 # Events page (/events): no Wix original; made from the finished ACADEMY page (make_events) with its message taken
-# out, then built in the Who We Are style (.culcha-about / .ab-* in culcha-art.css, plus .ev-*). The hero is the
-# first upcoming event's flyer, blurred. EVENTS are the upcoming ones, JOURNEY the past ones (newest first), shown
+# out, then built in the Who We Are style (.culcha-about / .ab-* in culcha-art.css, plus .ev-*). The hero is a
+# photo of a CULCHA gathering (EVENTS_HERO). EVENTS are the upcoming ones, JOURNEY the past ones (newest first), shown
 # under an "Our Journey" heading: (key, flyer in scripts/assets, flyer alt text, kicker, title, subtitle, lead,
 # details [(label, value)], contact line or '').
 EVENTS_TITLE = 'Events'
 EVENTS_DESCRIPTION = 'Upcoming CULCHA events: music, art and cultural affairs'
+# The hero photo (scripts/assets): a CULCHA gathering, a speaker at the microphone among the circle.
+EVENTS_HERO = ('events-hero.jpg', 'A speaker in striped trousers talks into a microphone, seated in a circle with others '
+               'under pink and purple light, drums and cymbals behind them')
 EVENTS = [
     ('rich-6ixx', 'event-rich-6ixx-vol2.jpg',
      'Flyer: 6ixx Ent presents Rich 6ixx Vol. 2, Aries Edition. Travis &amp; 6ixx Boss’ official birthday celebration, '
@@ -965,10 +968,10 @@ def events_html(page_dir):
                  '<div class="ev-viewport"><div class="ev-track">'
                  + ''.join(slide(i, ev) for i, ev in enumerate(JOURNEY)) + '</div></div>'
                  '<p class="ev-count" aria-live="polite" hidden></p></div>')
-    hero = EVENTS[0][1]
+    hero, halt = EVENTS_HERO
     return (
         '<section id="culcha-events" class="culcha-about culcha-events" aria-labelledby="culcha-events-title">'
-        f'<div class="ab-hero"><img class="ab-hero-bg" src="{media(hero)}" alt="" fetchpriority="high">'
+        f'<div class="ab-hero"><img class="ab-hero-bg" src="{media(hero)}" alt="{html.escape(halt)}" fetchpriority="high">'
         f'<div class="ab-hero-text"><p class="ab-kicker">CULCHA</p><h1 id="culcha-events-title">{EVENTS_TITLE}</h1></div>'
         '<span class="ab-edge" aria-hidden="true"></span></div>'
         f'<div class="ab-rows">{rows}</div></section>')

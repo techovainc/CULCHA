@@ -289,10 +289,10 @@
   .culcha-volunteer .ab-rows { padding-bottom: 60px; }
 }
 
-/* ===== Events page (/events): the Who We Are layout (.culcha-about / .ab-*). The hero is the upcoming event's flyer,
- * blurred and darkened; each event is a row: its flyer on a stroke of paint, beside the title, details and contact. */
+/* ===== Events page (/events): the Who We Are layout (.culcha-about / .ab-*). The hero is a photo of a CULCHA gathering,
+ * darkened so the title reads; each event is a row: its flyer on a stroke of paint, beside the title, details and contact. */
 .culcha-events .ab-hero { height: min(62vh, 620px); min-height: 400px; }
-.culcha-events .ab-hero-bg { filter: blur(22px) brightness(.55) saturate(1.2); transform: scale(1.2); }
+.culcha-events .ab-hero-bg { object-position: 50% 22%; filter: brightness(.8); }
 .culcha-events .ab-rows { padding-top: 40px; padding-bottom: 90px; }
 .ev-flyer img { width: 88%; margin: 0 auto; }
 .ev-row .culcha-paint i { --c: var(--art-red); --m: url(art/paint-stroke-2-mask.svg?v=f00849b873); }
