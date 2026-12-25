@@ -1400,7 +1400,7 @@ def make_events(academy_doc):
     return doc
 
 
-# CULCHA Space, third section: the gathering (the group around the guitarist) beside the space's description, no
+# CULCHA Space, third section: the panel talk (space-panel.jpg; the guitarist photo is the M.A.C.A hero) beside the space's description, no
 # heading; the sound bowl as a small round accent. Replaces the Wix collage inside the section (the section itself
 # keeps its place and its gold-red swash, culcha-art.css). The collage's arch-framed SA-RA photo is now the Founder
 # photo on Who We Are (scripts/assets/about-founder.jpg).
@@ -1420,10 +1420,10 @@ def space_intro(doc, page_dir):
     end = doc.find('</section>', k)
     a = min(i for i in (doc.find('<div data-testid="responsive-container-content"', k, end),
                         doc.find('<div class="sp-gather"', k, end)) if i >= 0)
-    w, h = Image.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'assets', 'space-gathering.jpg')).size
+    w, h = Image.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'assets', 'space-panel.jpg')).size
     new = ('<div class="sp-gather"><div class="sp-text"><p>' + text + '</p></div>'
-           '<figure class="sp-photos"><img class="sp-main" src="../assets/media/space-gathering.jpg" '
-           f'alt="Seen from above: a musician in white playing guitar for two men in suits, among plants and a painted canvas" '
+           '<figure class="sp-photos"><img class="sp-main" src="../assets/media/space-panel.jpg" '
+           f'alt="A panel of six artists seated before a drum kit and plants in pink and purple light, one speaking into a microphone, as guests gather around to listen" '
            f'width="{w}" height="{h}" loading="lazy">'
            '<img class="sp-bowl" src="../assets/media/Sound_20Bowl_JPG-33d9b8f7cfa6.jpg" alt="A singing bowl on a garden bench" '
            'width="446" height="262" loading="lazy"></figure></div>')
