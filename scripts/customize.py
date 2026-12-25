@@ -682,7 +682,7 @@ ABOUT_INTRO = ('<strong>Music Art &amp; Culture Foundation</strong>, fondly know
                'is a creative and cultural incubator designed to leverage the influence and resources of artists to drive '
                'meaningful philanthropic contributions and inspire a culture of giving within the <em>culcha</em>*.')
 ABOUT_ROWS = [
-    ('founder', 'Founder', [
+    ('founder', 'Founder &amp; Cultural Ambassador', [
         'Starting from a young age, I learned the importance of giving back from my mother, who ensured that my birthdays '
         'became more than just a celebration for me; they became an opportunity to share joy by giving gifts and providing '
         'meals for the children in the community and at the local orphanage.',
@@ -719,6 +719,8 @@ ABOUT_ROWS = [
       'Hands tying strands of black and gold waist beads above a patterned white wrap',
       'Open cans of yellow and pink paint splattered with colour, seen from above'), None),
 ]
+# A line under a row's heading: key -> text (the founder's name).
+ABOUT_SUBTITLES = {'founder': 'SA-RA YAWOADA ODUYEFO I'}
 # The full-width photo section at the end: the Eco-Volunteers photo and paragraph from the Volunteer page
 ABOUT_PROGRAMS = ('Eco-Volunteers',
                   'Imagine, for a change, a community that is truly ECO-Conscious and not just commercially "green." Our '
@@ -746,6 +748,7 @@ def about_html(page_dir):
         rows += (f'<article class="ab-row ab-{key}' + (' ab-flip' if i % 2 == 0 else '') + f'" aria-labelledby="ab-{key}">'
                  + fig +
                  f'<div class="ab-text"><p class="ab-num">{i + 1:02d}</p><h2 id="ab-{key}">{head}</h2>'
+                 + (f'<p class="ab-name">{ABOUT_SUBTITLES[key]}</p>' if key in ABOUT_SUBTITLES else '')
                  + ''.join(f'<p>{p}</p>' for p in paras)
                  + (f'<a class="ab-btn" href="{page_href(page_dir, link[0])}">{link[1]}</a>' if link else '')
                  + '</div></article>')
@@ -1334,7 +1337,7 @@ def academy_html(page_dir):
         f'<ol class="ac-tips">{tips}</ol></div></div>'
         '<div class="ab-intro ac-close"><div class="culcha-paint" aria-hidden="true"><i></i><i></i><i></i></div>'
         f'<div class="ab-text"><h2 id="ac-close">{clh}</h2><p>{cltext}</p></div>'
-        f'<a class="ab-btn" href="{ACADEMY_MAIL}">Email M.A.C.A</a></div>'
+        f'<a class="ab-btn" href="{ACADEMY_MAIL}">Email</a></div>'
         '</section>')
 
 

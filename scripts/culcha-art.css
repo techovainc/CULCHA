@@ -782,6 +782,7 @@
 .ab-activities h2::after { background: linear-gradient(90deg, var(--art-blue), var(--art-purple)); }
 .ab-text p:not(.ab-num) { margin: 0 0 18px; font-size: 19px; line-height: 1.7; color: #262626; }
 .ab-text p em { color: #c99813; }
+.ab-text p.ab-name { margin: -8px 0 26px; font: 700 clamp(15px, 1.3vw, 18px)/1.4 'playfair display', serif; letter-spacing: .16em; color: #c99813; }
 .ab-founder .ab-text::before {  /* a large gold quote mark */
   content: "\201C"; display: block; height: 70px; margin: -20px 0 0 -6px;
   font: 400 140px/1 'playfair display', serif; color: #E8BE4D; opacity: .8;
