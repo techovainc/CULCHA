@@ -1417,6 +1417,11 @@ WILDLIFE_FB = 'https://www.facebook.com/CulchaWildlife'
 # (file in scripts/assets, alt text, focus for the 4:3 crop). The first photo is the big one: 4 columns on
 # laptops (it takes 2x2, the rest fill the other 2x2), 2 on tablets (it spans both), 1 on phones. A section of
 # four photos is an even 2x2 grid instead (wl-n4).
+# A section's video, centred under its photos in the Events page's video frame (gold ring, the site's play button):
+# anchor -> (file in scripts/assets/video, poster in scripts/assets, label).
+WILDLIFE_VIDEOS = {
+    'monkeys': ('wildlife-monkey.mp4', 'wildlife-monkey-video-poster.jpg', 'Squirrel monkey eating sweets video'),
+}
 WILDLIFE_SECTIONS = [
     ('monkeys', 'Squirrel Monkeys', 'Monkeys', [
         ('wildlife-monkey-shoulder.jpg', 'A squirrel monkey perches on the shoulder of someone in a white head wrap, white '
@@ -1441,6 +1446,16 @@ def wildlife_html(page_dir):
     photo, alt = WILDLIFE_PHOTO
     src = f'{base}assets/media/{photo}'
     w, h = Image.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'assets', photo)).size
+
+    def wl_video(anchor):
+        if anchor not in WILDLIFE_VIDEOS:
+            return ''
+        f, poster, label = WILDLIFE_VIDEOS[anchor]
+        return (f'<figure class="ev-video wl-video"><video class="culcha-video" src="{base}assets/video/{f}" '
+                f'poster="{base}assets/media/{poster}" controlsList="nodownload" playsinline preload="none" '
+                f'aria-label="{html.escape(label)}" onplay="this.classList.add(\'is-playing\');this.controls=true"></video>'
+                f'<button type="button" class="culcha-video-play" aria-label="Play {html.escape(label)}" '
+                'onclick="this.previousElementSibling.play()"></button></figure>')
     return (
         '<section id="culcha-wildlife" class="culcha-about culcha-events culcha-wildlife" aria-labelledby="culcha-wildlife-title">'
         f'<div class="ab-hero"><img class="ab-hero-bg" src="{src}" alt="" fetchpriority="high">'
@@ -1458,7 +1473,7 @@ def wildlife_html(page_dir):
                 f'<figure class="wl-tile"><img src="{base}assets/media/{f}" alt="{html.escape(a)}" style="object-position:{pos}" '
                 f'width="{Image.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", f)).size[0]}" '
                 f'height="{Image.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", f)).size[1]}" '
-                'loading="lazy"></figure>' for f, a, pos in photos) + '</div>'
+                'loading="lazy"></figure>' for f, a, pos in photos) + '</div>' + wl_video(anchor)
             for anchor, kicker, head, photos in WILDLIFE_SECTIONS)
         + '</div></section>')
 

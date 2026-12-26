@@ -1572,3 +1572,4 @@ html.cd-js .vinyl.cd-on:hover .vinyl-disc, html.cd-js .vinyl.cd-on:focus-visible
 .culcha-wildlife .wl-n4 .wl-tile:first-child { grid-column: auto; grid-row: auto; aspect-ratio: 4 / 3; }
 .culcha-wildlife .wl-n4 .wl-tile:first-child img { position: static; }
 @media (max-width: 600px) { .culcha-wildlife .wl-n4 { grid-template-columns: 1fr; } }
+.culcha-wildlife .wl-video { margin: 40px auto 0; }
