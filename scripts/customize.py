@@ -1405,8 +1405,8 @@ def make_events(academy_doc):
 
 # Wildlife page (/wildlife): Culcha Wildlife, the foundation's home for rescued wildlife. No Wix original: made like
 # Events from the finished ACADEMY page (make_wildlife), filled by wildlife_html. For now its only photo is the
-# Facebook page's profile picture (a squirrel monkey, 720px square): blurred behind the hero title, and sharp in the
-# row below it beside the words and the Facebook button.
+# Facebook page's profile picture (a squirrel monkey upside down, 720px square) as the hero, and the monkey video
+# in the row below it beside the words and the Facebook button.
 WILDLIFE_TITLE = 'Wildlife'
 WILDLIFE_NAME = 'Culcha Wildlife'
 WILDLIFE_DESCRIPTION = 'Culcha Wildlife: providing a home and safe haven for rescued wildlife'
@@ -1438,10 +1438,11 @@ WILDLIFE_PRIVATE = ('Invitation Only', 'A Sacred Sanctuary',
 # (file in scripts/assets, alt text, focus for the 4:3 crop). The first photo is the big one: 4 columns on
 # laptops (it takes 2x2, the rest fill the other 2x2), 2 on tablets (it spans both), 1 on phones. A section of
 # four photos is an even 2x2 grid instead (wl-n4).
-# A section's video, centred under its photos in the Events page's video frame (gold ring, the site's play button):
+# Videos in the Events page's video frame (gold ring, the site's play button): 'intro' is the one beside the intro
+# words (where a photo would be); a section anchor puts one centred under that section's photos.
 # anchor -> (file in scripts/assets/video, poster in scripts/assets, label).
 WILDLIFE_VIDEOS = {
-    'monkeys': ('wildlife-monkey.mp4', 'wildlife-monkey-video-poster.jpg', 'Squirrel monkey eating sweets video'),
+    'intro': ('wildlife-monkey.mp4', 'wildlife-monkey-video-poster.jpg', 'Squirrel monkey eating sweets video'),
 }
 WILDLIFE_SECTIONS = [
     ('monkeys', 'Squirrel Monkeys', 'Monkeys', [
@@ -1479,12 +1480,12 @@ def wildlife_html(page_dir):
                 'onclick="this.previousElementSibling.play()"></button></figure>')
     return (
         '<section id="culcha-wildlife" class="culcha-about culcha-events culcha-wildlife" aria-labelledby="culcha-wildlife-title">'
-        f'<div class="ab-hero"><img class="ab-hero-bg" src="{src}" alt="" fetchpriority="high">'
+        f'<div class="ab-hero"><img class="ab-hero-bg" src="{src}" alt="{html.escape(alt)}" fetchpriority="high">'
         f'<div class="ab-hero-text"><p class="ab-kicker">CULCHA</p><h1 id="culcha-wildlife-title">{WILDLIFE_TITLE}</h1></div>'
         '<span class="ab-edge" aria-hidden="true"></span></div>'
         '<div class="ab-rows"><article class="ab-row wl-row" aria-labelledby="wl-name">'
-        '<figure class="ab-photo"><div class="culcha-paint" aria-hidden="true"><i></i></div>'
-        f'<img src="{src}" alt="{html.escape(alt)}" width="{w}" height="{h}"></figure>'
+        '<div class="ab-photo wl-intro-video"><div class="culcha-paint" aria-hidden="true"><i></i></div>'
+        + wl_video('intro') + '</div>'
         f'<div class="ab-text"><p class="ab-num">Rescue &amp; Sanctuary</p><h2 id="wl-name">{WILDLIFE_NAME}</h2>'
         f'<p>{WILDLIFE_TEXT}</p>'
         f'<a class="ab-btn" href="{WILDLIFE_FB}" target="_blank" rel="noopener">Follow on Facebook</a></div>'

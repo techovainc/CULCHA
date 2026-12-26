@@ -1553,8 +1553,8 @@ html.cd-js .vinyl.cd-on:hover .vinyl-disc, html.cd-js .vinyl.cd-on:focus-visible
 }
 
 /* Wildlife page (/wildlife): the Events page's hero and rows; the hero photo (the profile picture, small) blurred */
-.culcha-wildlife .ab-hero-bg { object-position: 50% 45%; filter: blur(14px) brightness(.62) saturate(1.15); transform: scale(1.12); }
-.culcha-wildlife .wl-row .ab-photo img { aspect-ratio: 1; object-fit: cover; }
+.culcha-wildlife .ab-hero-bg { object-position: 50% 70%; filter: brightness(.72); }
+.culcha-wildlife .wl-intro-video .ev-video { margin: 0 auto; z-index: 1; }
 .culcha-wildlife .wl-row .ab-btn { margin-top: 10px; }
 .culcha-wildlife .wl-head { text-align: center; margin: 70px auto 26px; }
 .culcha-wildlife .wl-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; max-width: 1180px; margin: 0 auto; }
