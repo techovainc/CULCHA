@@ -1551,3 +1551,8 @@ html.cd-js .vinyl.cd-on:hover .vinyl-disc, html.cd-js .vinyl.cd-on:focus-visible
   .sr-thumb { width: 48px; height: 36px; }
   .sr-x { top: 8px; right: 8px; }
 }
+
+/* Wildlife page (/wildlife): the Events page's hero and rows; the hero photo (the profile picture, small) blurred */
+.culcha-wildlife .ab-hero-bg { object-position: 50% 45%; filter: blur(14px) brightness(.62) saturate(1.15); transform: scale(1.12); }
+.culcha-wildlife .wl-row .ab-photo img { aspect-ratio: 1; object-fit: cover; }
+.culcha-wildlife .wl-row .ab-btn { margin-top: 10px; }

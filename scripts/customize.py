@@ -42,6 +42,7 @@ MENU = [
         ('events', 'Events'),
         ('donate', 'Contribute'),
         ('volunteer', 'Volunteer'),
+        ('wildlife', 'Wildlife'),
     ]),
     ('festival', 'FESTIVAL', None),
     ('academy', 'ACADEMY', None),
@@ -394,6 +395,7 @@ PAGE_INSERT = {
     'about': [(':start', lambda page_dir: about_html(page_dir))],
     'donate': [(':start', lambda page_dir: give_html(page_dir))],
     'events': [(':start', lambda page_dir: events_html(page_dir))],
+    'wildlife': [(':start', lambda page_dir: wildlife_html(page_dir))],
     'academy': [(':start', lambda page_dir: academy_html(page_dir))],
     'ove': [('after:comp-l1gylxoo', lambda page_dir: artist_videos_html(page_dir))],     # after the music player
     'eznira': [('after:comp-lh9d1fv3', lambda page_dir: artist_videos_html(page_dir))],
@@ -1400,6 +1402,54 @@ def make_events(academy_doc):
     return doc
 
 
+
+# Wildlife page (/wildlife): Culcha Wildlife, the foundation's home for rescued wildlife. No Wix original: made like
+# Events from the finished ACADEMY page (make_wildlife), filled by wildlife_html. For now its only photo is the
+# Facebook page's profile picture (a squirrel monkey, 720px square): blurred behind the hero title, and sharp in the
+# row below it beside the words and the Facebook button.
+WILDLIFE_TITLE = 'Wildlife'
+WILDLIFE_NAME = 'Culcha Wildlife'
+WILDLIFE_DESCRIPTION = 'Culcha Wildlife: providing a home and safe haven for rescued wildlife'
+WILDLIFE_PHOTO = ('wildlife-monkey.jpg', 'A squirrel monkey hangs upside down among banana leaves, looking at the camera')
+WILDLIFE_TEXT = 'Providing a home &amp; safe haven for rescued wildlife.'
+WILDLIFE_FB = 'https://www.facebook.com/CulchaWildlife'
+
+
+def wildlife_html(page_dir):
+    base = '../' * len(page_dir.split('/')) if page_dir else ''
+    photo, alt = WILDLIFE_PHOTO
+    src = f'{base}assets/media/{photo}'
+    w, h = Image.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'assets', photo)).size
+    return (
+        '<section id="culcha-wildlife" class="culcha-about culcha-events culcha-wildlife" aria-labelledby="culcha-wildlife-title">'
+        f'<div class="ab-hero"><img class="ab-hero-bg" src="{src}" alt="" fetchpriority="high">'
+        f'<div class="ab-hero-text"><p class="ab-kicker">CULCHA</p><h1 id="culcha-wildlife-title">{WILDLIFE_TITLE}</h1></div>'
+        '<span class="ab-edge" aria-hidden="true"></span></div>'
+        '<div class="ab-rows"><article class="ab-row wl-row" aria-labelledby="wl-name">'
+        '<figure class="ab-photo"><div class="culcha-paint" aria-hidden="true"><i></i></div>'
+        f'<img src="{src}" alt="{html.escape(alt)}" width="{w}" height="{h}"></figure>'
+        f'<div class="ab-text"><p class="ab-num">Rescue &amp; Sanctuary</p><h2 id="wl-name">{WILDLIFE_NAME}</h2>'
+        f'<p>{WILDLIFE_TEXT}</p>'
+        f'<a class="ab-btn" href="{WILDLIFE_FB}" target="_blank" rel="noopener">Follow on Facebook</a></div>'
+        '</article></div></section>')
+
+
+def make_wildlife(academy_doc):
+    """Made like make_events: the processed ACADEMY page with its title, address, description and share image
+    changed and its own content taken out; wildlife_html fills it (PAGE_INSERT)."""
+    doc = seo_title(academy_doc, WILDLIFE_TITLE).replace('https://culcha.org/academy/', 'https://culcha.org/wildlife/')
+    doc = re.sub(r'<section id="culcha-academy".*?</section>', '', doc, count=1, flags=re.S)
+    doc = re.sub(r'<meta (?:name|property)="(?:description|og:description|twitter:description)"[^>]*>', '', doc)
+    doc = re.sub(r'<section data-culcha-placeholder.*?</section>', '', doc, count=1, flags=re.S)
+    d = html.escape(WILDLIFE_DESCRIPTION)
+    doc = doc.replace('<meta property="og:title"', f'<meta name="description" content="{d}"><meta property="og:description" '
+                      f'content="{d}"><meta name="twitter:description" content="{d}"><meta property="og:title"', 1)
+    img = f'https://culcha.org/assets/media/{WILDLIFE_PHOTO[0]}'
+    doc = re.sub(r'(<meta (?:property="og:image"|name="twitter:image") content=")[^"]*(")', lambda m: m.group(1) + img + m.group(2), doc)
+    doc = re.sub(r'<meta property="og:image:(width|height)" content="\d+">', lambda m: f'<meta property="og:image:{m.group(1)}" content="720">', doc)
+    return doc
+
+
 # CULCHA Space, third section: the panel talk (space-panel.jpg; the guitarist photo is the M.A.C.A hero) beside the space's description, no
 # heading; the sound bowl as a small round accent. Replaces the Wix collage inside the section (the section itself
 # keeps its place and its gold-red swash, culcha-art.css). The collage's arch-framed SA-RA photo is now the Founder
@@ -1518,7 +1568,7 @@ def element_text(doc, page_dir):
 
 
 # Pages that load the painted design elements (culcha-art.css).
-ART_PAGES = ('', 'art', 'space', 'video', 'about', 'festival', 'music', 'eznira', 'ove', 'asha', 'podcast', 'volunteer', 'donate', 'events', 'academy')
+ART_PAGES = ('', 'art', 'space', 'video', 'about', 'festival', 'music', 'eznira', 'ove', 'asha', 'podcast', 'volunteer', 'donate', 'events', 'academy', 'wildlife')
 # Brush strokes paint themselves in (culcha-art.css/js). This runs first thing in <head> so the strokes start
 # unpainted instead of flashing; without culcha-art.js (or with reduced motion) they simply stay painted.
 # Every page: words and headlines fade in as they come into view (culcha-header.css/js). This runs first thing in
@@ -1786,7 +1836,7 @@ def set_images(doc, page_dir):
 
 # Pages whose titles fade in letter by letter and text word by word (and the video titles in the Video page's list) (culcha-header.js, styles in culcha-header.css);
 # every other page keeps the site-wide fade of whole headings and paragraphs. The page is marked on its <html> tag.
-LETTER_FADE_PAGES = ('art', 'music', 'video', 'podcast', 'about', 'festival', 'events', 'academy')
+LETTER_FADE_PAGES = ('art', 'music', 'video', 'podcast', 'about', 'festival', 'events', 'academy', 'wildlife')
 
 
 def letter_fade(doc, page_dir):
@@ -2167,10 +2217,11 @@ def main():
             continue
         page_dir = os.path.relpath(root, SITE)
         page_dir = '' if page_dir == '.' else page_dir
-        if page_dir not in ('asha', 'events'):
+        if page_dir not in ('asha', 'events', 'wildlife'):
             pages.append((os.path.join(root, 'index.html'), page_dir))
     pages.append((os.path.join(SITE, 'asha', 'index.html'), 'asha'))  # last: it is made from the finished Chris Ove page
     pages.append((os.path.join(SITE, 'events', 'index.html'), 'events'))  # made from the finished ACADEMY page
+    pages.append((os.path.join(SITE, 'wildlife', 'index.html'), 'wildlife'))  # likewise
     for path, page_dir in pages:
         if page_dir == 'asha':
             os.makedirs(os.path.dirname(path), exist_ok=True)
@@ -2180,6 +2231,10 @@ def main():
             os.makedirs(os.path.dirname(path), exist_ok=True)
             orig = open(path, encoding='utf-8').read() if os.path.exists(path) else ''
             doc = make_events(open(os.path.join(SITE, 'academy', 'index.html'), encoding='utf-8').read())
+        elif page_dir == 'wildlife':
+            os.makedirs(os.path.dirname(path), exist_ok=True)
+            orig = open(path, encoding='utf-8').read() if os.path.exists(path) else ''
+            doc = make_wildlife(open(os.path.join(SITE, 'academy', 'index.html'), encoding='utf-8').read())
         else:
             doc = orig = open(path, encoding='utf-8').read()
 
