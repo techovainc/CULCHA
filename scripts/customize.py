@@ -1426,7 +1426,7 @@ WILDLIFE_SECTIONS = [
         ('wildlife-monkey-curious.jpg', 'A squirrel monkey on top of someone’s locs looks straight at the camera, its tail curled round', '50% 40%'),
         ('wildlife-monkey-banana.jpg', 'A squirrel monkey eats a piece of banana among broad green leaves, its tongue out', '50% 62%'),
     ]),
-    ('birds', 'Birds', 'Amazon Macaw &amp; Parrots', [
+    ('birds', 'Birds', 'Amazonian Macaw &amp; Parrots', [
         ('wildlife-bird-arm.jpg', 'A blue-and-gold macaw perched on the raised hand of someone in a red embroidered cap and a '
          'striped wrap, who smiles up at it among sunlit leaves', '56% 50%'),
         ('wildlife-bird-feathers.jpg', 'A ringed hand strokes the head of a blue-and-gold macaw, its blue back feathers lit by the sun', '70% 50%'),
