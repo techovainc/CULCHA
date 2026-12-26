@@ -1567,3 +1567,8 @@ html.cd-js .vinyl.cd-on:hover .vinyl-disc, html.cd-js .vinyl.cd-on:focus-visible
   .culcha-wildlife .wl-tile:first-child { grid-row: auto; aspect-ratio: 4 / 3; } }
 @media (max-width: 600px) { .culcha-wildlife .wl-grid { grid-template-columns: 1fr; gap: 12px; }
   .culcha-wildlife .wl-tile:first-child { grid-column: auto; } .culcha-wildlife .wl-head { margin-top: 50px; } }
+/* four photos: an even 2x2 grid (one column on phones) */
+.culcha-wildlife .wl-n4 { grid-template-columns: repeat(2, 1fr); }
+.culcha-wildlife .wl-n4 .wl-tile:first-child { grid-column: auto; grid-row: auto; aspect-ratio: 4 / 3; }
+.culcha-wildlife .wl-n4 .wl-tile:first-child img { position: static; }
+@media (max-width: 600px) { .culcha-wildlife .wl-n4 { grid-template-columns: 1fr; } }

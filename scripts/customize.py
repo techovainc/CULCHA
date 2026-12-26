@@ -1415,7 +1415,8 @@ WILDLIFE_TEXT = 'Providing a home &amp; safe haven for rescued wildlife.'
 WILDLIFE_FB = 'https://www.facebook.com/CulchaWildlife'
 # Sections under the intro row, one per kind of animal: (anchor, kicker, heading, photos). Photos are
 # (file in scripts/assets, alt text, focus for the 4:3 crop). The first photo is the big one: 4 columns on
-# laptops (it takes 2x2, the rest fill the other 2x2), 2 on tablets (it spans both), 1 on phones.
+# laptops (it takes 2x2, the rest fill the other 2x2), 2 on tablets (it spans both), 1 on phones. A section of
+# four photos is an even 2x2 grid instead (wl-n4).
 WILDLIFE_SECTIONS = [
     ('monkeys', 'Squirrel Monkeys', 'Monkeys', [
         ('wildlife-monkey-shoulder.jpg', 'A squirrel monkey perches on the shoulder of someone in a white head wrap, white '
@@ -1424,6 +1425,13 @@ WILDLIFE_SECTIONS = [
         ('wildlife-monkey-nap.jpg', 'A squirrel monkey curled up asleep on top of someone’s locs, its tail looped over its back', '50% 50%'),
         ('wildlife-monkey-curious.jpg', 'A squirrel monkey on top of someone’s locs looks straight at the camera, its tail curled round', '50% 40%'),
         ('wildlife-monkey-banana.jpg', 'A squirrel monkey eats a piece of banana among broad green leaves, its tongue out', '50% 62%'),
+    ]),
+    ('birds', 'Birds', 'Amazon Macaw &amp; Parrots', [
+        ('wildlife-bird-arm.jpg', 'A blue-and-gold macaw perched on the raised hand of someone in a red embroidered cap and a '
+         'striped wrap, who smiles up at it among sunlit leaves', '56% 50%'),
+        ('wildlife-bird-feathers.jpg', 'A ringed hand strokes the head of a blue-and-gold macaw, its blue back feathers lit by the sun', '70% 50%'),
+        ('wildlife-bird-fence.jpg', 'A blue-and-gold macaw on a wooden fence looks back over its shoulder, its long tail hanging down', '25% 40%'),
+        ('wildlife-bird-fruit.jpg', 'Two green parrots eat orange fruit on a perch, beside coconut shells of cherries and star fruit', '50% 50%'),
     ]),
 ]
 
@@ -1446,7 +1454,7 @@ def wildlife_html(page_dir):
         f'<a class="ab-btn" href="{WILDLIFE_FB}" target="_blank" rel="noopener">Follow on Facebook</a></div>'
         '</article>' + ''.join(
             f'<div class="ev-head ab-text wl-head" id="{anchor}"><p class="ab-num">{kicker}</p><h2 id="wl-{anchor}">{head}</h2></div>'
-            f'<div class="wl-grid" role="group" aria-labelledby="wl-{anchor}">' + ''.join(
+            f'<div class="wl-grid wl-n{len(photos)}" role="group" aria-labelledby="wl-{anchor}">' + ''.join(
                 f'<figure class="wl-tile"><img src="{base}assets/media/{f}" alt="{html.escape(a)}" style="object-position:{pos}" '
                 f'width="{Image.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", f)).size[0]}" '
                 f'height="{Image.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", f)).size[1]}" '
