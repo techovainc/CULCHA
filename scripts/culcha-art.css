@@ -1556,3 +1556,14 @@ html.cd-js .vinyl.cd-on:hover .vinyl-disc, html.cd-js .vinyl.cd-on:focus-visible
 .culcha-wildlife .ab-hero-bg { object-position: 50% 45%; filter: blur(14px) brightness(.62) saturate(1.15); transform: scale(1.12); }
 .culcha-wildlife .wl-row .ab-photo img { aspect-ratio: 1; object-fit: cover; }
 .culcha-wildlife .wl-row .ab-btn { margin-top: 10px; }
+.culcha-wildlife .wl-head { text-align: center; margin: 70px auto 26px; }
+.culcha-wildlife .wl-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; max-width: 1180px; margin: 0 auto; }
+.culcha-wildlife .wl-tile { margin: 0; border-radius: 6px; overflow: hidden; box-shadow: 0 14px 34px rgba(0,0,0,.18); aspect-ratio: 4 / 3; }
+.culcha-wildlife .wl-tile:first-child { grid-column: span 2; grid-row: span 2; aspect-ratio: auto; position: relative; }
+.culcha-wildlife .wl-tile:first-child img { position: absolute; inset: 0; } /* the small tiles set the row heights */
+.culcha-wildlife .wl-tile img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+.culcha-wildlife .wl-tile:hover img { transform: scale(1.04); }
+@media (max-width: 1000px) { .culcha-wildlife .wl-grid { grid-template-columns: repeat(2, 1fr); }
+  .culcha-wildlife .wl-tile:first-child { grid-row: auto; aspect-ratio: 4 / 3; } }
+@media (max-width: 600px) { .culcha-wildlife .wl-grid { grid-template-columns: 1fr; gap: 12px; }
+  .culcha-wildlife .wl-tile:first-child { grid-column: auto; } .culcha-wildlife .wl-head { margin-top: 50px; } }

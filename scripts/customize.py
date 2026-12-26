@@ -1413,6 +1413,19 @@ WILDLIFE_DESCRIPTION = 'Culcha Wildlife: providing a home and safe haven for res
 WILDLIFE_PHOTO = ('wildlife-monkey.jpg', 'A squirrel monkey hangs upside down among banana leaves, looking at the camera')
 WILDLIFE_TEXT = 'Providing a home &amp; safe haven for rescued wildlife.'
 WILDLIFE_FB = 'https://www.facebook.com/CulchaWildlife'
+# Sections under the intro row, one per kind of animal: (anchor, kicker, heading, photos). Photos are
+# (file in scripts/assets, alt text, focus for the 4:3 crop). The first photo is the big one: 4 columns on
+# laptops (it takes 2x2, the rest fill the other 2x2), 2 on tablets (it spans both), 1 on phones.
+WILDLIFE_SECTIONS = [
+    ('monkeys', 'Squirrel Monkeys', 'Monkeys', [
+        ('wildlife-monkey-shoulder.jpg', 'A squirrel monkey perches on the shoulder of someone in a white head wrap, white '
+         'T-shirt and long beaded necklaces, who looks down beside it', '50% 38%'),
+        ('wildlife-monkey-lookout.jpg', 'A squirrel monkey lies across the top of someone’s locs, looking out', '30% 40%'),
+        ('wildlife-monkey-nap.jpg', 'A squirrel monkey curled up asleep on top of someone’s locs, its tail looped over its back', '50% 50%'),
+        ('wildlife-monkey-curious.jpg', 'A squirrel monkey on top of someone’s locs looks straight at the camera, its tail curled round', '50% 40%'),
+        ('wildlife-monkey-banana.jpg', 'A squirrel monkey eats a piece of banana among broad green leaves, its tongue out', '50% 62%'),
+    ]),
+]
 
 
 def wildlife_html(page_dir):
@@ -1431,7 +1444,15 @@ def wildlife_html(page_dir):
         f'<div class="ab-text"><p class="ab-num">Rescue &amp; Sanctuary</p><h2 id="wl-name">{WILDLIFE_NAME}</h2>'
         f'<p>{WILDLIFE_TEXT}</p>'
         f'<a class="ab-btn" href="{WILDLIFE_FB}" target="_blank" rel="noopener">Follow on Facebook</a></div>'
-        '</article></div></section>')
+        '</article>' + ''.join(
+            f'<div class="ev-head ab-text wl-head" id="{anchor}"><p class="ab-num">{kicker}</p><h2 id="wl-{anchor}">{head}</h2></div>'
+            f'<div class="wl-grid" role="group" aria-labelledby="wl-{anchor}">' + ''.join(
+                f'<figure class="wl-tile"><img src="{base}assets/media/{f}" alt="{html.escape(a)}" style="object-position:{pos}" '
+                f'width="{Image.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", f)).size[0]}" '
+                f'height="{Image.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", f)).size[1]}" '
+                'loading="lazy"></figure>' for f, a, pos in photos) + '</div>'
+            for anchor, kicker, head, photos in WILDLIFE_SECTIONS)
+        + '</div></section>')
 
 
 def make_wildlife(academy_doc):
