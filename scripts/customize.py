@@ -1417,11 +1417,11 @@ WILDLIFE_FB = 'https://www.facebook.com/CulchaWildlife'
 # Compassion card style), then the animal sections.
 WILDLIFE_STORY = ('Our Story', [
     'CULCHA Wildlife’s journey began not as a grand vision, but as a sacred sanctuary for SA-RA and his beloved '
-    'sakawinki monkey. The turning point came unexpectedly, when a local Guyanese poacher who ships animals to the US '
+    'sakiwinki monkey. The turning point came unexpectedly, when a local Guyanese poacher who ships animals to the US '
     'approached him offering to sell a collection of exotic Amazonian animals: a jaguar cub, toucans, rabbits, macaws, '
     'parrots, monkeys and boa constrictors.',
     'That single moment sparked a profound realization: exotic animals deserve more than survival. They deserve '
-    'sanctuary, respect and a life of dignity. What began with one sakawinki monkey evolved into a commitment to '
+    'sanctuary, respect and a life of dignity. What began with one sakiwinki monkey evolved into a commitment to '
     'conservation and care.',
     'Over the years, as the law permits, SA-RA has transformed his private spaces in Guyana and the USA into a sanctuary '
     'that puts the rescue and welfare of poached animals above all else. Each habitat is meticulously designed, every '
@@ -1429,7 +1429,7 @@ WILDLIFE_STORY = ('Our Story', [
     'CULCHA Wildlife stands as a testament to how personal passion, guided by ethics and purpose, can create something '
     'truly extraordinary.',
 ])
-WILDLIFE_PRIVATE = ('Invitation Only', 'A Private Sanctuary',
+WILDLIFE_PRIVATE = ('Invitation Only', 'A Sacred Sanctuary',
     'Because of how these animals were rescued, and the traumatizing conditions they were kept in, CULCHA Wildlife is '
     'not open to the public. We are an exclusive, invitation-only sanctuary, hosting a carefully selected group of '
     'dignitaries, VIPs and global celebrities. This privacy frees us from the pressures of mass tourism, so we can keep '
