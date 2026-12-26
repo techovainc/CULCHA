@@ -1413,6 +1413,27 @@ WILDLIFE_DESCRIPTION = 'Culcha Wildlife: providing a home and safe haven for res
 WILDLIFE_PHOTO = ('wildlife-monkey.jpg', 'A squirrel monkey hangs upside down among banana leaves, looking at the camera')
 WILDLIFE_TEXT = 'Providing a home &amp; safe haven for rescued wildlife.'
 WILDLIFE_FB = 'https://www.facebook.com/CulchaWildlife'
+# Under the intro row: the story (in the M.A.C.A essay panel style), then the privacy note (in the dark CULCHA
+# Compassion card style), then the animal sections.
+WILDLIFE_STORY = ('Our Story', [
+    'CULCHA Wildlife’s journey began not as a grand vision, but as a sacred sanctuary for SA-RA and his beloved '
+    'sakawinki monkey. The turning point came unexpectedly, when a local Guyanese poacher who ships animals to the US '
+    'approached him offering to sell a collection of exotic Amazonian animals: a jaguar cub, toucans, rabbits, macaws, '
+    'parrots, monkeys and boa constrictors.',
+    'That single moment sparked a profound realization: exotic animals deserve more than survival. They deserve '
+    'sanctuary, respect and a life of dignity. What began with one sakawinki monkey evolved into a commitment to '
+    'conservation and care.',
+    'Over the years, as the law permits, SA-RA has transformed his private spaces in Guyana and the USA into a sanctuary '
+    'that puts the rescue and welfare of poached animals above all else. Each habitat is meticulously designed, every '
+    'animal receives professional care, and the philosophy remains unchanged: <em>true luxury lies in responsibility</em>.',
+    'CULCHA Wildlife stands as a testament to how personal passion, guided by ethics and purpose, can create something '
+    'truly extraordinary.',
+])
+WILDLIFE_PRIVATE = ('Invitation Only', 'A Private Sanctuary',
+    'Because of how these animals were rescued, and the traumatizing conditions they were kept in, CULCHA Wildlife is '
+    'not open to the public. We are an exclusive, invitation-only sanctuary, hosting a carefully selected group of '
+    'dignitaries, VIPs and global celebrities. This privacy frees us from the pressures of mass tourism, so we can keep '
+    'the highest standards of animal welfare and create truly meaningful experiences for our guests.')
 # Sections under the intro row, one per kind of animal: (anchor, kicker, heading, photos). Photos are
 # (file in scripts/assets, alt text, focus for the 4:3 crop). The first photo is the big one: 4 columns on
 # laptops (it takes 2x2, the rest fill the other 2x2), 2 on tablets (it spans both), 1 on phones. A section of
@@ -1467,7 +1488,12 @@ def wildlife_html(page_dir):
         f'<div class="ab-text"><p class="ab-num">Rescue &amp; Sanctuary</p><h2 id="wl-name">{WILDLIFE_NAME}</h2>'
         f'<p>{WILDLIFE_TEXT}</p>'
         f'<a class="ab-btn" href="{WILDLIFE_FB}" target="_blank" rel="noopener">Follow on Facebook</a></div>'
-        '</article>' + ''.join(
+        '</article>'
+        + f'<div class="ac-essay wl-story"><div class="ab-text"><h2 id="wl-story">{WILDLIFE_STORY[0]}</h2></div>'
+        + ''.join(f'<p>{t}</p>' for t in WILDLIFE_STORY[1]) + '</div>'
+        + f'<div class="ac-feature wl-private"><p class="ac-feature-kicker">{WILDLIFE_PRIVATE[0]}</p>'
+          f'<h3>{WILDLIFE_PRIVATE[1]}</h3><p>{WILDLIFE_PRIVATE[2]}</p></div>'
+        + ''.join(
             f'<div class="ev-head ab-text wl-head" id="{anchor}"><p class="ab-num">{kicker}</p><h2 id="wl-{anchor}">{head}</h2></div>'
             f'<div class="wl-grid wl-n{len(photos)}" role="group" aria-labelledby="wl-{anchor}">' + ''.join(
                 f'<figure class="wl-tile"><img src="{base}assets/media/{f}" alt="{html.escape(a)}" style="object-position:{pos}" '
