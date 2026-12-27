@@ -64,7 +64,7 @@ LOGO_SWAP = {
     'M_A_C_20Logo-c15b838906dd.png': 'culcha-medallion-320.webp',  # header
 }
 FOOTER_SOCIAL = [
-    ('Instagram', 'http://www.instagram.com/musicartculture', 'assets/media/01c3aff52f2a4dffa526d7a9843d46ea-cfd68bd491ef.png'),
+    ('Instagram', 'https://www.instagram.com/culchasociety', 'assets/media/01c3aff52f2a4dffa526d7a9843d46ea-cfd68bd491ef.png'),
     ('SoundCloud', 'https://soundcloud.com/MorGlobal', 'assets/media/03ea2af965014a3eb32df628a4c18c0e-0914e0f848fd.png'),
     ('Facebook', 'http://www.facebook.com/TheMACFoundation', 'assets/media/0fdef751204647a3bbd7eaa2827ed4f9-ca8873cfe0cb.png'),
     ('YouTube', 'https://www.youtube.com/channel/UC52e51IASxOsP_65sdxVNJw?view_as=subscriber', 'assets/media/78aa2057f0cb42fbbaffcbc36280a64a-12e81c8d9269.png'),
@@ -1408,7 +1408,7 @@ def make_events(academy_doc):
 # Facebook page's profile picture (a squirrel monkey upside down, 720px square) as the hero, and the monkey video
 # in the row below it beside the words and the Facebook button.
 WILDLIFE_TITLE = 'Wildlife'
-WILDLIFE_NAME = 'Culcha Wildlife'
+WILDLIFE_NAME = 'Meet Makoo'  # the intro row's heading, over his story
 WILDLIFE_DESCRIPTION = 'Culcha Wildlife: providing a home and safe haven for rescued wildlife'
 WILDLIFE_PHOTO = ('wildlife-monkey.jpg', 'A squirrel monkey hangs upside down among banana leaves, looking at the camera')
 WILDLIFE_TEXT = 'Providing a home &amp; safe haven for rescued animals.'  # under the hero title
@@ -2187,6 +2187,8 @@ def clean_page(doc, page_dir):
                  lambda m: m.group(1) + (m.group(2) or './'), doc)
     # Wix's links labelled Info@Culcha.org mailed Tribe@Culcha.org: Info@Culcha.org is the right address.
     doc = doc.replace('mailto:Tribe@Culcha.org', 'mailto:Info@Culcha.org')
+    # The foundation's Instagram is now instagram.com/culchasociety (Wix's social bar still had the old account).
+    doc = doc.replace('http://www.instagram.com/musicartculture', 'https://www.instagram.com/culchasociety')
     # Links to pages' old addresses -> their new ones (PAGE_MOVES).
     for old, new in PAGE_MOVES.items():
         doc = re.sub(r'(href="(?:\.\./)*)' + old + '/', r'\g<1>' + new + '/', doc)
