@@ -1416,9 +1416,9 @@ WILDLIFE_FB = 'https://www.facebook.com/CulchaWildlife'
 WILDLIFE_IG = 'https://www.instagram.com/culchawildlife'
 # Beside the video, under the CULCHA Wildlife heading (under the video on phones): Makoo, the monkey in the video.
 WILDLIFE_MAKOO = [
-    'This is the sakiwinki monkey SA-RA rescued from a traumatic ordeal, the rescue that ignited the CULCHA Wildlife '
-    'initiative. Captured from his natural habitat, he was shopped around for sale, and SA-RA watched him being teased '
-    'and beaten just so potential customers could be entertained by his reactions.',
+    'CULCHA Wildlife began with one small sakiwinki monkey. Captured from his natural habitat, he was being shopped '
+    'around for sale, and SA-RA watched him being teased and beaten just so potential customers could be entertained '
+    'by his reactions.',
     'He was just eight months old, with an open wound on his chin that bled heavily. SA-RA bargained for him and brought '
     'him home. With the right care he was nursed and nourished back to full health, and treated like royalty. SA-RA named '
     'him <strong>Makoo</strong> and adorned him with a beaded necklace made by hand.',
@@ -1459,7 +1459,7 @@ WILDLIFE_VIDEOS = {
     'intro': ('wildlife-monkey.mp4', 'wildlife-monkey-video-poster.jpg', 'Squirrel monkey eating sweets video'),
 }
 WILDLIFE_SECTIONS = [
-    ('monkeys', 'Sakiwinki Monkeys', 'Monkeys', [
+    ('monkeys', 'Monkeys', 'Sakiwinki Monkeys', [
         ('wildlife-monkey-shoulder.jpg', 'A squirrel monkey perches on the shoulder of someone in a white head wrap, white '
          'T-shirt and long beaded necklaces, who looks down beside it', '50% 38%'),
         ('wildlife-monkey-lookout.jpg', 'A squirrel monkey lies across the top of someone’s locs, looking out', '30% 40%'),
