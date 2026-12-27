@@ -1128,7 +1128,8 @@ ACADEMY_TRACKS = [
     ('cultural-ambassadors', 'culture', 'Cultural Ambassadors', 'Culture Bearers · Artists · Community Leaders',
      'Cultural ambassadors help people of one culture understand another, person to person. Here is what the role '
      'asks, where it is practiced, and why cultural capital makes the work matter.',
-     'about-fan-beads.jpg', 'Hands tying strands of black and gold waist beads above a patterned white wrap', [
+     'academy-ambassadors.jpg', 'Ten people in tailored suits, head wraps, African prints and hats pose across the green '
+     'seats of an empty grandstand', [
          ('Embodied Cultural Capital', [
              'Lasting habits of mind and body: knowledge, skills, language, manners and taste.',
              'It is gained over time, through upbringing, practice and education, and cannot be handed to someone else.',
