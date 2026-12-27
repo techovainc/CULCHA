@@ -1414,6 +1414,19 @@ WILDLIFE_PHOTO = ('wildlife-monkey.jpg', 'A squirrel monkey hangs upside down am
 WILDLIFE_TEXT = 'Providing a home &amp; safe haven for rescued animals.'  # under the hero title
 WILDLIFE_FB = 'https://www.facebook.com/CulchaWildlife'
 WILDLIFE_IG = 'https://www.instagram.com/culchawildlife'
+# Beside the video, under the CULCHA Wildlife heading (under the video on phones): Makoo, the monkey in the video.
+WILDLIFE_MAKOO = [
+    'This is the sakiwinki monkey SA-RA rescued from a traumatic ordeal, the rescue that ignited the CULCHA Wildlife '
+    'initiative. Captured from his natural habitat, he was shopped around for sale, and SA-RA watched him being teased '
+    'and beaten just so potential customers could be entertained by his reactions.',
+    'He was just eight months old, with an open wound on his chin that bled heavily. SA-RA bargained for him and brought '
+    'him home. With the right care he was nursed and nourished back to full health, and treated like royalty. SA-RA named '
+    'him <strong>Makoo</strong> and adorned him with a beaded necklace made by hand.',
+    'For weeks Makoo was aggressive every day, but he was never mistreated, and in time he began to interact with us. '
+    'Within a few months his confidence had visibly grown, and so had his trust in people.',
+    'We have since released him, and to our surprise he still visits the sanctuary, to sleep or just to spend a little '
+    'time with us. Today Makoo lives in nature, and whenever he chooses to visit, his favorite treats are waiting.',
+]
 # Under the intro row: the story (in the M.A.C.A essay panel style), then the animal sections, then last the privacy
 # note (in the dark CULCHA Compassion card style) with the Follow on Facebook and Instagram buttons, one under the other.
 WILDLIFE_STORY = ('Our Story', [
@@ -1493,7 +1506,7 @@ def wildlife_html(page_dir):
         '<div class="ab-photo wl-intro-video"><div class="culcha-paint" aria-hidden="true"><i></i></div>'
         + wl_video('intro') + '</div>'
         f'<div class="ab-text"><p class="ab-num">Rescue &amp; Sanctuary</p><h2 id="wl-name">{WILDLIFE_NAME}</h2>'
-        '</div>'
+        + ''.join(f'<p>{t}</p>' for t in WILDLIFE_MAKOO) + '</div>'
         '</article>'
         + f'<div class="ac-essay wl-story"><div class="ab-text"><h2 id="wl-story">{WILDLIFE_STORY[0]}</h2></div>'
         + ''.join(f'<p>{t}</p>' for t in WILDLIFE_STORY[1]) + '</div>'
