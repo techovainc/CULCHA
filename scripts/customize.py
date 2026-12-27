@@ -1631,6 +1631,10 @@ PAGE_TEXT = {
                 'essence of its location, mood, texture, and the rich storytelling traditions of the Motherland, resonating '
                 'globally. Explore with us as we showcase fashion as a form of cultural expression and empowerment.',
                 ASETAN_INTRO)],
+    # ORIJIN: the recording-deal sentence taken out; "their music" then had no one to refer to
+    'music': [('Offered a recording deal at just 17, SA-RA chose a different path: advocating for independent artists. '
+               'This program aims to distribute their music globally',
+               'This program aims to distribute independent artists’ music globally')],
     'video': [('Oju-iTan | CULCHA Foundation', 'Video | CULCHA Foundation')],  # page title, og:title, twitter:title
     'about': [('<title>WE ARE | CULCHA</title>', '<title>Who We Are | CULCHA</title>'),
               ('content="WE ARE | CULCHA"', 'content="Who We Are | CULCHA"')],
