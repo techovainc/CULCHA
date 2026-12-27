@@ -1419,7 +1419,7 @@ WILDLIFE_STORY = ('Our Story', [
     'CULCHA Wildlife’s journey began not as a grand vision, but as a sacred sanctuary for SA-RA and his beloved '
     'sakiwinki monkey. The turning point came unexpectedly, when a local Guyanese poacher who ships animals to the US '
     'approached him offering to sell a collection of exotic Amazonian animals: a jaguar cub, toucans, rabbits, macaws, '
-    'parrots, monkeys and boa constrictors.',
+    'parrots, monkeys and ball pythons.',
     'That single moment sparked a profound realization: exotic animals deserve more than survival. They deserve '
     'sanctuary, respect and a life of dignity. What began with one sakiwinki monkey evolved into a commitment to '
     'conservation and care.',
