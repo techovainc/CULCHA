@@ -1437,7 +1437,7 @@ WILDLIFE_PRIVATE = ('Invitation Only', 'A Sacred Sanctuary',
 # Sections under the intro row, one per kind of animal: (anchor, kicker, heading, photos). Photos are
 # (file in scripts/assets, alt text, focus for the 4:3 crop). The first photo is the big one: 4 columns on
 # laptops (it takes 2x2, the rest fill the other 2x2), 2 on tablets (it spans both), 1 on phones. A section of
-# four photos is an even 2x2 grid instead (wl-n4).
+# four photos is an even 2x2 grid instead (wl-n4); a single photo is shown whole, wide (wl-n1).
 # Videos in the Events page's video frame (gold ring, the site's play button): 'intro' is the one beside the intro
 # words (where a photo would be); a section anchor puts one centred under that section's photos.
 # anchor -> (file in scripts/assets/video, poster in scripts/assets, label).
@@ -1459,6 +1459,10 @@ WILDLIFE_SECTIONS = [
         ('wildlife-bird-feathers.jpg', 'A ringed hand strokes the head of a blue-and-gold macaw, its blue back feathers lit by the sun', '70% 50%'),
         ('wildlife-bird-fence.jpg', 'A blue-and-gold macaw on a wooden fence looks back over its shoulder, its long tail hanging down', '25% 40%'),
         ('wildlife-bird-fruit.jpg', 'Two green parrots eat orange fruit on a perch, beside coconut shells of cherries and star fruit', '50% 50%'),
+    ]),
+    ('reptiles', 'Reptiles', 'Boa Constrictor', [
+        ('wildlife-boa-prayer.jpg', 'A snake coiled around the wrist of someone in a white head wrap and white jacket, hands '
+         'pressed together in prayer, eyes closed, by a lake among autumn trees', '50% 50%'),
     ]),
 ]
 

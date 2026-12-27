@@ -1576,3 +1576,7 @@ html.cd-js .vinyl.cd-on:hover .vinyl-disc, html.cd-js .vinyl.cd-on:focus-visible
 .culcha-wildlife .wl-story { margin-top: 70px; }
 .culcha-wildlife .wl-private { max-width: 900px; margin: 0 auto; }
 .culcha-wildlife .wl-private p:last-child { margin-bottom: 0; }
+/* one photo: shown whole and wide */
+.culcha-wildlife .wl-n1 { grid-template-columns: 1fr; max-width: 980px; }
+.culcha-wildlife .wl-n1 .wl-tile:first-child { grid-column: auto; grid-row: auto; aspect-ratio: auto; }
+.culcha-wildlife .wl-n1 .wl-tile:first-child img { position: static; height: auto; }
