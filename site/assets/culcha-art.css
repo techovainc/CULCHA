@@ -1588,3 +1588,6 @@ html.cd-js .vinyl.cd-on:hover .vinyl-disc, html.cd-js .vinyl.cd-on:focus-visible
 .culcha-wildlife .wl-tile { box-shadow: 0 0 0 3px #E8BE4D, 0 0 26px rgba(232, 190, 77, .55), 0 18px 36px -18px rgba(0, 0, 0, .4); }
 /* phones: Our Story closer to the intro heading */
 @media (max-width: 600px) { .culcha-wildlife .wl-row { padding-bottom: 0; } .culcha-wildlife .wl-story { margin-top: 24px; } }
+.culcha-wildlife .wl-follow { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.culcha-wildlife .wl-follow .ab-btn { box-sizing: border-box; width: 310px; max-width: 100%; text-align: center; margin-left: 0; margin-right: 0; }
+@media (max-width: 600px) { .culcha-wildlife .wl-follow .ab-btn { min-width: 0; width: 100%; max-width: 270px; } }

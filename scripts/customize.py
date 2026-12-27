@@ -1413,8 +1413,9 @@ WILDLIFE_DESCRIPTION = 'Culcha Wildlife: providing a home and safe haven for res
 WILDLIFE_PHOTO = ('wildlife-monkey.jpg', 'A squirrel monkey hangs upside down among banana leaves, looking at the camera')
 WILDLIFE_TEXT = 'Providing a home &amp; safe haven for rescued animals.'  # under the hero title
 WILDLIFE_FB = 'https://www.facebook.com/CulchaWildlife'
+WILDLIFE_IG = 'https://www.instagram.com/culchawildlife'
 # Under the intro row: the story (in the M.A.C.A essay panel style), then the animal sections, then last the privacy
-# note (in the dark CULCHA Compassion card style) with the Follow on Facebook button.
+# note (in the dark CULCHA Compassion card style) with the Follow on Facebook and Instagram buttons, one under the other.
 WILDLIFE_STORY = ('Our Story', [
     'CULCHA Wildlife’s journey began not as a grand vision, but as a sacred sanctuary for SA-RA and his beloved '
     'sakiwinki monkey. The turning point came unexpectedly, when a local Guyanese poacher who ships animals to the US '
@@ -1506,7 +1507,8 @@ def wildlife_html(page_dir):
             for anchor, kicker, head, photos in WILDLIFE_SECTIONS)
         + f'<div class="ac-feature wl-private"><p class="ac-feature-kicker">{WILDLIFE_PRIVATE[0]}</p>'
           f'<h3>{WILDLIFE_PRIVATE[1]}</h3><p>{WILDLIFE_PRIVATE[2]}</p>'
-          f'<a class="ab-btn" href="{WILDLIFE_FB}" target="_blank" rel="noopener">Follow on Facebook</a></div>'
+          f'<div class="wl-follow"><a class="ab-btn" href="{WILDLIFE_FB}" target="_blank" rel="noopener">Follow on Facebook</a>'
+          f'<a class="ab-btn" href="{WILDLIFE_IG}" target="_blank" rel="noopener">Follow on Instagram</a></div></div>'
         + '</div></section>')
 
 
