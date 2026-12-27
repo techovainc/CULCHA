@@ -1581,3 +1581,6 @@ html.cd-js .vinyl.cd-on:hover .vinyl-disc, html.cd-js .vinyl.cd-on:focus-visible
 .culcha-wildlife .wl-n1 .wl-tile:first-child img { position: static; height: auto; }
 .culcha-wildlife .wl-private .ab-btn { white-space: nowrap; }
 @media (max-width: 600px) { .culcha-wildlife .wl-private .ab-btn { padding-left: 22px; padding-right: 22px; letter-spacing: .14em; } }
+.culcha-wildlife .wl-tagline { margin: 22px auto 0; max-width: 640px; font: italic 400 clamp(18px, 1.8vw, 24px)/1.45 'playfair display', serif;
+  color: #fff; text-shadow: rgba(0, 0, 0, .85) 0 1px 3px, rgba(0, 0, 0, .6) 0 0 18px; }
+.culcha-wildlife .ab-kicker { text-shadow: rgba(0, 0, 0, .85) 0 1px 3px, rgba(0, 0, 0, .6) 0 0 18px; }

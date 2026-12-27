@@ -1411,7 +1411,7 @@ WILDLIFE_TITLE = 'Wildlife'
 WILDLIFE_NAME = 'Culcha Wildlife'
 WILDLIFE_DESCRIPTION = 'Culcha Wildlife: providing a home and safe haven for rescued wildlife'
 WILDLIFE_PHOTO = ('wildlife-monkey.jpg', 'A squirrel monkey hangs upside down among banana leaves, looking at the camera')
-WILDLIFE_TEXT = 'Providing a home &amp; safe haven for rescued wildlife.'
+WILDLIFE_TEXT = 'Providing a home &amp; safe haven for rescued animals.'  # under the hero title
 WILDLIFE_FB = 'https://www.facebook.com/CulchaWildlife'
 # Under the intro row: the story (in the M.A.C.A essay panel style), then the animal sections, then last the privacy
 # note (in the dark CULCHA Compassion card style) with the Follow on Facebook button.
@@ -1485,13 +1485,14 @@ def wildlife_html(page_dir):
     return (
         '<section id="culcha-wildlife" class="culcha-about culcha-events culcha-wildlife" aria-labelledby="culcha-wildlife-title">'
         f'<div class="ab-hero"><img class="ab-hero-bg" src="{src}" alt="{html.escape(alt)}" fetchpriority="high">'
-        f'<div class="ab-hero-text"><p class="ab-kicker">CULCHA</p><h1 id="culcha-wildlife-title">{WILDLIFE_TITLE}</h1></div>'
+        f'<div class="ab-hero-text"><p class="ab-kicker">CULCHA</p><h1 id="culcha-wildlife-title">{WILDLIFE_TITLE}</h1>'
+        f'<p class="wl-tagline">{WILDLIFE_TEXT}</p></div>'
         '<span class="ab-edge" aria-hidden="true"></span></div>'
         '<div class="ab-rows"><article class="ab-row wl-row" aria-labelledby="wl-name">'
         '<div class="ab-photo wl-intro-video"><div class="culcha-paint" aria-hidden="true"><i></i></div>'
         + wl_video('intro') + '</div>'
         f'<div class="ab-text"><p class="ab-num">Rescue &amp; Sanctuary</p><h2 id="wl-name">{WILDLIFE_NAME}</h2>'
-        f'<p>{WILDLIFE_TEXT}</p></div>'
+        '</div>'
         '</article>'
         + f'<div class="ac-essay wl-story"><div class="ab-text"><h2 id="wl-story">{WILDLIFE_STORY[0]}</h2></div>'
         + ''.join(f'<p>{t}</p>' for t in WILDLIFE_STORY[1]) + '</div>'
