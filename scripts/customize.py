@@ -1416,9 +1416,9 @@ WILDLIFE_FB = 'https://www.facebook.com/CulchaWildlife'
 WILDLIFE_IG = 'https://www.instagram.com/culchawildlife'
 # Beside the video, under the CULCHA Wildlife heading (under the video on phones): Makoo, the monkey in the video.
 WILDLIFE_MAKOO = [
-    'CULCHA Wildlife began with one small sakiwinki monkey. Captured from his natural habitat, he was being shopped '
-    'around for sale, and SA-RA watched him being teased and beaten just so potential customers could be entertained '
-    'by his reactions.',
+    '“It’s not the size of the animal in the fight, it’s the size of the fight in the animal.” For one small monkey, '
+    'that fight is what kept him alive. Captured from his natural habitat, he was being shopped around for sale, and '
+    'SA-RA watched him being teased and beaten just so potential customers could be entertained by his reactions.',
     'He was just eight months old, with an open wound on his chin that bled heavily. SA-RA bargained for him and brought '
     'him home. With the right care he was nursed and nourished back to full health, and treated like royalty. SA-RA named '
     'him <strong>Makoo</strong> and adorned him with a beaded necklace made by hand.',
