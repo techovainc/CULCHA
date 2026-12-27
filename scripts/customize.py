@@ -1413,8 +1413,8 @@ WILDLIFE_DESCRIPTION = 'Culcha Wildlife: providing a home and safe haven for res
 WILDLIFE_PHOTO = ('wildlife-monkey.jpg', 'A squirrel monkey hangs upside down among banana leaves, looking at the camera')
 WILDLIFE_TEXT = 'Providing a home &amp; safe haven for rescued wildlife.'
 WILDLIFE_FB = 'https://www.facebook.com/CulchaWildlife'
-# Under the intro row: the story (in the M.A.C.A essay panel style), then the privacy note (in the dark CULCHA
-# Compassion card style), then the animal sections.
+# Under the intro row: the story (in the M.A.C.A essay panel style), then the animal sections, then last the privacy
+# note (in the dark CULCHA Compassion card style) with the Follow on Facebook button.
 WILDLIFE_STORY = ('Our Story', [
     'CULCHA Wildlife’s journey began not as a grand vision, but as a sacred sanctuary for SA-RA and his beloved '
     'sakiwinki monkey. The turning point came unexpectedly, when a local Guyanese poacher who ships animals to the US '
@@ -1445,7 +1445,7 @@ WILDLIFE_VIDEOS = {
     'intro': ('wildlife-monkey.mp4', 'wildlife-monkey-video-poster.jpg', 'Squirrel monkey eating sweets video'),
 }
 WILDLIFE_SECTIONS = [
-    ('monkeys', 'Squirrel Monkeys', 'Monkeys', [
+    ('monkeys', 'Sakiwinki Monkeys', 'Monkeys', [
         ('wildlife-monkey-shoulder.jpg', 'A squirrel monkey perches on the shoulder of someone in a white head wrap, white '
          'T-shirt and long beaded necklaces, who looks down beside it', '50% 38%'),
         ('wildlife-monkey-lookout.jpg', 'A squirrel monkey lies across the top of someone’s locs, looking out', '30% 40%'),
@@ -1491,13 +1491,10 @@ def wildlife_html(page_dir):
         '<div class="ab-photo wl-intro-video"><div class="culcha-paint" aria-hidden="true"><i></i></div>'
         + wl_video('intro') + '</div>'
         f'<div class="ab-text"><p class="ab-num">Rescue &amp; Sanctuary</p><h2 id="wl-name">{WILDLIFE_NAME}</h2>'
-        f'<p>{WILDLIFE_TEXT}</p>'
-        f'<a class="ab-btn" href="{WILDLIFE_FB}" target="_blank" rel="noopener">Follow on Facebook</a></div>'
+        f'<p>{WILDLIFE_TEXT}</p></div>'
         '</article>'
         + f'<div class="ac-essay wl-story"><div class="ab-text"><h2 id="wl-story">{WILDLIFE_STORY[0]}</h2></div>'
         + ''.join(f'<p>{t}</p>' for t in WILDLIFE_STORY[1]) + '</div>'
-        + f'<div class="ac-feature wl-private"><p class="ac-feature-kicker">{WILDLIFE_PRIVATE[0]}</p>'
-          f'<h3>{WILDLIFE_PRIVATE[1]}</h3><p>{WILDLIFE_PRIVATE[2]}</p></div>'
         + ''.join(
             f'<div class="ev-head ab-text wl-head" id="{anchor}"><p class="ab-num">{kicker}</p><h2 id="wl-{anchor}">{head}</h2></div>'
             f'<div class="wl-grid wl-n{len(photos)}" role="group" aria-labelledby="wl-{anchor}">' + ''.join(
@@ -1506,6 +1503,9 @@ def wildlife_html(page_dir):
                 f'height="{Image.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", f)).size[1]}" '
                 'loading="lazy"></figure>' for f, a, pos in photos) + '</div>' + wl_video(anchor)
             for anchor, kicker, head, photos in WILDLIFE_SECTIONS)
+        + f'<div class="ac-feature wl-private"><p class="ac-feature-kicker">{WILDLIFE_PRIVATE[0]}</p>'
+          f'<h3>{WILDLIFE_PRIVATE[1]}</h3><p>{WILDLIFE_PRIVATE[2]}</p>'
+          f'<a class="ab-btn" href="{WILDLIFE_FB}" target="_blank" rel="noopener">Follow on Facebook</a></div>'
         + '</div></section>')
 
 

@@ -1574,9 +1574,10 @@ html.cd-js .vinyl.cd-on:hover .vinyl-disc, html.cd-js .vinyl.cd-on:focus-visible
 @media (max-width: 600px) { .culcha-wildlife .wl-n4 { grid-template-columns: 1fr; } }
 .culcha-wildlife .wl-video { margin: 40px auto 0; }
 .culcha-wildlife .wl-story { margin-top: 70px; }
-.culcha-wildlife .wl-private { max-width: 900px; margin: 0 auto; }
-.culcha-wildlife .wl-private p:last-child { margin-bottom: 0; }
+.culcha-wildlife .wl-private { max-width: 900px; margin: 80px auto 0; }
 /* one photo: shown whole and wide */
 .culcha-wildlife .wl-n1 { grid-template-columns: 1fr; max-width: 980px; }
 .culcha-wildlife .wl-n1 .wl-tile:first-child { grid-column: auto; grid-row: auto; aspect-ratio: auto; }
 .culcha-wildlife .wl-n1 .wl-tile:first-child img { position: static; height: auto; }
+.culcha-wildlife .wl-private .ab-btn { white-space: nowrap; }
+@media (max-width: 600px) { .culcha-wildlife .wl-private .ab-btn { padding-left: 22px; padding-right: 22px; letter-spacing: .14em; } }
