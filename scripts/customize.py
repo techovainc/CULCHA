@@ -1473,10 +1473,14 @@ WILDLIFE_SECTIONS = [
         ('wildlife-bird-feathers.jpg', 'A ringed hand strokes the head of a blue-and-gold macaw, its blue back feathers lit by the sun', '70% 50%'),
         ('wildlife-bird-fence.jpg', 'A blue-and-gold macaw on a wooden fence looks back over its shoulder, its long tail hanging down', '25% 40%'),
         ('wildlife-bird-fruit.jpg', 'Two green parrots eat orange fruit on a perch, beside coconut shells of cherries and star fruit', '50% 50%'),
+        ('wildlife-bird-hand.jpg', 'Someone in a patterned cap and striped sweater reaches over a wooden fence to a blue-and-gold '
+         'macaw stepping onto their hand, trees in the sun behind', '100% 50%'),
     ]),
     ('reptiles', 'Reptiles', 'Ball Python', [
         ('wildlife-boa-prayer.jpg', 'A snake coiled around the wrist of someone in a white head wrap and white jacket, hands '
          'pressed together in prayer, eyes closed, by a lake among autumn trees', '50% 50%'),
+        ('wildlife-boa-hold.jpg', 'Someone in a white head wrap and white hooded jacket, eyes closed, holding a ball python '
+         'up by their face, a gold ring on their finger, against autumn trees', '50% 50%'),
     ]),
 ]
 
