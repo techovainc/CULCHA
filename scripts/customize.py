@@ -66,7 +66,7 @@ LOGO_SWAP = {
 FOOTER_SOCIAL = [
     ('Instagram', 'https://www.instagram.com/culchasociety', 'assets/media/01c3aff52f2a4dffa526d7a9843d46ea-cfd68bd491ef.png'),
     ('SoundCloud', 'https://soundcloud.com/MorGlobal', 'assets/media/03ea2af965014a3eb32df628a4c18c0e-0914e0f848fd.png'),
-    ('Facebook', 'http://www.facebook.com/TheMACFoundation', 'assets/media/0fdef751204647a3bbd7eaa2827ed4f9-ca8873cfe0cb.png'),
+    ('Facebook', 'https://www.facebook.com/share/1HnvgZaJAB/', 'assets/media/0fdef751204647a3bbd7eaa2827ed4f9-ca8873cfe0cb.png'),
     ('YouTube', 'https://www.youtube.com/channel/UC52e51IASxOsP_65sdxVNJw?view_as=subscriber', 'assets/media/78aa2057f0cb42fbbaffcbc36280a64a-12e81c8d9269.png'),
 ]
 FOOTER = [
@@ -2193,6 +2193,8 @@ def clean_page(doc, page_dir):
     doc = doc.replace('mailto:Tribe@Culcha.org', 'mailto:Info@Culcha.org')
     # The foundation's Instagram is now instagram.com/culchasociety (Wix's social bar still had the old account).
     doc = doc.replace('http://www.instagram.com/musicartculture', 'https://www.instagram.com/culchasociety')
+    # Likewise the foundation's Facebook: the share link the owner gave, in place of facebook.com/TheMACFoundation.
+    doc = doc.replace('http://www.facebook.com/TheMACFoundation', 'https://www.facebook.com/share/1HnvgZaJAB/')
     # Links to pages' old addresses -> their new ones (PAGE_MOVES).
     for old, new in PAGE_MOVES.items():
         doc = re.sub(r'(href="(?:\.\./)*)' + old + '/', r'\g<1>' + new + '/', doc)
