@@ -1425,7 +1425,7 @@ WILDLIFE_STORY = ('Our Story', [
     'conservation and care.',
     'Over the years, as the law permits, SA-RA has transformed his private spaces in Guyana and the USA into a sanctuary '
     'that puts the rescue and welfare of poached animals above all else. Each habitat is meticulously designed, every '
-    'animal receives professional care, and the philosophy remains unchanged: <em>true luxury lies in responsibility</em>.',
+    'animal receives professional care, and the philosophy remains unchanged: <em>true luxury lies in love, care and responsibility</em>.',
     'CULCHA Wildlife stands as a testament to how personal passion, guided by ethics and purpose, can create something '
     'truly extraordinary.',
 ])
