@@ -1460,7 +1460,7 @@ WILDLIFE_SECTIONS = [
         ('wildlife-bird-fence.jpg', 'A blue-and-gold macaw on a wooden fence looks back over its shoulder, its long tail hanging down', '25% 40%'),
         ('wildlife-bird-fruit.jpg', 'Two green parrots eat orange fruit on a perch, beside coconut shells of cherries and star fruit', '50% 50%'),
     ]),
-    ('reptiles', 'Reptiles', 'Boa Constrictor', [
+    ('reptiles', 'Reptiles', 'Ball Python', [
         ('wildlife-boa-prayer.jpg', 'A snake coiled around the wrist of someone in a white head wrap and white jacket, hands '
          'pressed together in prayer, eyes closed, by a lake among autumn trees', '50% 50%'),
     ]),
