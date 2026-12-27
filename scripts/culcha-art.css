@@ -1591,3 +1591,12 @@ html.cd-js .vinyl.cd-on:hover .vinyl-disc, html.cd-js .vinyl.cd-on:focus-visible
 .culcha-wildlife .wl-follow { display: flex; flex-direction: column; align-items: center; gap: 4px; }
 .culcha-wildlife .wl-follow .ab-btn { box-sizing: border-box; width: 310px; max-width: 100%; text-align: center; margin-left: 0; margin-right: 0; }
 @media (max-width: 600px) { .culcha-wildlife .wl-follow .ab-btn { min-width: 0; width: 100%; max-width: 270px; } }
+/* Our Story: its gold edge is a brush stroke that paints down as the panel scrolls by (culcha-art.js sets --wl-p,
+ * 0 to 1, and .wl-line-js; without it, or with reduced motion, the stroke is simply all there) */
+.culcha-wildlife .wl-story { border-left: 0; }
+.culcha-wildlife .wl-story::before {
+  content: ""; position: absolute; top: -8px; bottom: -8px; left: -10px; width: 22px; pointer-events: none;
+  background: linear-gradient(180deg, #E8BE4D, #c99813 55%, #E8BE4D);
+  -webkit-mask: url(art/timeline-line-mask.svg) center / 100% 100% no-repeat; mask: url(art/timeline-line-mask.svg) center / 100% 100% no-repeat;
+}
+.culcha-wildlife .wl-story.wl-line-js::before { clip-path: inset(0 0 calc(100% - var(--wl-p, 0) * 100%) 0); transition: clip-path .25s linear; }

@@ -123,3 +123,23 @@
     io.observe(span);
   });
 })();
+
+/* Wildlife page, Our Story: the gold brush stroke down its left edge paints down as the panel scrolls through the
+ * window, from when its top passes 85% of the way down to when its bottom does (--wl-p, 0 to 1). */
+(function () {
+  var el = document.querySelector('.wl-story');
+  if (!el) return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  el.classList.add('wl-line-js');
+  var ticking = false;
+  function update() {
+    ticking = false;
+    var r = el.getBoundingClientRect(), line = window.innerHeight * 0.85;
+    var p = (line - r.top) / r.height;
+    el.style.setProperty('--wl-p', Math.max(0, Math.min(1, p)).toFixed(4));
+  }
+  function request() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+  window.addEventListener('scroll', request, { passive: true });
+  window.addEventListener('resize', request);
+  update();
+})();
