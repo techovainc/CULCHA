@@ -1608,3 +1608,6 @@ html.cd-js .vinyl.cd-on:hover .vinyl-disc, html.cd-js .vinyl.cd-on:focus-visible
 /* CULCHA CARE card (Academy): Apply for Grant on its own row under the other two buttons, filled gold */
 .ac-feature .ab-btn.ac-apply { display: table; margin: 10px auto 0; background: #E8BE4D; color: #111; }
 .ac-feature .ab-btn.ac-apply:hover, .ac-feature .ab-btn.ac-apply:focus-visible { background: #fff; color: #111; }
+/* Contribute: Apply for Grant under the CULCHA CARE paragraph, filled gold like on the Academy page */
+.culcha-give .ab-btn.gv-apply { display: table; margin: 26px auto 0; position: relative; z-index: 2; background: #E8BE4D; border-color: #E8BE4D; color: #111; }
+.culcha-give .ab-btn.gv-apply:hover, .culcha-give .ab-btn.gv-apply:focus-visible { background: #111; border-color: #111; color: #fff; }
