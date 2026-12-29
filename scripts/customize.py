@@ -1499,6 +1499,8 @@ WILDLIFE_SECTIONS = [
         ('wildlife-bird-arm.jpg', 'A blue-and-gold macaw perched on the raised hand of someone in a red embroidered cap and a '
          'striped wrap, who smiles up at it among sunlit leaves', '56% 50%'),
         ('wildlife-bird-feathers.jpg', 'A ringed hand strokes the head of a blue-and-gold macaw, its blue back feathers lit by the sun', '70% 50%'),
+        ('wildlife-bird-wings.jpg', 'A blue-and-gold macaw spreads its wings on the arm of someone in a red embroidered cap, '
+         'beaded necklace and striped wrap, against a wall of ivy', '62% 40%'),
         ('wildlife-bird-fence.jpg', 'A blue-and-gold macaw on a wooden fence looks back over its shoulder, its long tail hanging down', '25% 40%'),
         ('wildlife-bird-hand.jpg', 'Someone in a patterned cap and striped sweater reaches over a wooden fence to a blue-and-gold '
          'macaw stepping onto their hand, trees in the sun behind', '100% 50%'),
