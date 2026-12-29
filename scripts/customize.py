@@ -1651,6 +1651,13 @@ PAGE_TEXT = {
     # "Visionary&nbsp;&&nbsp;Fashion" is one unbreakable word, too wide below ~1400px: it broke as "FASHIO / N"
     'sa-ra': [('>Visionary</span></span>&nbsp;&amp;</span>', '>Visionary</span></span> &amp;</span>')],
     'art': [('>E KAABO</span>', '>Art</span>'),  # the intro's title
+            # the intro (title + description) under the hero: a photo behind it (dimmed), drifting slowly as the page
+            # scrolls (data-culcha-bg-parallax; culcha-art.js and .art-intro-bg in culcha-art.css)
+            ('<div id="bgMedia_comp-l5pojuu0" data-motion-part="BG_MEDIA comp-l5pojuu0" class="ROWgFb"></div>',
+             '<div id="bgMedia_comp-l5pojuu0" data-motion-part="BG_MEDIA comp-l5pojuu0" class="ROWgFb" data-culcha-bg-parallax>'
+             '<img class="art-intro-bg" src="../assets/media/art-intro-staff.jpg" '
+             'srcset="../assets/media/art-intro-staff-1000.jpg 1000w, ../assets/media/art-intro-staff.jpg 2000w" sizes="100vw" '
+             'alt="" width="2000" height="1123" loading="lazy" decoding="async"></div>'),
             ('ART | CULCHA', 'Art | CULCHA'),  # page title, og:title, twitter:title
             ('A Spiritual process unleasing RAW expression', 'A Spiritual process unleashing RAW expression'),
             ('Welcome to our virtual showroom! Aṣetan, derived from the Yoruba word for "masterpiece", embodies our '

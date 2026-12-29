@@ -143,3 +143,25 @@
   window.addEventListener('resize', request);
   update();
 })();
+
+/* Art page intro: the photo behind the title and description drifts more slowly than the page (--art-py), up to
+ * 18% of the section's height either way (the photo is 40% taller than the section). */
+(function () {
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var boxes = [].slice.call(document.querySelectorAll('[data-culcha-bg-parallax]'));
+  if (!boxes.length) return;
+  var ticking = false;
+  function update() {
+    ticking = false;
+    boxes.forEach(function (box) {
+      var r = box.getBoundingClientRect(), img = box.querySelector('img');
+      if (!img || r.bottom < -200 || r.top > window.innerHeight + 200) return;
+      var max = r.height * 0.18, y = -(r.top + r.height / 2 - window.innerHeight / 2) * 0.3;
+      img.style.setProperty('--art-py', Math.max(-max, Math.min(max, y)).toFixed(1) + 'px');
+    });
+  }
+  function request() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+  update();
+  window.addEventListener('scroll', request, { passive: true });
+  window.addEventListener('resize', request);
+})();

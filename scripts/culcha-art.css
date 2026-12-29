@@ -1611,3 +1611,9 @@ html.cd-js .vinyl.cd-on:hover .vinyl-disc, html.cd-js .vinyl.cd-on:focus-visible
 /* Contribute: Apply for Grant under the CULCHA CARE paragraph, filled gold like on the Academy page */
 .culcha-give .ab-btn.gv-apply { display: table; margin: 26px auto 0; position: relative; z-index: 2; background: #E8BE4D; border-color: #E8BE4D; color: #111; }
 .culcha-give .ab-btn.gv-apply:hover, .culcha-give .ab-btn.gv-apply:focus-visible { background: #111; border-color: #111; color: #fff; }
+/* Art page: the photo behind the intro (title + description), dimmed for the white text, drifting with parallax
+ * (culcha-art.js sets --art-py); it is taller than the section so the drift never shows an edge */
+#bgMedia_comp-l5pojuu0[data-culcha-bg-parallax] { position: absolute; inset: 0; overflow: hidden; }
+.art-intro-bg { position: absolute; left: 0; top: -20%; width: 100%; height: 140%; max-width: none; object-fit: cover;
+  object-position: 22% 28%; filter: brightness(.62) saturate(1.05); translate: 0 var(--art-py, 0px); will-change: translate; }
+@media (max-width: 600px) { .art-intro-bg { object-position: 4% 30%; } }
