@@ -1270,6 +1270,31 @@ ACADEMY_FUNDING = [
         ('Brooklyn Arts Council', 'The Brooklyn Arts Fund supports Brooklyn-based artists and organizations making arts '
          'projects for the public.', 'https://brooklynartscouncil.org/what-we-do/grants/brooklyn-arts-fund'),
     ]),
+    ('In the DMV', [
+        ('DC Commission on the Arts and Humanities', 'The Arts and Humanities Fellowship Program gives yearly fellowships '
+         'to DC-resident artists across disciplines, Go-Go music included.', 'https://dcarts.dc.gov/'),
+        ('Maryland State Arts Council', 'Grants for Artists help Maryland artists with working and living expenses; MSAC '
+         'also offers Creativity and Professional Development grants.', 'https://msac.org/programs/grants-artists'),
+        ('Virginia Commission for the Arts', 'Artist Fellowships for professional artists living in Virginia, in disciplines '
+         'that change each year, and Artist Catalyst Grants.', 'https://vca.virginia.gov/'),
+    ]),
+    ('In Atlanta', [
+        ('City of Atlanta Office of Cultural Affairs', 'Grants to Artist Projects and the Emerging Artist Award, for '
+         'professional artists who live and work in the city.', 'https://ocaatlanta.com/'),
+        ('Idea Capital', 'An artist-run collective giving yearly grants to metro Atlanta artists for bold, experimental '
+         'projects, including the Artist as Activist Grant.', 'https://www.ideacapitalatlanta.org/'),
+    ]),
+    ('In Miami', [
+        ('Miami-Dade County Department of Cultural Affairs', 'The Miami Individual Artists (MIA) Grants Program gives '
+         'merit-based awards to artists in all disciplines rooted in Miami’s cultural life.', 'https://miamidadearts.org/'),
+        ('Oolite Arts: The Ellies', 'Miami’s visual arts awards: Creator Awards fund significant projects by South '
+         'Florida visual artists.', 'https://oolitearts.org/ellies/'),
+    ]),
+    ('In Orlando', [
+        ('United Arts of Central Florida', 'Individual Artist grants for public-benefit projects by artists in Orange, '
+         'Osceola, Seminole and Lake counties, plus calls for artists.',
+         'https://unitedartscfl.org/initiatives/individual-artist-grant-projects/'),
+    ]),
 ]
 ACADEMY_TIPS = [
     ('Read the guidelines twice', 'Apply only where you clearly fit what the funder supports.'),
