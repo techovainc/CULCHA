@@ -1605,3 +1605,6 @@ html.cd-js .vinyl.cd-on:hover .vinyl-disc, html.cd-js .vinyl.cd-on:focus-visible
   -webkit-mask: url(art/timeline-line-mask.svg?v=84d389bbef) center / 100% 100% no-repeat; mask: url(art/timeline-line-mask.svg?v=84d389bbef) center / 100% 100% no-repeat;
 }
 .culcha-wildlife .wl-story.wl-line-js::before { clip-path: inset(0 0 calc(100% - var(--wl-p, 0) * 100%) 0); transition: clip-path .25s linear; }
+/* CULCHA CARE card (Academy): Apply for Grant on its own row under the other two buttons, filled gold */
+.ac-feature .ab-btn.ac-apply { display: table; margin: 10px auto 0; background: #E8BE4D; color: #111; }
+.ac-feature .ab-btn.ac-apply:hover, .ac-feature .ab-btn.ac-apply:focus-visible { background: #fff; color: #111; }

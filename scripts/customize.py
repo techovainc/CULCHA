@@ -1000,6 +1000,7 @@ ACADEMY_DESCRIPTION = ('M.A.C.A, the Music Art Culture Academy: in-depth guides 
                        'photographers, videographers and cultural ambassadors, plus funding and grant opportunities.')
 ACADEMY_HERO = ('space-gathering.jpg', 'Seen from above, a musician in white plays an acoustic guitar for friends in a bright studio')
 ACADEMY_MAIL = 'mailto:Info@Culcha.org?subject=M.A.C.A'
+ACADEMY_GRANT_MAIL = 'mailto:Info@Culcha.org?subject=Grant%20Application'  # CULCHA CARE card: Apply for Grant
 ACADEMY_INTRO = ('<strong>M.A.C.A</strong>, the <strong>Music Art Culture Academy</strong>, is where musicians, painters, '
                  'graphic artists, photographers, videographers and cultural ambassadors come to go deeper: '
                  'in-depth guides to the craft '
@@ -1365,7 +1366,8 @@ def academy_html(page_dir):
         f'<p>{ACADEMY_FUNDING_NOTE}</p></div>'
         f'<div class="ac-feature"><p class="ac-feature-kicker">From CULCHA Foundation</p><h3>{ch}</h3><p>{ctext}</p>'
         f'<a class="ab-btn" href="{page_href(page_dir, "donate")}">About CULCHA CARE</a>'
-        f'<a class="ab-btn ac-btn2" href="{ACADEMY_MAIL}">Ask Us</a></div>'
+        f'<a class="ab-btn ac-btn2" href="{ACADEMY_MAIL}">Ask Us</a>'
+        f'<a class="ab-btn ac-apply" href="{ACADEMY_GRANT_MAIL}">Apply for Grant</a></div>'
         f'{groups}'
         '<h3 class="ac-group">Grant-Writing Tips</h3>'
         f'<ol class="ac-tips">{tips}</ol></div></div>'
