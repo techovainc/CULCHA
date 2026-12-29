@@ -154,7 +154,7 @@ PAGE_REMOVE = {
         'comp-l6fhms7x': 'Consult button (last section)',
     },
     'donate': {   # rebuilt in GIVE_*, see give_html
-        'comp-l6bdrdsw': 'CULCHA Compassion / Planned Gifts / Charitable Bequests',
+        'comp-l6bdrdsw': 'CULCHA CARE / Planned Gifts / Charitable Bequests',
         'comp-l6beve5f': 'Donate Auto & Goods / Employer Matching Gift / Life Insurance',
         'comp-l6bfg2kx': 'For Our Community / Retirement Plan / Other Ways to Give',
         'comp-lgzdieap': 'Cash App QR code',
@@ -787,7 +787,7 @@ GIVE_INTRO = ('Whether it is through monetary contributions or donations in kind
               'made directly to specific CULCHA projects of your choice or to the general fund of the Foundation that '
               'supports a host of activities.')
 GIVE_INTRO2 = ('<em>As we receive, we share. Compassion guides our spirit.</em> Annually, through our giving initiative, '
-               '<strong>CULCHA Compassion</strong>, individuals commencing projects that are impactful to the community and '
+               '<strong>CULCHA CARE</strong>, individuals commencing projects that are impactful to the community and '
                'transcend the human experience of others receive a grant from donations or proceeds raised by CULCHA '
                'Foundation for that fiscal year.')
 GIVE_ROWS = [
@@ -860,7 +860,7 @@ def give_html(page_dir):
     return (
         '<section id="culcha-give" class="culcha-about culcha-give" aria-labelledby="culcha-give-title">'
         f'<div class="ab-hero"><img class="ab-hero-bg" src="{media(hero)}" alt="{html.escape(halt)}" fetchpriority="high">'
-        '<div class="ab-hero-text"><p class="ab-kicker">Contribute</p><h1 id="culcha-give-title">CULCHA Compassion</h1></div>'
+        '<div class="ab-hero-text"><p class="ab-kicker">Contribute</p><h1 id="culcha-give-title">CULCHA CARE</h1></div>'
         '<span class="ab-edge" aria-hidden="true"></span></div>'
         '<div class="ab-intro"><div class="culcha-paint" aria-hidden="true"><i></i><i></i><i></i></div>'
         f'<img class="ab-mark" src="{base}{FOOTER_LOGO}" alt="" width="200" height="200">'
@@ -1204,7 +1204,7 @@ ACADEMY_ESSAYS = {
 ACADEMY_FUNDING_NOTE = ('Each link goes to the program’s official site. Deadlines, amounts and eligibility change every '
                         'cycle, so always read the current guidelines before you apply. CULCHA Foundation is not '
                         'affiliated with these organizations.')
-ACADEMY_COMPASSION = ('CULCHA Compassion',
+ACADEMY_COMPASSION = ('CULCHA CARE',
                       'Our own giving initiative. As we receive, we share: each year, individuals commencing projects that '
                       'are impactful to the community and transcend the human experience of others receive a grant from '
                       'donations or proceeds raised by CULCHA Foundation for that fiscal year.')
@@ -1364,7 +1364,7 @@ def academy_html(page_dir):
         f'<div class="ac-head ab-text"><p class="ab-num">{n:02d}</p><h2 id="ac-funding">Funding &amp; Grants</h2>'
         f'<p>{ACADEMY_FUNDING_NOTE}</p></div>'
         f'<div class="ac-feature"><p class="ac-feature-kicker">From CULCHA Foundation</p><h3>{ch}</h3><p>{ctext}</p>'
-        f'<a class="ab-btn" href="{page_href(page_dir, "donate")}">About CULCHA Compassion</a>'
+        f'<a class="ab-btn" href="{page_href(page_dir, "donate")}">About CULCHA CARE</a>'
         f'<a class="ab-btn ac-btn2" href="{ACADEMY_MAIL}">Ask Us</a></div>'
         f'{groups}'
         '<h3 class="ac-group">Grant-Writing Tips</h3>'
@@ -1453,7 +1453,7 @@ WILDLIFE_MAKOO = [
     'time with us. Today Makoo lives in nature, and whenever he chooses to visit, his favorite treats are waiting.',
 ]
 # Under the intro row: the story (in the M.A.C.A essay panel style), then the animal sections, then last the privacy
-# note (in the dark CULCHA Compassion card style) with the Follow on Facebook and Instagram buttons, one under the other.
+# note (in the dark CULCHA CARE card style) with the Follow on Facebook and Instagram buttons, one under the other.
 WILDLIFE_STORY = ('Our Story', [
     'CULCHA Wildlife’s journey began not as a grand vision, but as a sacred sanctuary for SA-RA and his beloved '
     'sakiwinki monkey. The turning point came unexpectedly, when a local Guyanese poacher who ships animals to the US '
