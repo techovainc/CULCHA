@@ -890,7 +890,7 @@ EVENTS_HERO = ('events-hero.jpg', 'A speaker in striped trousers talks into a mi
 EVENTS = [
     ('rich-6ixx', 'event-rich-6ixx-vol2.jpg',
      'Flyer: 6ixx Ent presents Rich 6ixx Vol. 2, Aries Edition. Travis &amp; 6ixx Boss’ official birthday celebration, '
-     'April 10th. Music by NYC top DJs. Doors open at 10 PM. Location to be announced.',
+     'April 10th. Music by NYC top DJs. Doors open at 10 PM. Location to be announced. Sponsored by CULCHA Foundation.',
      'Upcoming', 'Rich 6ixx Vol. 2', 'Aries Edition',
      '6ixx Ent presents <strong>Travis &amp; 6ixx Boss</strong>’ official birthday celebration, with music by NYC’s top DJs.',
      [('Date', 'Saturday, April 10, 2027'), ('Doors', '10 PM'), ('Music', 'NYC Top DJs'), ('Location', 'To be announced')],
